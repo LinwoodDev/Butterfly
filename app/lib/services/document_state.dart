@@ -21,6 +21,7 @@ class DocumentStateService(
       settingsProvider?.call() ?? const DocumentStatePersistenceSettings();
 
   bool get persistCamera => _settings.enabled && _settings.camera;
+  bool get persistLayers => _settings.enabled && _settings.layers;
 
   Future<PersistedDocumentState?> load({
     String? contentHash,

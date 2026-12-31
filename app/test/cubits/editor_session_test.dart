@@ -117,6 +117,30 @@ void main() {
       );
     });
 
+    test('restores legacy layer choices only on their original page', () {
+      const page = DocumentPage(
+        layers: [
+          DocumentLayer(id: 'bottom'),
+          DocumentLayer(id: 'top'),
+        ],
+      );
+      final (document, pageName) = NoteData(Archive()).setPage(page, 'First');
+      PersistedLayerState initial(String savedPage) =>
+          EditorSessionCubit.buildInitial(
+            restored: PersistedDocumentState.fromJson({
+              'pageName': savedPage,
+              'layers': {'currentLayer': 'bottom'},
+            }),
+            document: document,
+            page: page,
+            fallbackPageName: pageName,
+            fallbackLocks: const PersistentLockState(),
+          ).layers;
+
+      expect(initial(pageName).pageLayers, {pageName: 'bottom'});
+      expect(initial('Missing').currentLayer, 'top');
+    });
+
     test('new sessions use configured default locks', () {
       var document = NoteData(Archive());
       final result = document.setPage(const DocumentPage(), 'Page 1');
@@ -296,7 +320,10 @@ void main() {
           pageName: 'First',
           camera: camera,
           pageCameras: {'First': camera},
-          layers: PersistedLayerState(invisibleLayers: {'hidden'}),
+          layers: PersistedLayerState(
+            pageLayers: {'First': 'bottom'},
+            invisibleLayers: {'hidden'},
+          ),
         ),
         pathKey: 'path/a',
         persistentChanged: true,
@@ -372,7 +399,7 @@ void main() {
       expect(await fileSystem.getFile('path/c'), isNotNull);
     });
 
-    test('restores each page camera after switching and reopening', () async {
+    test('restores page cameras and layers after reopening', () async {
       final transform = TransformCubit(1);
       final service = DocumentStateService(fileSystem);
       final session = EditorSessionCubit(
@@ -382,11 +409,14 @@ void main() {
         pathKey: 'path/pages',
       );
       transform.teleport(const Offset(120, 240), 2, 0.5);
+      session.updateLayer(currentLayer: 'first-layer');
       session.updatePage('Second');
       expect(transform.state.position, Offset.zero);
       expect(transform.state.size, 1);
       transform.teleport(const Offset(30, 40), 3, 0.25);
+      session.updateLayer(currentLayer: 'second-layer');
       session.updatePage('First');
+      expect(session.state.layers.currentLayer, 'first-layer');
       await Future<void>.delayed(Duration.zero);
       expect(transform.state.position, const Offset(120, 240));
       expect(transform.state.size, 2);
@@ -407,34 +437,41 @@ void main() {
         initialState: decoded,
       );
       reopened.updatePage('Second');
+      expect(reopened.state.layers.currentLayer, 'second-layer');
       expect(reopenedTransform.state.position, const Offset(30, 40));
       expect(reopenedTransform.state.size, 3);
       expect(reopenedTransform.state.rotation, 0.25);
       reopened.renamePages({'First': 'Renamed'});
       reopened.updatePage('Renamed');
+      expect(reopened.state.layers.currentLayer, 'first-layer');
       expect(reopenedTransform.state.position, const Offset(120, 240));
       reopened.removePage('Second');
+      expect(reopened.state.layers.pageLayers, {'Renamed': 'first-layer'});
       reopened.updatePage('Second');
       expect(reopenedTransform.state.position, Offset.zero);
       await reopened.close();
       await reopenedTransform.close();
     });
 
-    test('disabled viewport persistence switches to origin', () async {
+    test('disabled cameras and layers reset on page change', () async {
       final transform = TransformCubit(1);
       final session = EditorSessionCubit(
         service: DocumentStateService(
           fileSystem,
-          settingsProvider: () =>
-              const DocumentStatePersistenceSettings(camera: false),
+          settingsProvider: () => const DocumentStatePersistenceSettings(
+            camera: false,
+            layers: false,
+          ),
         ),
         transformCubit: transform,
         initialState: const PersistedDocumentState(pageName: 'First'),
       );
       transform.teleport(const Offset(120, 240));
+      session.updateLayer(currentLayer: 'first-layer');
       session.updatePage('Second');
       session.updatePage('First');
       expect(transform.state.position, Offset.zero);
+      expect(session.state.layers.currentLayer, isEmpty);
       await session.close();
       await transform.close();
     });

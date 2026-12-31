@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Husk det valgte verktøyet ved gjenåpning av en fil",
   "persistentStateLocksDescription": "Husk låsinnstillinger når du gjenåpner en fil",
   "persistentStateNavigatorDescription": "Husk navigatortilstanden når du gjenåpner en fil",
-  "persistentStateLayersDescription": "Husk lagpanelet når en fil åpnes på nytt",
+  "persistentStateLayersDescription": "Husk det aktive laget på hver side og hvilke lag som er synlige i hele dokumentet",
   "persistentStateAreasDescription": "Husk områdepanelet når en fil åpnes på nytt",
   "persistentStateAutoThumbnail": "Automatiske miniatyrbilder",
   "persistentStateAutoThumbnailDescription": "Vis bryteren for hvert dokument og tillat oppdatering av miniatyrbilder når dokumenter lukkes",

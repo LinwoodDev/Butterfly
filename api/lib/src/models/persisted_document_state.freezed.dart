@@ -294,7 +294,7 @@ as String,
 /// @nodoc
 mixin _$PersistedLayerState {
 
- String get currentLayer; String get currentCollection; Set<String> get invisibleLayers;
+ String get currentLayer; Map<String, String> get pageLayers; String get currentCollection; Set<String> get invisibleLayers;
 /// Create a copy of PersistedLayerState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -308,20 +308,20 @@ $PersistedLayerStateCopyWith<PersistedLayerState> get copyWith => _$PersistedLay
 @override
 bool operator ==(Object other) {
   final _this = this as PersistedLayerState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersistedLayerState&&(identical(other.currentLayer, _this.currentLayer) || other.currentLayer == _this.currentLayer)&&(identical(other.currentCollection, _this.currentCollection) || other.currentCollection == _this.currentCollection)&&const DeepCollectionEquality().equals(other.invisibleLayers, _this.invisibleLayers));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersistedLayerState&&(identical(other.currentLayer, _this.currentLayer) || other.currentLayer == _this.currentLayer)&&const DeepCollectionEquality().equals(other.pageLayers, _this.pageLayers)&&(identical(other.currentCollection, _this.currentCollection) || other.currentCollection == _this.currentCollection)&&const DeepCollectionEquality().equals(other.invisibleLayers, _this.invisibleLayers));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PersistedLayerState;
-  return Object.hash(runtimeType,_this.currentLayer,_this.currentCollection,const DeepCollectionEquality().hash(_this.invisibleLayers));
+  return Object.hash(runtimeType,_this.currentLayer,const DeepCollectionEquality().hash(_this.pageLayers),_this.currentCollection,const DeepCollectionEquality().hash(_this.invisibleLayers));
 }
 
 @override
 String toString() {
   final _this = this as PersistedLayerState;
-  return 'PersistedLayerState(currentLayer: ${_this.currentLayer}, currentCollection: ${_this.currentCollection}, invisibleLayers: ${_this.invisibleLayers})';
+  return 'PersistedLayerState(currentLayer: ${_this.currentLayer}, pageLayers: ${_this.pageLayers}, currentCollection: ${_this.currentCollection}, invisibleLayers: ${_this.invisibleLayers})';
 }
 
 
@@ -332,7 +332,7 @@ abstract mixin class $PersistedLayerStateCopyWith<$Res>  {
   factory $PersistedLayerStateCopyWith(PersistedLayerState value, $Res Function(PersistedLayerState) _then) = _$PersistedLayerStateCopyWithImpl;
 @useResult
 $Res call({
- String currentLayer, String currentCollection, Set<String> invisibleLayers
+ String currentLayer, Map<String, String> pageLayers, String currentCollection, Set<String> invisibleLayers
 });
 
 
@@ -349,10 +349,11 @@ class _$PersistedLayerStateCopyWithImpl<$Res>
 
 /// Create a copy of PersistedLayerState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? currentLayer = null,Object? currentCollection = null,Object? invisibleLayers = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? currentLayer = null,Object? pageLayers = null,Object? currentCollection = null,Object? invisibleLayers = null,}) {
   return _then(PersistedLayerState(
 currentLayer: null == currentLayer ? _self.currentLayer : currentLayer // ignore: cast_nullable_to_non_nullable
-as String,currentCollection: null == currentCollection ? _self.currentCollection : currentCollection // ignore: cast_nullable_to_non_nullable
+as String,pageLayers: null == pageLayers ? _self.pageLayers : pageLayers // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,currentCollection: null == currentCollection ? _self.currentCollection : currentCollection // ignore: cast_nullable_to_non_nullable
 as String,invisibleLayers: null == invisibleLayers ? _self.invisibleLayers : invisibleLayers // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));
@@ -366,10 +367,17 @@ as Set<String>,
 @JsonSerializable()
 
 class _PersistedLayerState implements PersistedLayerState {
-  const _PersistedLayerState({this.currentLayer = '', this.currentCollection = '',  Set<String> invisibleLayers = const {}}): _invisibleLayers = invisibleLayers;
+  const _PersistedLayerState({this.currentLayer = '',  Map<String, String> pageLayers = const {}, this.currentCollection = '',  Set<String> invisibleLayers = const {}}): _pageLayers = pageLayers,_invisibleLayers = invisibleLayers;
   factory _PersistedLayerState.fromJson(Map<String, dynamic> json) => _$PersistedLayerStateFromJson(json);
 
 @override@JsonKey() final  String currentLayer;
+ final  Map<String, String> _pageLayers;
+@override@JsonKey() Map<String, String> get pageLayers {
+  if (_pageLayers is EqualUnmodifiableMapView) return _pageLayers;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_pageLayers);
+}
+
 @override@JsonKey() final  String currentCollection;
  final  Set<String> _invisibleLayers;
 @override@JsonKey() Set<String> get invisibleLayers {
@@ -392,18 +400,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersistedLayerState&&(identical(other.currentLayer, currentLayer) || other.currentLayer == currentLayer)&&(identical(other.currentCollection, currentCollection) || other.currentCollection == currentCollection)&&const DeepCollectionEquality().equals(other.invisibleLayers, _invisibleLayers));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersistedLayerState&&(identical(other.currentLayer, currentLayer) || other.currentLayer == currentLayer)&&const DeepCollectionEquality().equals(other.pageLayers, _pageLayers)&&(identical(other.currentCollection, currentCollection) || other.currentCollection == currentCollection)&&const DeepCollectionEquality().equals(other.invisibleLayers, _invisibleLayers));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,currentLayer,currentCollection,const DeepCollectionEquality().hash(_invisibleLayers));
+    return Object.hash(runtimeType,currentLayer,const DeepCollectionEquality().hash(_pageLayers),currentCollection,const DeepCollectionEquality().hash(_invisibleLayers));
 }
 
 @override
 String toString() {
-    return 'PersistedLayerState(currentLayer: $currentLayer, currentCollection: $currentCollection, invisibleLayers: $invisibleLayers)';
+    return 'PersistedLayerState(currentLayer: $currentLayer, pageLayers: $pageLayers, currentCollection: $currentCollection, invisibleLayers: $invisibleLayers)';
 }
 
 
@@ -414,7 +422,7 @@ abstract mixin class _$PersistedLayerStateCopyWith<$Res> implements $PersistedLa
   factory _$PersistedLayerStateCopyWith(_PersistedLayerState value, $Res Function(_PersistedLayerState) _then) = __$PersistedLayerStateCopyWithImpl;
 @override @useResult
 $Res call({
- String currentLayer, String currentCollection, Set<String> invisibleLayers
+ String currentLayer, Map<String, String> pageLayers, String currentCollection, Set<String> invisibleLayers
 });
 
 
@@ -431,10 +439,11 @@ class __$PersistedLayerStateCopyWithImpl<$Res>
 
 /// Create a copy of PersistedLayerState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? currentLayer = null,Object? currentCollection = null,Object? invisibleLayers = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? currentLayer = null,Object? pageLayers = null,Object? currentCollection = null,Object? invisibleLayers = null,}) {
   return _then(_PersistedLayerState(
 currentLayer: null == currentLayer ? _self.currentLayer : currentLayer // ignore: cast_nullable_to_non_nullable
-as String,currentCollection: null == currentCollection ? _self.currentCollection : currentCollection // ignore: cast_nullable_to_non_nullable
+as String,pageLayers: null == pageLayers ? _self._pageLayers : pageLayers // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,currentCollection: null == currentCollection ? _self.currentCollection : currentCollection // ignore: cast_nullable_to_non_nullable
 as String,invisibleLayers: null == invisibleLayers ? _self._invisibleLayers : invisibleLayers // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));

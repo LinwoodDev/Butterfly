@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Kom ihåg det valda verktyget när en fil öppnas på nytt",
   "persistentStateLocksDescription": "Kom ihåg låsningsinställningar när en fil öppnas på nytt",
   "persistentStateNavigatorDescription": "Kom ihåg navigatorns status när en fil öppnas på nytt",
-  "persistentStateLayersDescription": "Kom ihåg lagerfältet när en fil öppnas på nytt",
+  "persistentStateLayersDescription": "Kom ihåg det aktiva lagret på varje sida och vilka lager som är synliga i hela dokumentet",
   "persistentStateAreasDescription": "Kom ihåg områdespanelens läge när en fil öppnas på nytt",
   "persistentStateAutoThumbnail": "Automatiska miniatyrer",
   "persistentStateAutoThumbnailDescription": "Visa ett reglage för varje dokument och tillåt uppdatering av miniatyrbilder när dokumentet stängs",

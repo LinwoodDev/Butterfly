@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "重新打开文件时记住选中的工具",
   "persistentStateLocksDescription": "重新打开文件时记住锁定设置",
   "persistentStateNavigatorDescription": "重新打开文件时记住导航器状态",
-  "persistentStateLayersDescription": "打开文件时记住图层面板状态",
+  "persistentStateLayersDescription": "记住每页的活动图层和整个文档的图层显示设置",
   "persistentStateAreasDescription": "重新打开文件时记住区域面板状态",
   "persistentStateAutoThumbnail": "自动缩略图",
   "persistentStateAutoThumbnailDescription": "显示每个文档开关并允许文档关闭时更新缩略图",

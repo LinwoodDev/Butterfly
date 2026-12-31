@@ -44,12 +44,22 @@ PagesAdded _$PagesAddedFromJson(Map json) => PagesAdded(
   (json['pages'] as List<dynamic>)
       .map((e) => PageAddedDetails.fromJson(e as Map))
       .toList(),
+  exportPresets:
+      (json['exportPresets'] as List<dynamic>?)
+          ?.map(
+            (e) => ExportPreset.fromJson(Map<String, dynamic>.from(e as Map)),
+          )
+          .toList() ??
+      const [],
+  targetPage: json['targetPage'] as String?,
   $type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$PagesAddedToJson(PagesAdded instance) =>
     <String, dynamic>{
       'pages': instance.pages.map((e) => e.toJson()).toList(),
+      'exportPresets': instance.exportPresets.map((e) => e.toJson()).toList(),
+      'targetPage': instance.targetPage,
       'type': instance.$type,
     };
 
@@ -116,6 +126,9 @@ ElementsCreated _$ElementsCreatedFromJson(Map json) => ElementsCreated(
       const {},
   pageName: json['pageName'] as String?,
   layer: json['layer'] as String?,
+  exportPresets: (json['exportPresets'] as List<dynamic>?)
+      ?.map((e) => ExportPreset.fromJson(Map<String, dynamic>.from(e as Map)))
+      .toList(),
   $type: json['type'] as String?,
 );
 
@@ -127,6 +140,7 @@ Map<String, dynamic> _$ElementsCreatedToJson(ElementsCreated instance) =>
       ),
       'pageName': instance.pageName,
       'layer': instance.layer,
+      'exportPresets': ?instance.exportPresets?.map((e) => e.toJson()).toList(),
       'type': instance.$type,
     };
 

@@ -8,6 +8,7 @@ import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/services/asset.dart';
+import 'package:butterfly/helpers/page.dart';
 import 'package:butterfly/helpers/svg.dart';
 import 'package:butterfly/helpers/pdf.dart';
 import 'package:butterfly/handlers/handler.dart';
@@ -94,33 +95,15 @@ Future<void> prepareImportedRenderers(
 );
 
 // While combining files, a preset points at an imported page by name, or at
-// the placement page with an empty string. Resolve these to archive IDs only
-// once we know the destination and the final order of the appended pages.
+// the placement page with an empty string. addPage supplies the actual IDs.
 class _ImportLayout {
   final areas = <Area>[];
   final pages = <(String, DocumentPage)>[];
   final presets = <ExportPreset>[];
-  final Set<String> _areaNames, _pageNames, _presetNames;
-  final int? _firstIndex;
-  final String targetPage;
+  final Set<String> _areaNames;
+  final _pageNames = <String>{};
 
-  _ImportLayout({
-    NoteData? document,
-    DocumentPage? page,
-    DocumentInfo? info,
-    this.targetPage = '',
-  }) : _areaNames = page?.getAreaNames() ?? {},
-       _pageNames = document?.getPages().toSet() ?? {},
-       _presetNames = info?.exportPresets.map((e) => e.name).toSet() ?? {},
-       _firstIndex = document?.nextPageIndex;
-
-  String _unique(Set<String> names, String base) {
-    var name = base, suffix = 1;
-    while (!names.add(name)) {
-      name = '$base (${suffix++})';
-    }
-    return name;
-  }
+  _ImportLayout({DocumentPage? page}) : _areaNames = page?.getAreaNames() ?? {};
 
   void append(ImportResult result, [CameraTransform? placement]) {
     Area place(Area area) =>
@@ -128,40 +111,37 @@ class _ImportLayout {
 
     final areaNames = <String, String>{};
     for (final area in result.areas) {
-      final name = _unique(_areaNames, area.name.isEmpty ? 'Area' : area.name);
+      final name = reserveUniqueName(
+        _areaNames,
+        area.name.isEmpty ? 'Area' : area.name,
+      );
       areaNames[area.name] = name;
       areas.add(place(area).copyWith(name: name));
     }
-    final pageIds = <String, String>{};
+    final pageNames = <String, String>{};
     for (final (base, page) in result.pages) {
       var name = base ?? '';
-      var suffix = 1;
-      while (name.isEmpty || !_pageNames.add(name)) {
-        name = base == null || base.isEmpty
-            ? '${suffix++}'
-            : '$base ${suffix++}';
-      }
       if (base != null && base.isNotEmpty) {
-        pageIds[base] = _firstIndex == null
-            ? name
-            : '${_firstIndex + pages.length}.$name';
+        var suffix = 1;
+        while (!_pageNames.add(name)) {
+          name = '$base ${suffix++}';
+        }
+        pageNames[base] = name;
       }
       pages.add((name, page));
     }
     for (final preset in result.exportPresets) {
       presets.add(
         preset.copyWith(
-          name: _unique(_presetNames, preset.name),
           areas: [
             for (final entry in preset.areas)
               if (entry.page.isEmpty)
                 entry.copyWith(
-                  page: targetPage,
                   name: areaNames[entry.name] ?? entry.name,
                   area: entry.area == null ? null : place(entry.area!),
                 )
               else
-                entry.copyWith(page: pageIds[entry.page] ?? entry.page),
+                entry.copyWith(page: pageNames[entry.page] ?? entry.page),
           ],
         ),
       );
@@ -255,8 +235,10 @@ class ImportResult {
       elements,
       assets: importAssets,
     );
-    if (imported.isNotEmpty || areas.isNotEmpty) {
+    final layout = _ImportLayout(page: page)..append(this);
+    if (imported.isNotEmpty || layout.areas.isNotEmpty) {
       page = page.copyWith(
+        areas: [...page.areas, ...layout.areas],
         layers: [
           ...page.layers,
           if (imported.isNotEmpty)
@@ -264,28 +246,8 @@ class ImportResult {
         ],
       );
       (document, pageName) = document.setPage(page, pageName);
-    } else if (state == null &&
-        pages.firstOrNull?.$2.content.singleOrNull is PdfElement &&
-        document.getPages(true).singleOrNull == '0.' &&
-        page == DocumentPage(backgrounds: page.backgrounds) &&
-        info.exportPresets.isEmpty) {
-      // The blank starter page supplied its background to the PDF pages.
-      document = document.removePage(pageName);
     }
-    final layout = _ImportLayout(
-      document: document,
-      page: page,
-      info: info,
-      targetPage: pageName,
-    )..append(this);
-    if (layout.areas.isNotEmpty) {
-      document = document
-          .setPage(
-            page.copyWith(areas: [...page.areas, ...layout.areas]),
-            pageName,
-          )
-          .$1;
-    }
+    final pageIds = {'': pageName};
     for (final (name, page) in layout.pages) {
       final layers = <DocumentLayer>[];
       for (final layer in page.layers) {
@@ -297,13 +259,16 @@ class ImportResult {
         );
         layers.add(layer.copyWith(content: imported));
       }
-      (document, _) = document.addPage(page.copyWith(layers: layers), name);
+      final (updated, id) = document.addPage(
+        page.copyWith(layers: layers),
+        name,
+      );
+      document = updated;
+      if (name.isNotEmpty) pageIds[name] = id;
     }
     if (layout.presets.isNotEmpty) {
       document = document.setInfo(
-        info.copyWith(
-          exportPresets: [...info.exportPresets, ...layout.presets],
-        ),
+        info.withImportedPresets(layout.presets, pageIds),
       );
     }
     for (final pack in packs) {
@@ -333,21 +298,25 @@ class ImportResult {
       List<PadElement> placedElements,
     ) {
       final targetPage = pageName ?? state.pageName;
-      // After deleting the last page, PagesAdded saves the editor's
-      // unsaved page before appending the import. Reserve its ID as well.
-      final pending = pages.isNotEmpty && state.pageName.isEmpty
-          ? state.data.setPage(state.page)
-          : null;
       final layout = _ImportLayout(
-        document: pages.isEmpty ? null : pending?.$1 ?? state.data,
         page: exportPresets.isEmpty
             ? null
             : targetPage == state.pageName
             ? state.page
             : state.data.getPage(targetPage),
-        info: exportPresets.isEmpty ? null : state.info,
-        targetPage: targetPage.isEmpty ? pending?.$2 ?? targetPage : targetPage,
       )..append(this, placement);
+
+      // Keep each preset in the same undo step as the content it references.
+      final pagePresets = <ExportPreset>[];
+      final placementPresets = <ExportPreset>[];
+      for (final preset in layout.presets) {
+        if (layout.pages.isNotEmpty &&
+            preset.areas.any((area) => area.page.isNotEmpty)) {
+          pagePresets.add(preset);
+        } else {
+          placementPresets.add(preset);
+        }
+      }
 
       // Asset and metadata events publish synchronously. ElementsCreated and
       // PagesAdded then import their assets under the same edit lock, in order.
@@ -356,9 +325,6 @@ class ImportResult {
       }
       for (final pack in packs) {
         bloc.add(PackAdded(pack));
-      }
-      for (final preset in layout.presets) {
-        bloc.add(ExportPresetCreated(preset.name, preset.areas));
       }
       if (layout.areas.isNotEmpty) {
         bloc.add(
@@ -375,15 +341,27 @@ class ImportResult {
             assets: _importAssets,
             pageName: targetPage,
             layer: layer ?? state.currentLayer,
+            exportPresets: placementPresets.isEmpty ? null : placementPresets,
           ),
         );
+      } else if (placementPresets.isNotEmpty) {
+        for (final preset in state.info.resolveImportedPresets(
+          placementPresets,
+          {'': targetPage},
+        )) {
+          bloc.add(ExportPresetCreated(preset.name, preset.areas));
+        }
       }
       if (layout.pages.isNotEmpty) {
         bloc.add(
-          PagesAdded([
-            for (final (name, page) in layout.pages)
-              PageAddedDetails(page: page, name: name),
-          ]),
+          PagesAdded(
+            [
+              for (final (name, page) in layout.pages)
+                PageAddedDetails(page: page, name: name),
+            ],
+            targetPage: targetPage,
+            exportPresets: pagePresets,
+          ),
         );
       }
     }
@@ -500,6 +478,24 @@ class ImportService(
         ?.toNamed();
   }
 
+  static AssetFileType? _fileType(String type) {
+    final normalizedType = type.toLowerCase();
+    return AssetFileType.values.firstWhereOrNull(
+      (element) =>
+          element.isMimeType(normalizedType) ||
+          element.getFileExtensions().contains(normalizedType) ||
+          element.name.toLowerCase() == normalizedType,
+    );
+  }
+
+  // PDFs supply their own pages. If imported as elements, export creates
+  // the first page when it places them. Existing notes and templates keep theirs.
+  static NoteData createImportDocument(String type, {String name = ''}) =>
+      DocumentDefaults.createDocument(
+        name: name,
+        createDefaultPage: _fileType(type) != AssetFileType.pdf,
+      );
+
   @useResult
   Future<ImportResult?> load({
     String type = '',
@@ -530,14 +526,7 @@ class ImportService(
     } else if (data is NoteFile) {
       bytes = data.data;
     }
-    if (type.isEmpty) type = 'note';
-    final normalizedType = type.toLowerCase();
-    final fileType = AssetFileType.values.firstWhereOrNull(
-      (element) =>
-          element.isMimeType(normalizedType) ||
-          element.getFileExtensions().contains(normalizedType) ||
-          element.name.toLowerCase() == normalizedType,
-    );
+    final fileType = type.isEmpty ? AssetFileType.note : _fileType(type);
     if (fileType == null) {
       await showDialog(
         context: context,
@@ -579,7 +568,7 @@ class ImportService(
     bool preserveEncrypted = false,
   }) async {
     final realDocument =
-        document ?? bloc?.state.data ?? DocumentDefaults.createDocument();
+        document ?? bloc?.state.data ?? createImportDocument(type.name);
     return switch (type) {
       .note || AssetFileType.textNote => importBfly(
         bytes,
@@ -1492,7 +1481,8 @@ class ImportService(
       final state = bloc?.state;
       final backgrounds = state is DocumentLoadSuccess
           ? state.page.backgrounds
-          : (document.getPage()?.backgrounds ?? const <Background>[]);
+          : (document.getFirstPage() ?? DocumentDefaults.createPage())
+                .backgrounds;
       final pdfSource = spreadToPages
           ? document.importPdf(bytes).$2
           : '$kAssetScheme://${createUniqueId()}';

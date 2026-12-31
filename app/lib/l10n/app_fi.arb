@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Muista valittu työkalu avattaessa tiedostoa uudelleen",
   "persistentStateLocksDescription": "Muista lukitusasetukset avattaessa tiedostoa uudelleen",
   "persistentStateNavigatorDescription": "Muista navigaattorin tila avattaessa tiedostoa uudelleen",
-  "persistentStateLayersDescription": "Muista tasopaneelin tila avattaessa tiedostoa uudelleen",
+  "persistentStateLayersDescription": "Muista kunkin sivun aktiivinen taso ja tasojen näkyvyys koko asiakirjassa",
   "persistentStateAreasDescription": "Muista aluepaneelin tila avattaessa tiedostoa uudelleen",
   "persistentStateAutoThumbnail": "Automaattiset pikkukuvat",
   "persistentStateAutoThumbnailDescription": "Näytä asiakirjakohtainen kytkin ja salli pikkukuvien päivittäminen, kun asiakirja suljetaan",

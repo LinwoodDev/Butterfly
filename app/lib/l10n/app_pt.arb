@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Lembrar a ferramenta selecionada quando reabrir um arquivo",
   "persistentStateLocksDescription": "Lembrar configurações de bloqueio ao reabrir um arquivo",
   "persistentStateNavigatorDescription": "Lembrar o estado do navegador ao reabrir um arquivo",
-  "persistentStateLayersDescription": "Lembrar o estado do painel ao reabrir um arquivo",
+  "persistentStateLayersDescription": "Memorizar a camada ativa de cada página e a visibilidade das camadas em todo o documento",
   "persistentStateAreasDescription": "Lembrar o estado do painel de área ao reabrir um arquivo",
   "persistentStateAutoThumbnail": "Miniaturas automáticas",
   "persistentStateAutoThumbnailDescription": "Mostrar o interruptor por documento e permitir miniaturas para atualizar quando os documentos forem fechados",

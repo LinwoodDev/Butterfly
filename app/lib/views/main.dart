@@ -374,11 +374,6 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           );
         }
       }
-      defaultDocument ??= DocumentDefaults.createDocument(name: name);
-      defaultDocument = addConnectionPasswordToNoteData(
-        remote,
-        defaultDocument,
-      );
       String? loadError;
       if (data == null && location != null && location.path.isNotEmpty) {
         if (absolute) {
@@ -397,6 +392,13 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           }
         }
       }
+      defaultDocument ??= data == null
+          ? DocumentDefaults.createDocument(name: name)
+          : ImportService.createImportDocument(type, name: name);
+      defaultDocument = addConnectionPasswordToNoteData(
+        remote,
+        defaultDocument,
+      );
       if (data != null) {
         if (data is Uint8List) {
           loadedDocumentBytes = data;

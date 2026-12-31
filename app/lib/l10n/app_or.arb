@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "ଫାଇଲ୍ ପୁଣି ଖୋଲିବା ପାଇଁ ବଛା ଉପକରଣ ମନେ ରଖନ୍ତୁ",
   "persistentStateLocksDescription": "ଫାଇଲ୍ ପୁଣି ଖୋଲିବା ପାଇଁ ଲକ୍ ସେଟିଂ ମନେ ରଖନ୍ତୁ",
   "persistentStateNavigatorDescription": "ଫାଇଲ୍ ପୁଣି ଖୋଲିବା ପାଇଁ ନାଭିଗେଟର୍ ସ୍ଥିତି ମନେ ରଖନ୍ତୁ",
-  "persistentStateLayersDescription": "ଫାଇଲ୍ ପୁଣି ଖୋଲିବା ପାଇଁ ସ୍ତର ପ୍ୟାନେଲ୍ ସ୍ଥିତି ମନେ ରଖନ୍ତୁ",
+  "persistentStateLayersDescription": "ପ୍ରତି ପୃଷ୍ଠାର ସକ୍ରିୟ ସ୍ତର ଏବଂ ସମଗ୍ର ଦଲିଲରେ କେଉଁ ସ୍ତରଗୁଡ଼ିକ ଦୃଶ୍ୟମାନ ତାହା ମନେ ରଖନ୍ତୁ",
   "persistentStateAreasDescription": "ଫାଇଲ୍ ପୁଣି ଖୋଲିବା ପାଇଁ ଅଞ୍ଚଳ ପ୍ୟାନେଲ୍ ସ୍ଥିତି ମନେ ରଖନ୍ତୁ",
   "persistentStateAutoThumbnail": "ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍",
   "persistentStateAutoThumbnailDescription": "ପ୍ରତି ଡକ୍ୟୁମେଣ୍ଟରେ ସୁଇଚ୍ ଦେଖାନ୍ତୁ ଓ ବନ୍ଦ ବେଳେ ଥମ୍ବନେଲ୍ ବଦଳାଇବାକୁ ଦିଅନ୍ତୁ",

@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "تذكر الأداة المحددة عند إعادة فتح ملف",
   "persistentStateLocksDescription": "تذكر الأقفال عند إعادة فتح الملف",
   "persistentStateNavigatorDescription": "تذكر حالة التنقل عند إعادة فتح الملف",
-  "persistentStateLayersDescription": "تذكر حالة لوحة الطبقة عند إعادة فتح الملف",
+  "persistentStateLayersDescription": "تذكّر الطبقة النشطة في كل صفحة والطبقات الظاهرة في المستند بأكمله",
   "persistentStateAreasDescription": "تذكر حالة لوحة المنطقة عند إعادة فتح الملف",
   "persistentStateAutoThumbnail": "الصور المصغرة التلقائية",
   "persistentStateAutoThumbnailDescription": "إظهار مفتاح التبديل لكل وثيقة والسماح للمصغرات بالتحديث عند إغلاق الوثائق",

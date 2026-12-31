@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "จำเครื่องมือที่เลือกเมื่อเปิดไฟล์อีกครั้ง",
   "persistentStateLocksDescription": "จำการตั้งค่าการล็อกเมื่อเปิดไฟล์อีกครั้ง",
   "persistentStateNavigatorDescription": "คืนสถานะตัวนำทางเมื่อเปิดไฟล์อีกครั้ง",
-  "persistentStateLayersDescription": "คืนสถานะแผงเลเยอร์เมื่อเปิดไฟล์อีกครั้ง",
+  "persistentStateLayersDescription": "จำเลเยอร์ที่ใช้งานในแต่ละหน้าและการแสดงเลเยอร์ทั่วทั้งเอกสาร",
   "persistentStateAreasDescription": "คืนสถานะแผงพื้นที่เมื่อเปิดไฟล์อีกครั้ง",
   "persistentStateAutoThumbnail": "ภาพย่ออัตโนมัติ",
   "persistentStateAutoThumbnailDescription": "แสดงสวิตช์สำหรับแต่ละเอกสารเพื่อให้อัปเดตภาพย่อเมื่อปิดได้",

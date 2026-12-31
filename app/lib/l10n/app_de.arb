@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Aktiviert beim erneuten Öffnen der Datei das zuletzt ausgewählte Werkzeug.",
   "persistentStateLocksDescription": "Stellt beim erneuten Öffnen der Datei die Sperreinstellungen wieder her.",
   "persistentStateNavigatorDescription": "Stellt beim erneuten Öffnen der Datei den Zustand des Navigators wieder her.",
-  "persistentStateLayersDescription": "Stellt beim erneuten Öffnen der Datei den Zustand der Ebenenübersicht wieder her.",
+  "persistentStateLayersDescription": "Speichert die aktive Ebene pro Seite und die Sichtbarkeit der Ebenen im gesamten Dokument.",
   "persistentStateAreasDescription": "Stellt beim erneuten Öffnen der Datei den Zustand der Bereichsübersicht wieder her.",
   "persistentStateAutoThumbnail": "Automatische Vorschaubilder",
   "persistentStateAutoThumbnailDescription": "Fügt jedem Dokument einen Schalter hinzu, um das Vorschaubild beim Schließen automatisch zu aktualisieren.",

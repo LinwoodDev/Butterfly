@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -16,6 +17,7 @@ import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/renderers/foregrounds/select.dart';
 import 'package:butterfly/services/asset.dart';
 import 'package:butterfly/services/batch_export.dart';
+import 'package:butterfly/services/document_state.dart';
 import 'package:butterfly/view_painter.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly_api/butterfly_text.dart' as text;
@@ -2203,6 +2205,61 @@ void main() {
     expect(back.page.layers.single.content, isEmpty);
   });
 
+  test('page changes restore only visible layers that still exist', () async {
+    final initial = bloc.state as DocumentLoadSuccess;
+    final first = initial.data.getPages(true).first;
+    final second = initial.pageName;
+    await bloc.close();
+    final transform = TransformCubit(1);
+    final session = EditorSessionCubit(
+      service: DocumentStateService(fileSystem.buildDocumentStateSystem()),
+      transformCubit: transform,
+      initialState: PersistedDocumentState(pageName: second),
+    );
+    addTearDown(session.close);
+    editorController = EditorController(
+      settingsCubit,
+      transform,
+      const CameraViewport.unbaked(),
+      editorSessionCubit: session,
+    );
+    bloc = DocumentBloc(
+      fileSystem,
+      editorController,
+      windowCubit,
+      initial.data,
+      const AssetLocation(path: 'test-note.bfly'),
+      null,
+      initial.page,
+      second,
+    );
+
+    Future<void> selectMiddle(String id) async {
+      await send(LayerCreated(id: id));
+      await send(LayerCreated(id: '$id-top'));
+      await send(CurrentLayerChanged(id));
+    }
+
+    await selectMiddle('a');
+    await send(PageChanged(first));
+    await selectMiddle('b');
+    expect((await send(PageChanged(second))).currentLayer, 'a');
+    expect((await send(PageChanged(first))).currentLayer, 'b');
+    await send(const LayerVisibilityChanged('a', false));
+    expect((await send(PageChanged(second))).currentLayer, 'a-top');
+    await send(LayerRemoved('b', pageName: first));
+    expect((await send(PageChanged(first))).currentLayer, 'b-top');
+    await send(const LayerVisibilityChanged('first-page-layer', false));
+    await send(const LayerRemoved('first-page-layer'));
+    bloc.undo();
+    expect(session.state.layers.invisibleLayers, contains('first-page-layer'));
+    bloc.redo();
+    expect(
+      session.state.layers.invisibleLayers,
+      isNot(contains('first-page-layer')),
+    );
+  });
+
   test(
     'the presentation and subsequent frames respect layer visibility',
     () async {
@@ -2276,6 +2333,42 @@ void main() {
         AreasRemoved([AreaPreset(page: added.pageName, name: 'A')]),
       );
       expect(removed.page.areas, [b]);
+    },
+  );
+
+  test(
+    'queued page imports bind presets to the explicit target and actual IDs',
+    () async {
+      final target = bloc.state.data!.getPages(true).first;
+      final event = PagesAdded(
+        [PageAddedDetails(name: target)],
+        targetPage: target,
+        exportPresets: [
+          ExportPreset(
+            name: 'Poster',
+            areas: [
+              const AreaPreset(),
+              AreaPreset(page: target),
+            ],
+          ),
+        ],
+      );
+      final payload = jsonEncode(event.toJson());
+      final completed = bloc.stream.cast<DocumentLoadSuccess>().skip(1).first;
+      for (var i = 0; i < 2; i++) {
+        bloc.add(
+          DocumentEvent.fromJson(jsonDecode(payload) as Map<String, dynamic>),
+        );
+      }
+      final state = await completed;
+      await _settleBlocEvents();
+      final imported = state.data.getPages(true).skip(2);
+      final presets = state.info.exportPresets;
+      expect(imported, hasLength(2));
+      expect(presets.map((e) => e.name).toSet(), hasLength(2));
+      expect(presets.map((e) => e.areas.map((a) => a.page)), [
+        for (final id in imported) [target, id],
+      ]);
     },
   );
 

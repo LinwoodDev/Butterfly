@@ -55,11 +55,12 @@ class EditorSessionCubit({
         : fallbackPageName;
     // Visibility belongs to the whole document, including pages that have
     // not been decoded yet. Only the drawing target is local to this page.
-    final invisibleLayers =
-        restored?.layers.invisibleLayers ?? const <String>{};
+    final layers = restored?.layers ?? const PersistedLayerState();
     final currentLayer = page.drawingLayer(
-      invisibleLayers,
-      preferred: restored?.layers.currentLayer,
+      layers.invisibleLayers,
+      preferred:
+          layers.pageLayers[pageName] ??
+          (restored?.pageName == pageName ? layers.currentLayer : null),
     );
     return (restored ?? PersistedDocumentState(locks: fallbackLocks)).copyWith(
       pathKey: pathKey,
@@ -79,9 +80,13 @@ class EditorSessionCubit({
               const <MapEntry<String, PersistedCameraState>>[],
         ),
       },
-      layers: (restored?.layers ?? const PersistedLayerState()).copyWith(
+      layers: layers.copyWith(
         currentLayer: currentLayer,
-        invisibleLayers: invisibleLayers,
+        pageLayers: {
+          for (final entry in layers.pageLayers.entries)
+            if (pages.contains(entry.key)) entry.key: entry.value,
+          ?pageName: currentLayer,
+        },
       ),
       updatedAt: restored?.updatedAt,
       autoThumbnail: restored?.autoThumbnail ?? isCreating,
@@ -151,9 +156,15 @@ class EditorSessionCubit({
     if (state.pageName == pageName) return;
     _onTransformChanged(_transformCubit.state);
     final camera = cameraForPage(pageName);
+    final layers = state.layers;
     emit(
       state.copyWith(
         pageName: pageName,
+        layers: layers.copyWith(
+          currentLayer: service.persistLayers
+              ? layers.pageLayers[pageName] ?? ''
+              : '',
+        ),
         camera: camera,
         pageCameras: {
           ...state.pageCameras,
@@ -171,20 +182,31 @@ class EditorSessionCubit({
 
   void renamePages(Map<String, String> names) {
     _onTransformChanged(_transformCubit.state);
+    Map<String, T> rename<T>(Map<String, T> values) => {
+      for (final entry in values.entries)
+        names[entry.key] ?? entry.key: entry.value,
+    };
     emit(
       state.copyWith(
         pageName: names[state.pageName] ?? state.pageName,
-        pageCameras: {
-          for (final entry in state.pageCameras.entries)
-            names[entry.key] ?? entry.key: entry.value,
-        },
+        pageCameras: rename(state.pageCameras),
+        layers: state.layers.copyWith(
+          pageLayers: rename(state.layers.pageLayers),
+        ),
       ),
     );
     _dirty = true;
   }
 
   void removePage(String pageName) {
-    emit(state.copyWith(pageCameras: {...state.pageCameras}..remove(pageName)));
+    emit(
+      state.copyWith(
+        pageCameras: {...state.pageCameras}..remove(pageName),
+        layers: state.layers.copyWith(
+          pageLayers: {...state.layers.pageLayers}..remove(pageName),
+        ),
+      ),
+    );
     _dirty = true;
   }
 
@@ -224,6 +246,9 @@ class EditorSessionCubit({
     final next = state.copyWith(
       layers: state.layers.copyWith(
         currentLayer: currentLayer ?? state.layers.currentLayer,
+        pageLayers: currentLayer != null && state.pageName != null
+            ? {...state.layers.pageLayers, state.pageName!: currentLayer}
+            : state.layers.pageLayers,
         currentCollection: currentCollection ?? state.layers.currentCollection,
         invisibleLayers: invisibleLayers ?? state.layers.invisibleLayers,
       ),

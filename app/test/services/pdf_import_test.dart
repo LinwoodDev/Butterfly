@@ -223,6 +223,51 @@ void main() {
     expect(find.byType(LoadingDialog), findsNothing);
   });
 
+  test('only new PDF imports defer creating their first page', () {
+    final pdf = ImportService.createImportDocument(
+      'application/pdf',
+      name: 'A',
+    );
+    expect(pdf.name, 'A');
+    expect(pdf.getPages(), isEmpty);
+    expect(ImportService.createImportDocument('PDF').getPages(), isEmpty);
+    expect(ImportService.createImportDocument('png').getPages(), hasLength(1));
+    expect(DocumentDefaults.createDocument().getPages(), hasLength(1));
+  });
+
+  testWidgets('a PDF batch keeps the empty template page and its background', (
+    tester,
+  ) async {
+    await mount(tester, spreadPages: true);
+    final background = Background.texture(
+      texture: const SurfaceTexture.pattern(boxWidth: 42),
+    );
+    final template = await DocumentDefaults.createTemplate(
+      backgrounds: [background],
+    );
+    final pending = service.importBatch(
+      [(AssetFileType.pdf, bytes, 'A'), (AssetFileType.pdf, bytes, 'A')],
+      document: template.createDocument(),
+      advanced: false,
+    );
+    await tester.pumpAndSettle();
+    final result = (await pending)!;
+    final saved = (await tester.runAsync(result.export))!;
+    expect(saved.getPages(), ['', 'A 1', 'A 1 1']);
+    final presets = saved.getInfo()!.exportPresets;
+    expect(
+      presets.map((e) => e.areas.single.page),
+      saved.getPages(true).skip(1),
+    );
+    expect(saved.getFirstPage()!.content, isEmpty);
+    for (final id in saved.getPages(true)) {
+      expect(
+        saved.getPage(id)!.backgrounds.single.toJson(),
+        background.toJson(),
+      );
+    }
+  });
+
   late Future<ImportResult?> importing;
   Future<void> openPdfSelection(WidgetTester tester, NoteData document) async {
     when(() => pdf.pages).thenReturn([page, page]);
@@ -259,8 +304,7 @@ void main() {
       (tester) async {
         await mount(tester, spreadPages: spreadPages);
         when(() => pdf.pages).thenReturn([page, page]);
-        final document = DocumentDefaults.createDocument();
-        final pending = service.importPdf(bytes, document, advanced: false);
+        final pending = service.import(.pdf, bytes, advanced: false);
         await tester.pumpAndSettle();
         final result = (await pending)!;
         final saved = (await tester.runAsync(
@@ -270,6 +314,12 @@ void main() {
         final pageIds = saved.getPages(true);
         expect(pageIds, hasLength(spreadPages ? 2 : 1));
         final pages = pageIds.map((id) => saved.getPage(id)!).toList();
+        for (final page in pages) {
+          expect(
+            page.backgrounds.single.toJson(),
+            DocumentDefaults.createPage().backgrounds.single.toJson(),
+          );
+        }
         final elements = pages.expand((e) => e.content).cast<PdfElement>();
         expect(elements.map((e) => e.page), [0, 1]);
         expect(saved.getAsset(elements.first.source), bytes);

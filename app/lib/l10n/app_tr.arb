@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Dosyayı yeniden açtığınızda seçili aracı hatırlar.",
   "persistentStateLocksDescription": "Dosyayı yeniden açtığınızda kilit ayarlarını hatırlar.",
   "persistentStateNavigatorDescription": "Dosyayı yeniden açtığınızda gezginin durumunu hatırlar.",
-  "persistentStateLayersDescription": "Dosyayı yeniden açtığınızda katman panelinin durumunu hatırlar.",
+  "persistentStateLayersDescription": "Her sayfadaki etkin katmanı ve belge genelindeki katman görünürlüğünü hatırlar.",
   "persistentStateAreasDescription": "Dosyayı yeniden açtığınızda alan panelinin durumunu hatırlar.",
   "persistentStateAutoThumbnail": "Otomatik küçük resimler",
   "persistentStateAutoThumbnailDescription": "Her belge için ayrı bir anahtar gösterir ve belge kapatıldığında küçük resmin güncellenmesine izin verir.",

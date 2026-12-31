@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "重新開啟檔案時還原選取的工具",
   "persistentStateLocksDescription": "重新開啟檔案時還原鎖定設定",
   "persistentStateNavigatorDescription": "重新開啟檔案時還原導覽狀態",
-  "persistentStateLayersDescription": "重新開啟檔案時還原圖層面板狀態",
+  "persistentStateLayersDescription": "記住每頁使用中的圖層，以及整份文件的圖層顯示設定",
   "persistentStateAreasDescription": "重新開啟檔案時還原分區面板狀態",
   "persistentStateAutoThumbnail": "自動縮圖",
   "persistentStateAutoThumbnailDescription": "在各文件顯示開關，允許關閉文件時更新縮圖",

@@ -85,6 +85,11 @@ Map<String, dynamic> _$PersistedAreaNavigatorStateToJson(
 _PersistedLayerState _$PersistedLayerStateFromJson(Map json) =>
     _PersistedLayerState(
       currentLayer: json['currentLayer'] as String? ?? '',
+      pageLayers:
+          (json['pageLayers'] as Map?)?.map(
+            (k, e) => MapEntry(k as String, e as String),
+          ) ??
+          const {},
       currentCollection: json['currentCollection'] as String? ?? '',
       invisibleLayers:
           (json['invisibleLayers'] as List<dynamic>?)
@@ -97,6 +102,7 @@ Map<String, dynamic> _$PersistedLayerStateToJson(
   _PersistedLayerState instance,
 ) => <String, dynamic>{
   'currentLayer': instance.currentLayer,
+  'pageLayers': instance.pageLayers,
   'currentCollection': instance.currentCollection,
   'invisibleLayers': instance.invisibleLayers.toList(),
 };

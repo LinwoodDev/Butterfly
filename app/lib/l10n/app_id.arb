@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Ingat alat terpilih ketika berkas dibuka kembali",
   "persistentStateLocksDescription": "Ingat pengaturan kunci ketika berkas dibuka kembali",
   "persistentStateNavigatorDescription": "Ingat status navigator ketika berkas dibuka kembali",
-  "persistentStateLayersDescription": "Ingat status panel lapisan ketika berkas dibuka kembali",
+  "persistentStateLayersDescription": "Ingat lapisan aktif di setiap halaman dan visibilitas lapisan di seluruh dokumen",
   "persistentStateAreasDescription": "Ingat status panel area ketika berkas dibuka kembali",
   "persistentStateAutoThumbnail": "Gambar mini otomatis",
   "persistentStateAutoThumbnailDescription": "Tampilkan sakelar di tiap dokumen dan izinkan pembaruan gambar mini saat dokumen ditutup",

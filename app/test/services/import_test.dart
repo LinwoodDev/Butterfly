@@ -28,6 +28,42 @@ class _Clipboard extends Mock implements ClipboardManager {}
 class _Placement extends Mock implements EventContext {}
 
 void main() {
+  testWidgets('undo keeps presets for the elements left on the first page', (
+    tester,
+  ) async {
+    final document = DocumentDefaults.createDocument(createDefaultPage: false);
+    final bloc = await openImportEditor(tester, document);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    final result = ImportResult(
+      service: ImportService(tester.element(find.byType(Scaffold)), bloc: bloc),
+      document: document,
+      elements: [ShapeElement(id: 'cover')],
+      pages: const [('Other', DocumentPage())],
+      exportPresets: const [
+        ExportPreset(name: 'Cover', areas: [AreaPreset()]),
+        ExportPreset(
+          name: 'Other',
+          areas: [AreaPreset(page: 'Other')],
+        ),
+      ],
+    );
+    final state = (await tester.runAsync(() async {
+      final added = bloc.stream.cast<DocumentLoadSuccess>().firstWhere(
+        (state) => state.data.getPages().length == 2,
+      );
+      await result.submit();
+      return added.timeout(const Duration(seconds: 5));
+    }))!;
+    expect(
+      state.info.exportPresets.map((e) => e.areas.single.page),
+      state.data.getPages(true),
+    );
+    bloc.undo();
+    final previous = bloc.state as DocumentLoadSuccess;
+    expect(previous.page.content.single.id, 'cover');
+    expect(previous.info.exportPresets.single.name, 'Cover');
+  });
+
   for (final interactive in [false, true]) {
     testWidgets(
       'mixed imports survive save, undo and redo (interactive: $interactive)',

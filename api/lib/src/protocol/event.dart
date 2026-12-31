@@ -63,8 +63,13 @@ class const PageAddedDetails({
 sealed class DocumentEvent extends ReplayEvent with _$DocumentEvent {
   const DocumentEvent._();
 
-  const factory DocumentEvent.pagesAdded(List<PageAddedDetails> pages) =
-      PagesAdded;
+  const factory DocumentEvent.pagesAdded(
+    List<PageAddedDetails> pages, {
+    // Presets refer to the supplied page names until the archive assigns IDs.
+    // An empty reference belongs to the page where the import was placed.
+    @Default([]) List<ExportPreset> exportPresets,
+    String? targetPage,
+  }) = PagesAdded;
 
   const factory DocumentEvent.pageChanged(
     String pageName, {
@@ -91,6 +96,7 @@ sealed class DocumentEvent extends ReplayEvent with _$DocumentEvent {
     @Uint8ListJsonConverter() @Default({}) Map<String, Uint8List> assets,
     String? pageName,
     String? layer,
+    @JsonKey(includeIfNull: false) List<ExportPreset>? exportPresets,
   }) = ElementsCreated;
 
   const factory DocumentEvent.elementsChanged(

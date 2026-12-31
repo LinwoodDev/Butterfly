@@ -1743,7 +1743,7 @@
   "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
   "persistentStateLocksDescription": "Remember lock settings when reopening a file",
   "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
   "persistentStateAutoThumbnail": "Automatic thumbnails",
   "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",

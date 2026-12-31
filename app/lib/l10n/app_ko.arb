@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "파일을 다시 열 때 선택한 도구 복원",
   "persistentStateLocksDescription": "파일을 다시 열 때 잠금 설정 복원",
   "persistentStateNavigatorDescription": "파일을 다시 열 때 탐색기 상태 복원",
-  "persistentStateLayersDescription": "파일을 다시 열 때 레이어 패널 상태 복원",
+  "persistentStateLayersDescription": "페이지별 활성 레이어와 문서 전체의 레이어 표시 설정 기억",
   "persistentStateAreasDescription": "파일을 다시 열 때 영역 패널 상태 복원",
   "persistentStateAutoThumbnail": "자동 미리보기",
   "persistentStateAutoThumbnailDescription": "문서별 스위치를 표시하고 문서를 닫을 때 미리보기 갱신 허용",

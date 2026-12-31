@@ -336,7 +336,7 @@ class FilesViewState extends State<FilesView> {
         type: extension == 'bin' ? '' : extension,
         document:
             template?.createDocument(name: name) ??
-            DocumentDefaults.createDocument(name: name),
+            ImportService.createImportDocument(extension, name: name),
         preserveEncrypted: true,
       );
       if (result == null) continue;

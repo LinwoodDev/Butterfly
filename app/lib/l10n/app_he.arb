@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "שמירת הכלי שנבחר לפתיחה חוזרת של הקובץ",
   "persistentStateLocksDescription": "שמירת הגדרות הנעילה לפתיחה חוזרת של הקובץ",
   "persistentStateNavigatorDescription": "שמירת מצב הנווט לפתיחה חוזרת של הקובץ",
-  "persistentStateLayersDescription": "שמירת מצב חלונית השכבות לפתיחה חוזרת של הקובץ",
+  "persistentStateLayersDescription": "שמירת השכבה הפעילה בכל עמוד והגדרות הנראות של השכבות במסמך כולו",
   "persistentStateAreasDescription": "שמירת מצב חלונית האזורים לפתיחה חוזרת של הקובץ",
   "persistentStateAutoThumbnail": "תמונות ממוזערות אוטומטיות",
   "persistentStateAutoThumbnailDescription": "הצגת מתג לכל מסמך ואפשרות לעדכן תמונות ממוזערות בסגירת מסמכים",

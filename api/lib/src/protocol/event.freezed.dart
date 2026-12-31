@@ -449,7 +449,7 @@ $DocumentEventCopyWith(DocumentEvent _, $Res Function(DocumentEvent) __);
 @JsonSerializable()
 
 class PagesAdded extends DocumentEvent {
-  const PagesAdded( List<PageAddedDetails> pages, { String? $type}): _pages = pages,$type = $type ?? 'pagesAdded',super._();
+  const PagesAdded( List<PageAddedDetails> pages, { List<ExportPreset> exportPresets = const [], this.targetPage,  String? $type}): _pages = pages,_exportPresets = exportPresets,$type = $type ?? 'pagesAdded',super._();
   factory PagesAdded.fromJson(Map<String, dynamic> json) => _$PagesAddedFromJson(json);
 
  final  List<PageAddedDetails> _pages;
@@ -459,6 +459,14 @@ class PagesAdded extends DocumentEvent {
   return EqualUnmodifiableListView(_pages);
 }
 
+ final  List<ExportPreset> _exportPresets;
+@JsonKey() List<ExportPreset> get exportPresets {
+  if (_exportPresets is EqualUnmodifiableListView) return _exportPresets;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_exportPresets);
+}
+
+ final  String? targetPage;
 
 @JsonKey(name: 'type')
 final String $type;
@@ -477,18 +485,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is PagesAdded&&const DeepCollectionEquality().equals(other.pages, _pages));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PagesAdded&&const DeepCollectionEquality().equals(other.pages, _pages)&&const DeepCollectionEquality().equals(other.exportPresets, _exportPresets)&&(identical(other.targetPage, targetPage) || other.targetPage == targetPage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_pages));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_pages),const DeepCollectionEquality().hash(_exportPresets),targetPage);
 }
 
 @override
 String toString() {
-    return 'DocumentEvent.pagesAdded(pages: $pages)';
+    return 'DocumentEvent.pagesAdded(pages: $pages, exportPresets: $exportPresets, targetPage: $targetPage)';
 }
 
 
@@ -499,7 +507,7 @@ abstract mixin class $PagesAddedCopyWith<$Res> implements $DocumentEventCopyWith
   factory $PagesAddedCopyWith(PagesAdded value, $Res Function(PagesAdded) _then) = _$PagesAddedCopyWithImpl;
 @useResult
 $Res call({
- List<PageAddedDetails> pages
+ List<PageAddedDetails> pages, List<ExportPreset> exportPresets, String? targetPage
 });
 
 
@@ -516,10 +524,12 @@ class _$PagesAddedCopyWithImpl<$Res>
 
 /// Create a copy of DocumentEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? pages = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? pages = null,Object? exportPresets = null,Object? targetPage = freezed,}) {
   return _then(PagesAdded(
 null == pages ? _self._pages : pages // ignore: cast_nullable_to_non_nullable
-as List<PageAddedDetails>,
+as List<PageAddedDetails>,exportPresets: null == exportPresets ? _self._exportPresets : exportPresets // ignore: cast_nullable_to_non_nullable
+as List<ExportPreset>,targetPage: freezed == targetPage ? _self.targetPage : targetPage // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -913,7 +923,7 @@ as Uint8List,
 @JsonSerializable()
 
 class ElementsCreated extends DocumentEvent {
-  const ElementsCreated( List<PadElement> elements, {@Uint8ListJsonConverter()  Map<String, Uint8List> assets = const {}, this.pageName, this.layer,  String? $type}): _elements = elements,_assets = assets,$type = $type ?? 'elementsCreated',super._();
+  const ElementsCreated( List<PadElement> elements, {@Uint8ListJsonConverter()  Map<String, Uint8List> assets = const {}, this.pageName, this.layer, @JsonKey(includeIfNull: false)  List<ExportPreset>? exportPresets,  String? $type}): _elements = elements,_assets = assets,_exportPresets = exportPresets,$type = $type ?? 'elementsCreated',super._();
   factory ElementsCreated.fromJson(Map<String, dynamic> json) => _$ElementsCreatedFromJson(json);
 
  final  List<PadElement> _elements;
@@ -932,6 +942,15 @@ class ElementsCreated extends DocumentEvent {
 
  final  String? pageName;
  final  String? layer;
+ final  List<ExportPreset>? _exportPresets;
+@JsonKey(includeIfNull: false) List<ExportPreset>? get exportPresets {
+  final value = _exportPresets;
+  if (value == null) return null;
+  if (_exportPresets is EqualUnmodifiableListView) return _exportPresets;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 
 @JsonKey(name: 'type')
 final String $type;
@@ -950,18 +969,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ElementsCreated&&const DeepCollectionEquality().equals(other.elements, _elements)&&const DeepCollectionEquality().equals(other.assets, _assets)&&(identical(other.pageName, pageName) || other.pageName == pageName)&&(identical(other.layer, layer) || other.layer == layer));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ElementsCreated&&const DeepCollectionEquality().equals(other.elements, _elements)&&const DeepCollectionEquality().equals(other.assets, _assets)&&(identical(other.pageName, pageName) || other.pageName == pageName)&&(identical(other.layer, layer) || other.layer == layer)&&const DeepCollectionEquality().equals(other.exportPresets, _exportPresets));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_elements),const DeepCollectionEquality().hash(_assets),pageName,layer);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_elements),const DeepCollectionEquality().hash(_assets),pageName,layer,const DeepCollectionEquality().hash(_exportPresets));
 }
 
 @override
 String toString() {
-    return 'DocumentEvent.elementsCreated(elements: $elements, assets: $assets, pageName: $pageName, layer: $layer)';
+    return 'DocumentEvent.elementsCreated(elements: $elements, assets: $assets, pageName: $pageName, layer: $layer, exportPresets: $exportPresets)';
 }
 
 
@@ -972,7 +991,7 @@ abstract mixin class $ElementsCreatedCopyWith<$Res> implements $DocumentEventCop
   factory $ElementsCreatedCopyWith(ElementsCreated value, $Res Function(ElementsCreated) _then) = _$ElementsCreatedCopyWithImpl;
 @useResult
 $Res call({
- List<PadElement> elements,@Uint8ListJsonConverter() Map<String, Uint8List> assets, String? pageName, String? layer
+ List<PadElement> elements,@Uint8ListJsonConverter() Map<String, Uint8List> assets, String? pageName, String? layer,@JsonKey(includeIfNull: false) List<ExportPreset>? exportPresets
 });
 
 
@@ -989,13 +1008,14 @@ class _$ElementsCreatedCopyWithImpl<$Res>
 
 /// Create a copy of DocumentEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? elements = null,Object? assets = null,Object? pageName = freezed,Object? layer = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? elements = null,Object? assets = null,Object? pageName = freezed,Object? layer = freezed,Object? exportPresets = freezed,}) {
   return _then(ElementsCreated(
 null == elements ? _self._elements : elements // ignore: cast_nullable_to_non_nullable
 as List<PadElement>,assets: null == assets ? _self._assets : assets // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,pageName: freezed == pageName ? _self.pageName : pageName // ignore: cast_nullable_to_non_nullable
 as String?,layer: freezed == layer ? _self.layer : layer // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,exportPresets: freezed == exportPresets ? _self._exportPresets : exportPresets // ignore: cast_nullable_to_non_nullable
+as List<ExportPreset>?,
   ));
 }
 

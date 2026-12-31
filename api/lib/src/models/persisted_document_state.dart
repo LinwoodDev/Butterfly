@@ -109,6 +109,7 @@ class const PersistedNavigatorState({
 sealed class PersistedLayerState with _$PersistedLayerState {
   const factory PersistedLayerState({
     @Default('') String currentLayer,
+    @Default({}) Map<String, String> pageLayers,
     @Default('') String currentCollection,
     @Default({}) Set<String> invisibleLayers,
   }) = _PersistedLayerState;

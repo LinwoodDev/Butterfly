@@ -165,14 +165,12 @@ DocumentLoadSuccess _removeUnusedAssets(
 }
 
 Area _createDuplicatedArea(Area area, List<Area> existingAreas) {
-  final baseName = area.name.isEmpty ? 'Area' : area.name;
-  final existingNames = existingAreas.map((e) => e.name).toSet();
-  var name = baseName;
-  var count = 1;
-  while (existingNames.contains(name)) {
-    name = '$baseName (${count++})';
-  }
-  return area.copyWith(name: name);
+  return area.copyWith(
+    name: reserveUniqueName(
+      existingAreas.map((e) => e.name).toSet(),
+      area.name.isEmpty ? 'Area' : area.name,
+    ),
+  );
 }
 
 // The destination is local. Other editors receive a regular page change.
@@ -185,7 +183,6 @@ class _PageWithArea extends PageChanged {
 
 class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   final _elementEdits = Lock();
-  var _drawingLayers = <String, String>{};
   final _historyReloadRunner = CoalescedAsyncRunner(
     delay: const Duration(milliseconds: 50),
   );
@@ -251,10 +248,6 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   ) {
     if (renamed.isEmpty) return current.info;
     editorController.editorSessionCubit?.renamePages(renamed);
-    _drawingLayers = {
-      for (final entry in _drawingLayers.entries)
-        renamed[entry.key] ?? entry.key: entry.value,
-    };
     return _renamePresetReferences(current, renamed: renamed);
   }
 
@@ -269,6 +262,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     // archive, preferring exact page IDs as in ExportSource.fromPreset.
     final pages = current.data.getPagesWithNames();
     final pageIds = {
+      ...renamed,
       for (final (name, id) in pages.reversed)
         if (name.isNotEmpty) name: renamed[id] ?? id,
       for (final (_, id) in pages) id: renamed[id] ?? id,
@@ -391,18 +385,23 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
 
   void _init() {
-    final initial = state;
-    if (initial is DocumentLoadSuccess) {
-      _drawingLayers[initial.pageName] = initial.currentLayer;
-    }
-
     Future<void> addPages(PagesAdded event, Emitter<DocumentState> emit) async {
       final current = state;
       if (current is! DocumentLoadSuccess || event.pages.isEmpty) return;
-      var data = current.data.setPage(current.page, current.pageName).$1;
+      var (data, currentId) = current.data.setPage(
+        current.page,
+        current.pageName,
+      );
       final imported = <String, String>{};
+      final importedPages = <String, String>{
+        if (event.exportPresets.isNotEmpty)
+          '': event.targetPage?.isNotEmpty == true
+              ? event.targetPage!
+              : currentId,
+      };
       // Multiple insertions can renumber the same page more than once.
       final pageIds = {
+        if (current.pageName != currentId) current.pageName: currentId,
         if (event.pages.any((details) => details.index != null))
           for (final id in data.getPages(true)) id: id,
       };
@@ -432,14 +431,22 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         );
         if (moved.isNotEmpty) {
           pageIds.updateAll((_, id) => moved[id] ?? id);
+          importedPages.updateAll((_, id) => moved[id] ?? id);
+        }
+        if (event.exportPresets.isNotEmpty && details.name.isNotEmpty) {
+          importedPages[details.name] = pageName;
         }
       }
       pageIds.removeWhere((oldId, newId) => oldId == newId);
+      final info = _renamePageReferences(
+        current,
+        pageIds,
+      ).withImportedPresets(event.exportPresets, importedPages);
       await _saveState(
         emit,
         state: current.copyWith(
           data: data,
-          info: _renamePageReferences(current, pageIds),
+          info: info,
           page: page,
           pageName: pageName,
           currentAreaName: getInitialArea(page),
@@ -593,7 +600,6 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         reset: pageChanged,
       );
       editorController.editorSessionCubit?.removePage(event.page);
-      _drawingLayers.remove(event.page);
     });
     on<ThumbnailCaptured>((event, emit) {
       final current = state;
@@ -624,8 +630,12 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final renderers = isOffscreen
           ? <Renderer<PadElement>>[]
           : elements.map((e) => Renderer.fromInstance(e, layer)).toList();
+      final presets = event.exportPresets;
       _savePageState(
         emit,
+        info: presets == null
+            ? null
+            : current.info.withImportedPresets(presets, {'': current.pageName}),
         state: current.copyWith(
           data: data,
           page: current.page.mapLayer(
@@ -1457,7 +1467,6 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
       final newState = current.copyWith(currentLayer: event.name);
-      _drawingLayers[current.pageName] = event.name;
       emit(newState);
       editorController.editorSessionCubit?.updateLayer(
         currentLayer: event.name,
@@ -1522,14 +1531,12 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
             .map((preset) {
               final area = preset.area;
               if (area == null) return null;
-              final baseName = area.name.isEmpty ? 'Area' : area.name;
-              var name = baseName;
-              var count = 1;
-              while (existingNames.contains(name)) {
-                name = '$baseName (${count++})';
-              }
-              existingNames.add(name);
-              return area.copyWith(name: name);
+              return area.copyWith(
+                name: reserveUniqueName(
+                  existingNames,
+                  area.name.isEmpty ? 'Area' : area.name,
+                ),
+              );
             })
             .nonNulls
             .toList();
@@ -2156,23 +2163,19 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     state ??= this.state as DocumentLoadSuccess;
     final session = editorController.editorSessionCubit;
     if (oldState != null && oldState.pageName != state.pageName) {
+      session?.updatePage(state.pageName);
       if (reset) {
+        if (session == null) editorController.transformCubit.reset();
         state = state.copyWith(
           currentLayer: state.page.drawingLayer(
             state.invisibleLayers,
-            preferred: _drawingLayers[state.pageName] ?? oldState.currentLayer,
+            preferred: session?.state.layers.currentLayer,
           ),
         );
       }
-      if (session != null) {
-        session.updatePage(state.pageName);
-      } else if (reset) {
-        editorController.transformCubit.reset();
-      }
     }
-    if (oldState?.currentLayer != state.currentLayer ||
+    if (session?.state.layers.currentLayer != state.currentLayer ||
         oldState?.invisibleLayers != state.invisibleLayers) {
-      _drawingLayers[state.pageName] = state.currentLayer;
       session?.updateLayer(
         currentLayer: state.currentLayer,
         invisibleLayers: state.invisibleLayers,
@@ -2680,6 +2683,16 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   void _onHistoryRestored(DocumentState previous) {
     final controller = _editorController;
     if (identical(previous, state) || controller == null) return;
+    final restored = state;
+    if (restored is DocumentLoadSuccess) {
+      controller.editorSessionCubit
+        ?..updatePage(restored.pageName)
+        ..updateLayer(
+          currentLayer: restored.currentLayer,
+          currentCollection: restored.currentCollection,
+          invisibleLayers: restored.invisibleLayers,
+        );
+    }
     controller.toolCubit.state.handler.onDocumentRestored(this);
     _scheduleHistoryReload();
     controller.markDocumentChanged(this);
