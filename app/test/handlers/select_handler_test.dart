@@ -379,6 +379,45 @@ void main() {
   });
 
   test(
+    'repeated taps step through overlapping elements in reverse paint order',
+    () async {
+      final context = _Context();
+      final bloc = _Bloc();
+      final handler = SelectHandler(SelectTool());
+      const camera = CameraTransform(1, Offset.zero, 1, 0);
+      final stack = {
+        for (final size in [300.0, 250.0, 200.0])
+          ShapeRenderer(
+            ShapeElement(
+              firstPosition: const Point(0, 0),
+              secondPosition: Point(size, size),
+            ),
+          ),
+      };
+      when(() => context.getCameraTransform()).thenReturn(camera);
+      when(() => context.getSettings()).thenReturn(const ButterflySettings());
+      when(() => context.getViewState()).thenReturn(const EditorViewState());
+      when(() => context.getDocumentBloc()).thenReturn(bloc);
+      when(() => context.isCtrlPressed).thenReturn(false);
+      when(() => context.refresh()).thenAnswer((_) async {});
+      when(
+        () => bloc.rayCast(any(), any(), useCollection: false, useLayer: false),
+      ).thenAnswer((_) async => stack);
+      // The hit tolerance can include an object just outside its bounds.
+      for (final point in [const Offset(100, 100), const Offset(-1, 100)]) {
+        for (final item in [...stack.toList().reversed, stack.last]) {
+          handler.onTapUp(
+            TapUpDetails(localPosition: point, kind: PointerDeviceKind.mouse),
+            context,
+          );
+          await pumpEventQueue();
+          expect(handler.getSelectionRect(), item.expandedRect);
+        }
+      }
+    },
+  );
+
+  test(
     'clicking outside a selection removes its transform hit target',
     () async {
       final context = _Context();

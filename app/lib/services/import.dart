@@ -93,6 +93,26 @@ Future<void> prepareImportedRenderers(
   ),
 );
 
+// Presets without visible areas store their own crop in canvas coordinates.
+List<AreaPreset> placePreset(ExportPreset preset, CameraTransform placement) =>
+    [
+      for (final entry in preset.areas)
+        if (entry.area case final area?)
+          entry.copyWith(area: placeImportedArea(area, placement))
+        else
+          entry,
+    ];
+
+typedef _PdfLayerNames = ({String source, String notes});
+
+List<DocumentLayer> _pdfLayers(
+  _PdfLayerNames names,
+  List<PadElement> content,
+) => [
+  DocumentLayer(id: createUniqueId(), name: names.source, content: content),
+  DocumentLayer(id: createUniqueId(), name: names.notes),
+];
+
 class ImportResult {
   final ImportService service;
   final NoteData? document;
@@ -105,6 +125,7 @@ class ImportResult {
   final bool choosePosition;
   final bool documentReady;
   final List<ExportPreset> exportPresets;
+  final _PdfLayerNames? pdfLayers;
 
   ImportResult({
     required this.service,
@@ -116,6 +137,7 @@ class ImportResult {
     this.areas = const [],
     this.packs = const [],
     this.exportPresets = const [],
+    this.pdfLayers,
     this.choosePosition = false,
   }) : documentReady = false;
   ImportResult.ready({required this.service, required NoteData this.document})
@@ -138,6 +160,7 @@ class ImportResult {
           .toList(),
       areas = const [],
       exportPresets = const [],
+      pdfLayers = null,
       choosePosition = false,
       documentReady = true;
   ImportResult.file({required ImportService service, required NoteFile file})
@@ -167,15 +190,33 @@ class ImportResult {
     }
     final importAssets = _importAssets;
     final state = service._getState();
+    final names = pdfLayers;
+    final pageId = names == null
+        ? ''
+        : state?.pageName ?? document.getPages(true).firstOrNull ?? '';
     DocumentPage page =
-        state?.page ?? document.getPage() ?? DocumentDefaults.createPage();
+        state?.page ??
+        document.getPage(pageId) ??
+        DocumentDefaults.createPage();
     List<PadElement> imported;
     (document, imported) = await importAssetsAsync(
       document,
       elements,
       assets: importAssets,
     );
-    if (imported.isNotEmpty) {
+    if (names != null && imported.isNotEmpty) {
+      page = page.copyWith(
+        layers: [...page.layers, ..._pdfLayers(names, imported)],
+        areas: [...page.areas, ...areas],
+      );
+      document = document.setPage(page, pageId).$1;
+    } else if (names != null &&
+        pages.isNotEmpty &&
+        document.getPages().singleOrNull == '' &&
+        page == DocumentPage(backgrounds: page.backgrounds)) {
+      // The first PDF page replaces the empty starter canvas.
+      document = document.removePage(pageId);
+    } else if (imported.isNotEmpty) {
       page = page.copyWith(
         layers: [
           DocumentLayer(
@@ -184,8 +225,9 @@ class ImportResult {
           ),
         ],
       );
-      document = document.setPage(page).$1;
+      document = document.setPage(page, pageId).$1;
     }
+    final pageIds = <String, String>{};
     for (final (name, page) in pages) {
       final layers = <DocumentLayer>[];
       for (final layer in page.layers) {
@@ -197,9 +239,28 @@ class ImportResult {
         );
         layers.add(layer.copyWith(content: imported));
       }
-      (document, _) = document.addPage(
+      final String id;
+      (document, id) = document.addPage(
         page.copyWith(layers: layers),
         name ?? '',
+      );
+      if (name != null) pageIds[name] = id;
+    }
+    if (exportPresets.isNotEmpty) {
+      final info = document.getInfo() ?? DocumentDefaults.createInfo();
+      document = document.setInfo(
+        info.copyWith(
+          exportPresets: [
+            ...info.exportPresets,
+            for (final preset in exportPresets)
+              preset.copyWith(
+                areas: [
+                  for (final area in preset.areas)
+                    area.copyWith(page: pageIds[area.page] ?? area.page),
+                ],
+              ),
+          ],
+        ),
       );
     }
     for (final pack in packs) {
@@ -224,6 +285,7 @@ class ImportResult {
     for (final MapEntry(key: path, value: data) in _archiveAssets.entries) {
       bloc?.add(AssetUpdated(path, data));
     }
+    var presets = exportPresets;
     if (choosePosition &&
         state != null &&
         (elements.isNotEmpty || areas.isNotEmpty)) {
@@ -234,7 +296,8 @@ class ImportResult {
         areas: areas,
         assets: _importAssets,
       );
-      final handler = ImportHandler(tool);
+      final handler = ImportHandler(tool, presets: presets);
+      presets = const [];
       await handler.prepare(state, controller.transformCubit);
       if (bloc.isClosed) {
         handler.dispose(bloc);
@@ -282,6 +345,9 @@ class ImportResult {
         placedAreas = areas
             .map((area) => placeImportedArea(area, placement))
             .toList();
+        presets = [
+          for (final p in presets) p.copyWith(areas: placePreset(p, placement)),
+        ];
         if (bloc.isClosed) return;
       }
       bloc
@@ -306,8 +372,10 @@ class ImportResult {
           ),
         );
     }
-    // PagesAdded takes a document snapshot before loading page assets. Include
-    // the selected packs in that snapshot so the completed import keeps them.
+    // PagesAdded snapshots the document before loading its assets.
+    for (final preset in presets) {
+      bloc?.add(ExportPresetCreated(preset.name, preset.areas));
+    }
     for (final pack in packs) {
       bloc?.add(PackAdded(pack));
     }
@@ -319,9 +387,6 @@ class ImportResult {
               .toList(),
         ),
       );
-    }
-    for (final preset in exportPresets) {
-      bloc?.add(ExportPresetCreated(preset.name, preset.areas));
     }
   }
 }
@@ -835,6 +900,7 @@ class ImportService(
 
     final elements = <PadElement>[];
     final areas = <Area>[];
+    final presets = <ExportPreset>[];
     var y = 0.0;
     for (final result in results) {
       final renderers = result.elements.map(Renderer.fromInstance).toList();
@@ -843,6 +909,13 @@ class ImportService(
         ...result.areas.map((e) => e.rect),
       ].fold<Rect?>(null, (rect, next) => rect?.expandToInclude(next) ?? next);
       final offset = Offset(0, y);
+      for (final p in result.exportPresets) {
+        presets.add(
+          result.pages.isEmpty
+              ? p.copyWith(areas: placePreset(p, CameraTransform(1, offset)))
+              : p,
+        );
+      }
       elements.addAll(
         renderers.map(
           (e) => e.transform(position: offset)?.element ?? e.element,
@@ -863,7 +936,10 @@ class ImportService(
       assets: {for (final result in results) ...result.assets},
       pages: results.expand((e) => e.pages).toList(),
       packs: results.expand((e) => e.packs).toList(),
-      exportPresets: results.expand((e) => e.exportPresets).toList(),
+      pdfLayers: results.every((e) => e.pdfLayers != null)
+          ? results.first.pdfLayers
+          : null,
+      exportPresets: presets,
       choosePosition: results.any((e) => e.choosePosition),
     );
   }
@@ -1362,15 +1438,19 @@ class ImportService(
 
       dialog ??= showLoadingDialog(context);
       final selectedElements = <PdfElement>[];
+      final layerNames = (source: localizations.pdf, notes: localizations.note);
       final areas = <Area>[];
       final documentPages = <(String?, DocumentPage)>[];
       final exportPresetAreas = <AreaPreset>[];
       var y = firstPos.dy;
       var current = 0;
-      final state = bloc?.state;
-      final backgrounds = state is DocumentLoadSuccess
-          ? state.page.backgrounds
-          : (document.getPage()?.backgrounds ?? const <Background>[]);
+      final state = _getState();
+      final pageId =
+          state?.pageName ?? document.getPages(true).firstOrNull ?? '';
+      final backgrounds =
+          state?.page.backgrounds ??
+          document.getPage(pageId)?.backgrounds ??
+          const <Background>[];
       final pdfSource = spreadToPages
           ? document.importPdf(bytes).$2
           : '$kAssetScheme://${createUniqueId()}';
@@ -1403,29 +1483,24 @@ class ImportService(
             documentPages.add((
               pageName,
               DocumentPage(
-                layers: [
-                  DocumentLayer(content: [element], id: createUniqueId()),
-                ],
+                layers: _pdfLayers(layerNames, [element]),
                 areas: [if (createAreas) area],
                 backgrounds: backgrounds,
               ),
             ));
-            exportPresetAreas.add(
-              AreaPreset(name: createAreas ? pageName : '', page: pageName),
-            );
           } else {
             selectedElements.add(element);
-            areas.add(area);
+            if (createAreas) areas.add(area);
+            y += height;
+          }
+          if (createExportPreset) {
             exportPresetAreas.add(
               AreaPreset(
                 name: pageName,
-                page:
-                    (state as DocumentLoadSuccess?)?.pageName ??
-                    document.getPages(true).firstOrNull ??
-                    '',
+                area: createAreas ? null : area,
+                page: spreadToPages ? pageName : pageId,
               ),
             );
-            y += height;
           }
         } catch (e, stackTrace) {
           showDialog(
@@ -1442,12 +1517,13 @@ class ImportService(
         service: this,
         document: document,
         elements: selectedElements,
+        pdfLayers: layerNames,
         pages: documentPages,
-        areas: spreadToPages ? [] : areas,
+        areas: areas,
         choosePosition: position == null,
         assets: {pdfSource: bytes},
         exportPresets: [
-          if (exportPresetAreas.isNotEmpty && createExportPreset)
+          if (exportPresetAreas.isNotEmpty)
             ExportPreset(
               name: (name?.isEmpty ?? true) ? localizations.pdf : name!,
               areas: exportPresetAreas,

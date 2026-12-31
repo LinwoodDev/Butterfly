@@ -6,13 +6,26 @@ import 'package:archive/archive.dart';
 import 'package:butterfly/api/image.dart';
 import 'package:butterfly/api/save.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
+import 'package:butterfly/cubits/editor_runtime.dart';
+import 'package:butterfly/helpers/element.dart';
 import 'package:butterfly/helpers/pdf.dart';
+import 'package:butterfly/helpers/rect.dart';
+import 'package:butterfly/helpers/svg.dart';
 import 'package:butterfly/models/viewport.dart';
+import 'package:butterfly/renderers/renderer.dart';
+import 'package:butterfly/services/asset.dart';
+import 'package:butterfly/services/font.dart';
+import 'package:butterfly/services/pdf_annotations.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
-import 'package:pdfrx/pdfrx.dart';
+import 'package:pdfrx_plus/pdfrx_plus.dart';
 import 'package:synchronized/synchronized.dart';
+
+part 'pdf_export.dart';
+part 'pdf_svg.dart';
+
+enum PdfExportMode { vector, ink, raster }
 
 enum ExportFormat {
   png('image/png', 'public.png'),
@@ -236,6 +249,41 @@ class DocumentExportSource extends ExportSource {
       _disposeViewport(viewport);
     }
   });
+
+  /// Each visible placement defines a crop, including notes on top of it.
+  List<ExportItem> pdfPages(PdfElement selected, {required bool all}) {
+    final items = <ExportItem>[];
+    for (final id in all ? pages.map((p) => p.$2) : [currentPage]) {
+      final page = _page(id);
+      for (final layer in page.layers) {
+        if (state.invisibleLayers.contains(layer.id)) continue;
+        for (final pdf in layer.content.whereType<PdfElement>()) {
+          if (pdf.source != selected.source ||
+              (!all && pdf.id != selected.id)) {
+            continue;
+          }
+          final bounds = PdfRenderer.forPlacement(
+            pdf,
+            page.areas,
+          ).expandedRect!;
+          if (bounds.isEmpty) continue;
+          items.add(
+            ExportItem(
+              'PDF ${pdf.page + 1}',
+              id,
+              ImageExportOptions(
+                x: bounds.left,
+                y: bounds.top,
+                width: bounds.width,
+                height: bounds.height,
+              ),
+            ),
+          );
+        }
+      }
+    }
+    return items;
+  }
 
   @override
   List<ExportItem> areas(String id) => [
@@ -512,6 +560,7 @@ Future<ExportOutput> buildExport(
   List<ExportItem> selection,
   ExportFormat format, {
   ImageEncodingOptions encoding = const ImageEncodingOptions(),
+  PdfExportMode pdfMode = .vector,
   void Function(double progress)? onProgress,
 }) async {
   if (selection.isEmpty) {
@@ -521,7 +570,14 @@ Future<ExportOutput> buildExport(
   for (final item in items) {
     validateExportOptions(item.options);
   }
-  if (format == .pdf) return _buildPdf(source, items, onProgress);
+  if (format == .pdf) {
+    if (source is DocumentExportSource && pdfMode != .raster) {
+      return source._lock.synchronized(
+        () => _buildVectorPdf(source, items, pdfMode, onProgress),
+      );
+    }
+    return _buildRasterPdf(source, items, onProgress);
+  }
   final files = <(String, Uint8List)>[];
   final names = <String>{};
   for (var i = 0; i < items.length; i++) {
@@ -565,7 +621,7 @@ Uint8List _zipExports(List<(String, Uint8List)> files) {
   return Uint8List.fromList(ZipEncoder().encode(archive));
 }
 
-Future<ExportOutput> _buildPdf(
+Future<ExportOutput> _buildRasterPdf(
   ExportSource source,
   List<ExportItem> items,
   void Function(double)? onProgress,

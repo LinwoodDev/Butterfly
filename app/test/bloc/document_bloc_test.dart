@@ -2376,6 +2376,7 @@ void main() {
     final state = bloc.state as DocumentLoadSuccess;
     expect(state.pageName, secondPageName);
     expect(state.page, secondPage);
+    expect(state.currentLayer, secondPage.layers.last.id);
     expect(
       trackingController.rendererCubit.renderers.map((e) => e.element.id),
       [secondElement.id],

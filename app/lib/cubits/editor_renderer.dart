@@ -881,7 +881,7 @@ class RendererCubit(
     pictureToImage,
   }) async {
     final rendererCubit = this;
-    final exportSize = _exportSize(options);
+    final exportSize = RendererCubit.exportSize(options);
     final realWidth = (exportSize.width * options.quality).ceil();
     final realHeight = (exportSize.height * options.quality).ceil();
     if (options.width <= 0 || options.height <= 0) {
@@ -893,7 +893,7 @@ class RendererCubit(
     var rasterQuality = options.quality;
     var rasterWidth = realWidth;
     var rasterHeight = realHeight;
-    var transform = _exportTransform(options, pixelRatio: rasterQuality);
+    var transform = exportTransform(options, pixelRatio: rasterQuality);
     final viewport = cameraViewport != null
         ? cameraViewport.unbake(rendererStates: const {})
         : rendererCubit.state.cameraViewport.unbake(
@@ -978,7 +978,7 @@ class RendererCubit(
           rasterQuality = supportedQuality;
           rasterWidth = max(1, (exportSize.width * rasterQuality).floor());
           rasterHeight = max(1, (exportSize.height * rasterQuality).floor());
-          transform = _exportTransform(options, pixelRatio: rasterQuality);
+          transform = exportTransform(options, pixelRatio: rasterQuality);
           if (docState != null) {
             await Future.wait(
               visibleRenderers.map(
@@ -1070,7 +1070,7 @@ class RendererCubit(
   }) async {
     final rendererCubit = this;
     final xml = XmlDocument();
-    final exportSize = _exportSize(options);
+    final exportSize = RendererCubit.exportSize(options);
     final svg = xml.createElement(
       'svg',
       attributes: {
@@ -1091,7 +1091,7 @@ class RendererCubit(
     }
     final firstCameraChild = svg.children.length;
 
-    final transform = _exportTransform(options, pixelRatio: 1);
+    final transform = exportTransform(options, pixelRatio: 1);
     final context = SvgRenderContext(assetService, transform, exportSize);
     final rect = transform.localToGlobalRect(Offset.zero & exportSize);
     if (options.renderBackground) {
@@ -1135,14 +1135,14 @@ class RendererCubit(
     return xml;
   }
 
-  Size _exportSize(ExportOptions options) {
+  static Size exportSize(ExportOptions options) {
     final padding = options.padding;
     final horizontal = max(0.0, padding.left) + max(0.0, padding.right);
     final vertical = max(0.0, padding.top) + max(0.0, padding.bottom);
     return Size(options.width + horizontal, options.height + vertical);
   }
 
-  CameraTransform _exportTransform(
+  static CameraTransform exportTransform(
     ExportOptions options, {
     double pixelRatio = 1,
   }) {

@@ -20,6 +20,20 @@ class const AvailableFontFamily({
 }) {}
 
 class FontService(final ButterflyFileSystem _fileSystem) {
+  // FontLoader registers families globally. Keep the same face for exports.
+  static final _faces = <String, Uint8List>{};
+
+  static Future<Uint8List?> fontData(
+    String family, {
+    bool italic = false,
+  }) async {
+    if (!kBundledFontFamilies.contains(family)) return _faces[family];
+    final name = family.replaceAll(' ', '') + (italic ? '-Italic' : '');
+    return _faces[name] ??= Uint8List.sublistView(
+      await rootBundle.load('fonts/$name-Variable.ttf'),
+    );
+  }
+
   Future<List<String>>? _systemFonts;
   Future<List<AvailableFontFamily>>? _availableFonts;
   Future<void>? _initialFontLoad;
@@ -89,6 +103,7 @@ class FontService(final ButterflyFileSystem _fileSystem) {
     final loading = _loadedFonts.putIfAbsent(family, () async {
       final loader = FontLoader(family)..addFont(Future.value(data));
       await loader.load();
+      _faces[family] = Uint8List.sublistView(data);
     });
     try {
       await loading;

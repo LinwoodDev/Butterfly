@@ -1,5 +1,13 @@
 part of '../renderer.dart';
 
+/// A navigation target only. The PDF owns the text and anchor.
+class PdfCommentWaypoint extends Waypoint {
+  final PdfElement pdf;
+  final String key;
+  PdfCommentWaypoint(this.pdf, this.key, String text, Point<double> position)
+    : super(text, position);
+}
+
 class PdfRenderer extends Renderer<PdfElement> {
   static const _maxDimension = 2048.0;
   final AsyncResource<({ui.Image image, double? scale})> _image;
@@ -19,6 +27,105 @@ class PdfRenderer extends Renderer<PdfElement> {
          value: image == null ? null : (image: image, scale: renderedScale),
          ownsValue: ownsImage,
        );
+
+  // Invalidate with the original document. Never cache edits or placement.
+  static final _comments = Expando<Map<int, Future<PdfAnnotations>>>();
+
+  factory PdfRenderer.forPlacement(PdfElement element, List<Area> areas) {
+    final renderer = PdfRenderer(element);
+    if (element.constraints case DynamicElementConstraints(includeArea: true)) {
+      renderer.area = areas.firstWhereOrNull(
+        (a) => a.rect.overlaps(renderer.rect),
+      );
+    }
+    return renderer;
+  }
+
+  static Future<List<PdfCommentWaypoint>> commentWaypoints(
+    NoteData document,
+    AssetService assets,
+    Iterable<PdfElement> elements,
+    List<Area> areas,
+  ) async {
+    final results = <PdfCommentWaypoint>[];
+    for (final element in elements) {
+      final pdf = await assets.getPdfDocument(element.source, document);
+      final page = pdf?.pages.elementAtOrNull(element.page);
+      if (page == null || pdf == null) continue;
+      final cache = _comments[pdf] ??= {};
+      try {
+        final notes = await (cache[element.page] ??= PdfAnnotations.read(
+          page,
+          commentsOnly: true,
+        ));
+        final renderer = PdfRenderer.forPlacement(element, areas);
+        final size = renderer._signedSize;
+        for (final mark in notes.marks(
+          element.annotationChanges,
+          commentsOnly: true,
+        )) {
+          final text = mark.spec.content.trim();
+          if (text.isEmpty) continue;
+          final p = notes.bounds(mark).center;
+          final point = renderer.transformPoint(
+            element.position.toOffset() +
+                Offset(
+                  p.dx * size.dx / notes.geometry.width,
+                  p.dy * size.dy / notes.geometry.height,
+                ),
+          );
+          results.add(
+            PdfCommentWaypoint(element, mark.key, text, point.toPoint()),
+          );
+        }
+      } catch (e, trace) {
+        cache.remove(element.page);
+        talker.error('Could not read PDF comments', e, trace);
+      }
+    }
+    return results;
+  }
+
+  @override
+  ContextMenuItem? getContextMenuItem(
+    DocumentBloc bloc,
+    BuildContext context,
+  ) => element.id == null || bloc.embedding?.editable == false
+      ? null
+      : ContextMenuItem(
+          icon: const PhosphorIcon(PhosphorIconsLight.filePdf),
+          label: AppLocalizations.of(context).editPdfPage,
+          onPressed: () {
+            Navigator.of(context).pop(true);
+            editPdfPage(context, bloc, element);
+          },
+        );
+
+  Offset _relativePosition(Offset world) =>
+      _inverseTransformPoint(world, rect.center, rotation * pi / 180, shear) -
+      element.position.toOffset();
+
+  bool containsCanvasPoint(Offset world) =>
+      !rect.isEmpty &&
+      Rect.fromPoints(
+        Offset.zero,
+        _signedSize,
+      ).contains(_relativePosition(world));
+
+  Offset pagePoint(Offset world, PdfPageGeometry geometry) {
+    final p = _relativePosition(world);
+    final size = _signedSize;
+    return Offset(
+      p.dx * geometry.width / size.dx,
+      p.dy * geometry.height / size.dy,
+    );
+  }
+
+  void transformPageCanvas(Canvas canvas, PdfPageGeometry geometry) {
+    final size = _signedSize;
+    canvas.translate(element.position.x, element.position.y);
+    canvas.scale(size.dx / geometry.width, size.dy / geometry.height);
+  }
 
   Offset get _signedSize {
     final constraints = element.constraints;
@@ -289,16 +396,23 @@ class PdfRenderer extends Renderer<PdfElement> {
         final width = max(1, (renderRect.width * renderScale).toInt());
         final height = max(1, (renderRect.height * renderScale).toInt());
 
-        final raster = await data.pages
-            .elementAtOrNull(element.page)
-            ?.render(
-              x: 0,
-              y: 0,
-              width: width,
-              height: height,
-              fullWidth: width.toDouble(),
-              fullHeight: height.toDouble(),
-            );
+        final page = data.pages.elementAtOrNull(element.page);
+        final copy = page != null && element.annotationChanges.isNotEmpty
+            ? await editedPdfPage(page, element)
+            : null;
+        final PdfImage? raster;
+        try {
+          raster = await (copy?.pages.single ?? page)?.render(
+            x: 0,
+            y: 0,
+            width: width,
+            height: height,
+            fullWidth: width.toDouble(),
+            fullHeight: height.toDouble(),
+          );
+        } finally {
+          await copy?.dispose();
+        }
         if (raster == null) {
           if (!task.isCanceled) _loadFailed = true;
           return null;

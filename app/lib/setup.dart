@@ -4,12 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:pdfrx/pdfrx.dart';
+import 'package:pdfrx_plus/pdfrx_plus.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'main.dart';
 
 Future<void> setup({required bool nativeTitleBar}) async {
+  configurePdfrxPlus();
   await pdfrxFlutterInitialize();
+  await initializePdfrxPlus();
   if (!kIsWeb && isWindow) {
     final window = WindowManager.instance.getCurrent();
     if (window != null) {

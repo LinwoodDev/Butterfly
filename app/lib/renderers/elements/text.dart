@@ -276,6 +276,20 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     return placeholders;
   }
 
+  // Keep the editor's wrapping, alignment and baselines for both SVG and PDF.
+  Iterable<(ui.LineMetrics, TextRange)> _exportLines(
+    TextPainter painter,
+  ) sync* {
+    painter.layout(maxWidth: rect.width);
+    for (final line in painter.computeLineMetrics()) {
+      final position = painter.getPositionForOffset(
+        Offset(line.left + line.width / 2, line.baseline - line.ascent / 2),
+      );
+      final range = painter.getLineBoundary(position);
+      if (!range.isCollapsed) yield (line, range);
+    }
+  }
+
   @override
   void buildSvg(
     XmlDocument xml,
@@ -290,19 +304,12 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
       return;
     }
     final paragraph = getParagraph(document);
-    painter!.layout(maxWidth: rect.width);
     final origin = element.getOffset(rect.height);
     final styles = _getStyle();
     final paragraphStyle = styles.resolveParagraphProperty(paragraph.property);
     var spanIndex = 0;
     var spanStart = 0;
-    for (final line in painter.computeLineMetrics()) {
-      // Reuse the editor's wrapping, horizontal alignment and baselines.
-      final position = painter.getPositionForOffset(
-        Offset(line.left + line.width / 2, line.baseline - line.ascent / 2),
-      );
-      final range = painter.getLineBoundary(position);
-      if (range.isCollapsed) continue;
+    for (final (line, range) in _exportLines(painter!)) {
       final textElement = svg.createElement(
         'text',
         attributes: {

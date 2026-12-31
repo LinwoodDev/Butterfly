@@ -4,6 +4,8 @@ class _ExportConfigurationPane extends StatelessWidget {
   final ExportItem? item;
   final ExportFormat format;
   final ImageEncodingOptions encoding;
+  final PdfExportMode pdfMode;
+  final ValueChanged<PdfExportMode> onPdfModeChanged;
   final String? error;
   final bool compact;
   final _PaddingMode? paddingMode;
@@ -16,6 +18,8 @@ class _ExportConfigurationPane extends StatelessWidget {
     required this.item,
     required this.format,
     required this.encoding,
+    required this.pdfMode,
+    required this.onPdfModeChanged,
     this.error,
     required this.compact,
     this.paddingMode,
@@ -95,6 +99,41 @@ class _ExportConfigurationPane extends StatelessWidget {
               ],
             ),
           ),
+          if (format == .pdf) ...[
+            const SizedBox(height: 12),
+            DropdownMenuFormField<PdfExportMode>(
+              key: const ValueKey('pdf-export-mode'),
+              initialSelection: pdfMode,
+              selectOnly: true,
+              expandedInsets: .zero,
+              label: Text(l.pdfExportMode),
+              dropdownMenuEntries: [
+                for (final mode in PdfExportMode.values)
+                  DropdownMenuEntry(
+                    value: mode,
+                    label: switch (mode) {
+                      .vector => l.pdfVector,
+                      .ink => l.pdfInk,
+                      .raster => l.pdfRaster,
+                    },
+                  ),
+              ],
+              onSelected: (mode) {
+                if (mode != null) onPdfModeChanged(mode);
+              },
+            ),
+            const SizedBox(height: 4),
+            Text(
+              switch (pdfMode) {
+                .ink => l.pdfInkHint,
+                .vector => l.pdfVectorHint,
+                .raster => l.pdfRasterHint,
+              },
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
           if (error != null)
             Padding(
               padding: const EdgeInsets.only(top: 12),

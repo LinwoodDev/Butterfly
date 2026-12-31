@@ -26,6 +26,8 @@ Future<void> showExportDialog(
   ExportFormat? format,
   ExportOptions? options,
   List<AreaPreset>? areas,
+  PdfElement? pdf,
+  bool allPdfPages = false,
 }) {
   bloc ??= context.read<DocumentBloc>();
   final state = bloc.state;
@@ -44,7 +46,9 @@ Future<void> showExportDialog(
       rotation: transform.rotation,
     ),
   );
-  final items = areas != null && areas.isNotEmpty
+  final items = pdf != null
+      ? source.pdfPages(pdf, all: allPdfPages)
+      : areas != null && areas.isNotEmpty
       ? source.fromPreset(ExportPreset(areas: areas))
       : options == null
       ? null
@@ -82,6 +86,7 @@ class BatchExportDialog extends StatefulWidget {
 class _BatchExportDialogState extends State<BatchExportDialog> {
   ExportFormat _format = .png;
   ImageEncodingOptions _encoding = const ImageEncodingOptions();
+  PdfExportMode _pdfMode = .vector;
   int _selected = 0;
   bool _mobilePreviewExpanded = false;
   late final List<ExportItem> _items;
@@ -380,6 +385,11 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
     item: _item,
     format: _format,
     encoding: _encoding,
+    pdfMode: _pdfMode,
+    onPdfModeChanged: (mode) => setState(() {
+      _pdfMode = mode;
+      _error = null;
+    }),
     compact: compact,
     error: _error ?? _constraint,
     paddingMode: _paddingMode,
@@ -449,6 +459,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
         _items,
         _format,
         encoding: _encoding,
+        pdfMode: _pdfMode,
         onProgress: (value) {
           if (mounted) setState(() => _progress = value);
         },

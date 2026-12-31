@@ -197,26 +197,7 @@ class ShapeRenderer extends Renderer<ShapeElement> {
 
     final drawRect = rect.shift(-origin).inflate(-strokeWidth / 2);
     if (shape is RectangleShape) {
-      // Percentage-based radius
-      final topLeftCornerRadius = Radius.circular(
-        shape.topLeftCornerRadius / 100 * drawRect.shortestSide,
-      );
-      final topRightCornerRadius = Radius.circular(
-        shape.topRightCornerRadius / 100 * drawRect.shortestSide,
-      );
-      final bottomLeftCornerRadius = Radius.circular(
-        shape.bottomLeftCornerRadius / 100 * drawRect.shortestSide,
-      );
-      final bottomRightCornerRadius = Radius.circular(
-        shape.bottomRightCornerRadius / 100 * drawRect.shortestSide,
-      );
-      final rrect = RRect.fromRectAndCorners(
-        drawRect,
-        topLeft: topLeftCornerRadius,
-        topRight: topRightCornerRadius,
-        bottomLeft: bottomLeftCornerRadius,
-        bottomRight: bottomRightCornerRadius,
-      );
+      final rrect = _roundedRect(drawRect, shape);
       canvas.drawRRect(
         rrect,
         _buildPaint(paint: shape.fillPaint, style: .fill),
@@ -265,6 +246,18 @@ class ShapeRenderer extends Renderer<ShapeElement> {
   }
 
   /// Returns SVG stroke-dasharray attribute value based on stroke style
+  RRect _roundedRect(Rect bounds, RectangleShape shape) {
+    Radius radius(double percent) =>
+        Radius.circular(bounds.shortestSide * percent / 100);
+    return RRect.fromRectAndCorners(
+      bounds,
+      topLeft: radius(shape.topLeftCornerRadius),
+      topRight: radius(shape.topRightCornerRadius),
+      bottomRight: radius(shape.bottomRightCornerRadius),
+      bottomLeft: radius(shape.bottomLeftCornerRadius),
+    ).scaleRadii();
+  }
+
   String? _getSvgDashArray() {
     final property = element.property;
     final strokeWidth = property.strokeWidth;
@@ -317,14 +310,11 @@ class ShapeRenderer extends Renderer<ShapeElement> {
     };
 
     if (shape is RectangleShape) {
-      final topLeftRadius =
-          shape.topLeftCornerRadius / 100 * drawRect.shortestSide;
-      final topRightRadius =
-          shape.topRightCornerRadius / 100 * drawRect.shortestSide;
-      final bottomLeftRadius =
-          shape.bottomLeftCornerRadius / 100 * drawRect.shortestSide;
-      final bottomRightRadius =
-          shape.bottomRightCornerRadius / 100 * drawRect.shortestSide;
+      final rounded = _roundedRect(drawRect, shape);
+      final topLeftRadius = rounded.tlRadiusX,
+          topRightRadius = rounded.trRadiusX;
+      final bottomLeftRadius = rounded.blRadiusX,
+          bottomRightRadius = rounded.brRadiusX;
       // Build d path with radius
       var d = 'M${drawRect.left + topLeftRadius} ${drawRect.top} ';
       // Top right corner

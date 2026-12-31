@@ -38,6 +38,8 @@ import 'package:lw_sysapi/lw_sysapi.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:barcode/barcode.dart' hide BarcodeType;
 
+import 'package:pdfrx_plus/pdfrx_plus.dart'
+    show PdfAnnotationType, PdfPageTextRange;
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -53,6 +55,8 @@ import '../renderers/cursors/eraser.dart';
 import '../renderers/cursors/label.dart';
 import '../renderers/renderer.dart';
 import '../selections/selection.dart';
+import '../services/pdf_annotations.dart';
+import '../services/logger.dart';
 import '../services/asset.dart';
 import '../services/import.dart';
 import '../theme.dart';
@@ -60,6 +64,7 @@ import '../views/toolbar/color.dart';
 import '../views/toolbar/components.dart';
 import '../views/toolbar/label.dart';
 import '../views/toolbar/presentation/toolbar.dart';
+import '../views/toolbar/view.dart' show kToolbarSmall;
 import '../widgets/context_menu.dart';
 
 import 'package:one_dollar_unistroke_recognizer/one_dollar_unistroke_recognizer.dart';
@@ -78,6 +83,7 @@ part 'label.dart';
 part 'laser.dart';
 part 'collection.dart';
 part 'pen.dart';
+part 'pdf_page.dart';
 part 'eye_dropper.dart';
 part 'presentation.dart';
 part 'redo.dart';

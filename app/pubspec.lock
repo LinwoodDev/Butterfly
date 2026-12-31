@@ -161,6 +161,14 @@ packages:
       relative: true
     source: path
     version: "2.6.6-rc.1"
+  cacherine:
+    dependency: transitive
+    description:
+      name: cacherine
+      sha256: f207e932fd83c417480e2560a457304291b6903ed94c4d592526c18f9d27dd34
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.5.0"
   camera:
     dependency: "direct main"
     description:
@@ -632,6 +640,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  glyph_path:
+    dependency: transitive
+    description:
+      name: glyph_path
+      sha256: "85000cc743734168e8c5895ab784b9e4ca5565382a73104d22f53765ddfa04f7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.1"
   go_router:
     dependency: "direct main"
     description:
@@ -844,8 +860,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/lw_sysapi"
-      ref: bc3e08e56ea723065566809fc688f8dfe570f96f
-      resolved-ref: bc3e08e56ea723065566809fc688f8dfe570f96f
+      ref: "4fd900e5e017db32bd148281e4a9a491c3da6680"
+      resolved-ref: "4fd900e5e017db32bd148281e4a9a491c3da6680"
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.0.1"
@@ -1158,6 +1174,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.11.1"
+  pdfrx_plus:
+    dependency: "direct main"
+    description:
+      path: "packages/pdfrx_plus"
+      ref: de304f0366507a8d7d55cf9eeb17c298f98bc75b
+      resolved-ref: de304f0366507a8d7d55cf9eeb17c298f98bc75b
+      url: "https://github.com/LinwoodDev/dart_pkgs.git"
+    source: git
+    version: "0.1.0"
   perfect_freehand:
     dependency: "direct main"
     description:

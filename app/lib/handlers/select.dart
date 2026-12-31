@@ -1,9 +1,24 @@
 part of 'handler.dart';
 
+// Hits arrive in paint order. Stop just below the current selection, or
+// return the topmost hit when starting a new selection.
+T? _hitBelow<T>(Iterable<T> hits, bool Function(T) isSelected) {
+  T? below;
+  for (final hit in hits) {
+    if (isSelected(hit)) break;
+    below = hit;
+  }
+  return below;
+}
+
+bool _repeatTap(Offset? previous, Offset at, double zoom) =>
+    previous != null && (at - previous).distance * zoom <= 6;
+
 class SelectHandler extends Handler<SelectTool> {
   final _selectionManager = RectSelectionForegroundManager();
   List<Renderer<PadElement>> _selected = [];
   bool _duplicate = false;
+  Offset? _lastTap;
   Offset? _rectangleFreeSelectionStart;
   RectSelectionForegroundRenderer? _rectangleFreeSelection;
   double _rectangleSelectionRotation = 0;
@@ -337,12 +352,9 @@ class SelectHandler extends Handler<SelectTool> {
     final transform = context.getCameraTransform();
     _syncSelectionRotation(transform);
     final globalPos = transform.localToGlobal(localPosition);
-    if (_selectionManager.contains(globalPos)) {
-      _selectionManager.toggleMovementMode();
-      context.refresh();
-      return;
-    }
-    _selectionManager.resetTransform();
+    final inside = _selectionManager.contains(globalPos);
+    final repeat = _repeatTap(_lastTap, globalPos, transform.size);
+    _lastTap = forceAdd || context.isCtrlPressed ? null : globalPos;
     final settings = context.getSettings();
     final radius = settings.selectSensitivity / transform.size;
     final hits = await context.getDocumentBloc().rayCast(
@@ -351,7 +363,19 @@ class SelectHandler extends Handler<SelectTool> {
       useCollection: locks.lockCollection,
       useLayer: locks.lockLayer,
     );
-    final hit = hits.lastOrNull;
+    // rayCast returns paint order. Repeated taps walk from front to back.
+    var hit = hits.lastOrNull;
+    if (!context.isCtrlPressed && !forceAdd) {
+      final current = _selected.singleOrNull;
+      if (repeat && hits.length > 1 && current != null) {
+        hit = _hitBelow(hits, (r) => r == current) ?? hit;
+      } else if (inside && (current == null || hit == null || hit == current)) {
+        _selectionManager.toggleMovementMode();
+        context.refresh();
+        return;
+      }
+    }
+    _selectionManager.resetTransform();
     if (hit == null) {
       if (!context.isCtrlPressed) {
         _selected.clear();
