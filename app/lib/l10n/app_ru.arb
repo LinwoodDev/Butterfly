@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Запомнить выбранный инструмент при переоткрытии файла",
   "persistentStateLocksDescription": "Запомнить настройки блокировки при переоткрытии файла",
   "persistentStateNavigatorDescription": "Запомнить состояние навигатора при повторном открытии файла",
-  "persistentStateLayersDescription": "Запомнить состояние панели слоя при повторном открытии файла",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Запомнить состояние панели области при переоткрытии файла",
   "persistentStateAutoThumbnail": "Автоматические миниатюры",
   "persistentStateAutoThumbnailDescription": "Показать переключатель документов и разрешить эскизам обновлять при закрытии документов",
