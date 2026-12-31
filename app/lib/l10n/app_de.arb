@@ -541,6 +541,11 @@
   },
   "exportSvg": "SVG exportieren",
   "pdf": "PDF",
+  "pdfVector": "Vektor-PDF",
+  "pdfInk": "Bearbeitbare Handschrift",
+  "pdfRaster": "Bild-PDF",
+  "pdfVectorHint": "Stiftstriche bleiben scharf. Die Auflösung betrifft nur Inhalte, die als Bild ausgegeben werden.",
+  "pdfInkHint": "Deckende Stiftstriche lassen sich in PDF-Programmen bearbeiten. Sie können vor anderen Inhalten erscheinen.",
   "@pdf": {
     "description": "PDF format"
   },

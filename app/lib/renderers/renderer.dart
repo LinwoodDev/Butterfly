@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data' show Uint8List;
 import 'dart:ui' as ui;
 
 import 'package:butterfly/api/image.dart';
@@ -26,9 +27,11 @@ import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:image/image.dart' as img;
+import 'package:lw_sysapi/lw_sysapi.dart' show SysAPI;
 import 'package:markdown/markdown.dart' as md;
 import 'package:material_leap/material_leap.dart';
 import 'package:pdfrx/pdfrx.dart';
+import 'package:pdfrx_plus/pdfrx_plus.dart';
 import 'package:perfect_freehand/perfect_freehand.dart' as freehand;
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:xml/xml.dart';
@@ -42,6 +45,8 @@ import '../services/logger.dart';
 import 'textures/texture.dart';
 
 part 'renderer.freezed.dart';
+part 'pdf_vectors.dart';
+part 'pdf_text_outline.dart';
 
 part 'backgrounds/texture.dart';
 part 'backgrounds/tiles.dart';

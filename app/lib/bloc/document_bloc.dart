@@ -363,6 +363,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           data: data,
           page: page,
           pageName: pageName,
+          currentLayer: page?.layers.lastOrNull?.id,
           currentAreaName: getInitialArea(page),
         ),
         reset: true,
@@ -418,6 +419,9 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           page: page,
           data: data,
           pageName: event.pageName,
+          currentLayer: page.layers.any((l) => l.id == current.currentLayer)
+              ? current.currentLayer
+              : page.layers.lastOrNull?.id,
           currentAreaName: getInitialArea(page),
         ),
         reset: true,

@@ -216,6 +216,10 @@ void main() {
       closeTo(1333.3333333333, 1e-8),
     ]);
     expect(result.exportPresets.map((e) => e.name), ['first', 'second']);
+    final opened = (await tester.runAsync(result.export))!;
+    expect(opened.getFirstPage()!.layers.first.content, hasLength(2));
+    expect(opened.getFirstPage()!.areas, result.areas);
+    expect(opened.getInfo()!.exportPresets, result.exportPresets);
     expect(find.byType(LoadingDialog), findsNothing);
   });
 
@@ -301,17 +305,23 @@ void main() {
           '$percent',
         );
         await tester.pump();
+        await tester.ensureVisible(find.text('More options'));
+        await tester.tap(find.text('More options'));
+        await tester.pumpAndSettle();
+        final toggle = find.text(
+          spreadPages ? 'Create export preset' : 'Create areas',
+        );
+        await tester.ensureVisible(toggle);
+        await tester.pumpAndSettle();
+        await tester.tap(toggle);
         if (!spreadPages) {
-          await tester.tap(find.text('More options'));
-          await tester.pumpAndSettle();
-          await tester.tap(find.text('Create export preset'));
           await tester.ensureVisible(find.text('Invert'));
           await tester.tap(find.text('Invert'));
           await tester.pumpAndSettle();
-          await tester.ensureVisible(find.text('More options'));
-          await tester.tap(find.text('More options'));
-          await tester.pumpAndSettle();
         }
+        await tester.ensureVisible(find.text('More options'));
+        await tester.tap(find.text('More options'));
+        await tester.pumpAndSettle();
         await tester.tap(importButton);
         await tester.pumpAndSettle();
         final result = (await tester.runAsync(
@@ -330,9 +340,11 @@ void main() {
             ? importedPages.expand((page) => page.areas).toList()
             : result.areas;
         expect(elements.map((element) => element.page), [0, 1]);
-        expect(areas.length, elements.length);
+        expect(result.exportPresets, hasLength(spreadPages ? 0 : 1));
+        final entries = result.exportPresets.singleOrNull?.areas;
+        expect(areas.length, spreadPages ? elements.length : 0);
         for (final (index, element) in elements.indexed) {
-          final area = areas[index];
+          final area = spreadPages ? areas[index] : entries![index].area!;
           expect(element.width, closeTo(192 * percent / 100, 1e-9));
           expect(element.height, closeTo(96 * percent / 100, 1e-9));
           expect(area.width, element.width);
@@ -341,7 +353,7 @@ void main() {
           expect(element.invert, !spreadPages);
           expect(result.assets[element.source], bytes);
         }
-        expect(result.exportPresets.length, spreadPages ? 1 : 0);
+        if (!spreadPages) expect(entries, hasLength(2));
         expect(elements.first.position, const Point(12.0, 34.0));
         if (!spreadPages) {
           expect(elements.last.position.y, 34 + elements.first.height);
@@ -366,8 +378,7 @@ void main() {
         final result = (await importing)!;
         final importedPage = spreadPages ? result.pages.single.$2 : null;
         final element =
-            (importedPage?.layers.single.content.single ??
-                    result.elements.single)
+            (importedPage?.content.single ?? result.elements.single)
                 as PdfElement;
         final area = (importedPage?.areas ?? result.areas).single;
 
@@ -386,6 +397,17 @@ void main() {
         expect(element.position, const Point(12.0, 34.0));
         expect(area.position, element.position);
         expect(result.assets[element.source], bytes);
+
+        final opened = (await tester.runAsync(result.export))!;
+        final id = opened.getPages(true).single;
+        final canvas = opened.getPage(id)!;
+        expect(canvas.layers.map((l) => l.name), ['PDF', 'Note']);
+        expect(canvas.layers.first.content.single, isA<PdfElement>());
+        expect(canvas.layers.last.content, isEmpty);
+        expect(canvas.areas.single, area);
+        final entry = opened.getInfo()!.exportPresets.single.areas.single;
+        expect(entry.page, id);
+        expect(entry.name, area.name);
 
         await tester.pumpWidget(
           MaterialApp(
@@ -438,6 +460,10 @@ void main() {
     expect(result.document, same(document));
     expect(result.document!.getPage(), existingPage);
     expect(result.document!.getInfo()!.tools, tools);
+    final opened = (await tester.runAsync(result.export))!;
+    expect(opened.getPage()!.layers.first, existingPage.layers.first);
+    expect(opened.getPage()!.areas.first, existingPage.areas.first);
+    expect(opened.getInfo()!.tools, tools);
     expect(existingPdf.width, 210);
     expect(existingPdf.height, 297);
     expect(existingPdf.position, const Point(10, 20));

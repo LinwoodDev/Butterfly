@@ -80,7 +80,7 @@ dependencies:
   lw_sysapi:
     git:
       url: https://github.com/LinwoodDev/dart_pkgs.git
-      ref: bc3e08e56ea723065566809fc688f8dfe570f96f
+      ref: 4fd900e5e017db32bd148281e4a9a491c3da6680
       path: packages/lw_sysapi
   networker:
     git:
@@ -138,7 +138,12 @@ dependencies:
   network_info_plus: ^8.2.2
   flutter_math_fork: ^0.7.4
   synchronized: ^3.4.2
-  pdfrx: ^3.0.2
+  pdfrx: ^3.9.1
+  pdfrx_plus:
+    git:
+      url: https://github.com/LinwoodDev/dart_pkgs.git
+      ref: 4fd900e5e017db32bd148281e4a9a491c3da6680
+      path: packages/pdfrx_plus
   talker_flutter: ^5.1.20
   talker: ^5.1.20
   talker_bloc_logger: ^5.1.20

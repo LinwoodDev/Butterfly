@@ -541,6 +541,11 @@
   },
   "exportSvg": "Export SVG",
   "pdf": "PDF",
+  "pdfVector": "Vector PDF",
+  "pdfInk": "Editable handwriting",
+  "pdfRaster": "Image PDF",
+  "pdfVectorHint": "Keeps strokes sharp. Resolution only affects content rendered as images.",
+  "pdfInkHint": "Opaque pen strokes can be edited in PDF readers. They may appear above other content.",
   "@pdf": {
     "description": "PDF format"
   },

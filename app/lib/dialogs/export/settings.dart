@@ -4,6 +4,8 @@ class _ExportConfigurationPane extends StatelessWidget {
   final ExportItem? item;
   final ExportFormat format;
   final ImageEncodingOptions encoding;
+  final PdfExportMode pdfMode;
+  final ValueChanged<PdfExportMode> onPdfModeChanged;
   final String? error;
   final bool compact;
   final _PaddingMode? paddingMode;
@@ -16,6 +18,8 @@ class _ExportConfigurationPane extends StatelessWidget {
     required this.item,
     required this.format,
     required this.encoding,
+    required this.pdfMode,
+    required this.onPdfModeChanged,
     this.error,
     required this.compact,
     this.paddingMode,
@@ -95,6 +99,33 @@ class _ExportConfigurationPane extends StatelessWidget {
               ],
             ),
           ),
+          if (format == .pdf) ...[
+            const SizedBox(height: 12),
+            DropdownButton<PdfExportMode>(
+              key: const ValueKey('pdf-export-mode'),
+              value: pdfMode,
+              isExpanded: true,
+              items: [
+                for (final mode in PdfExportMode.values)
+                  DropdownMenuItem(
+                    value: mode,
+                    child: Text(switch (mode) {
+                      .vector => l.pdfVector,
+                      .ink => l.pdfInk,
+                      .raster => l.pdfRaster,
+                    }),
+                  ),
+              ],
+              onChanged: (mode) {
+                if (mode != null) onPdfModeChanged(mode);
+              },
+            ),
+            if (pdfMode != .raster)
+              Text(
+                pdfMode == .ink ? l.pdfInkHint : l.pdfVectorHint,
+                style: theme.textTheme.bodySmall,
+              ),
+          ],
           if (error != null)
             Padding(
               padding: const EdgeInsets.only(top: 12),

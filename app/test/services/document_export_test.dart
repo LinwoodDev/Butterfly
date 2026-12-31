@@ -17,6 +17,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:lw_file_system/lw_file_system.dart';
 import 'package:material_leap/material_leap.dart';
+import 'package:pdfrx/pdfrx.dart';
+import 'package:pdfrx_plus/pdfrx_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/mocks.dart';
@@ -300,6 +302,28 @@ void main() {
       renderBackground: false,
       padding: const ExportPadding(left: 2),
     );
+
+    Pdfrx.cacheDirectoryPath = '.';
+    configurePdfrxPlus();
+    await pdfrxFlutterInitialize();
+    await initializePdfrxPlus();
+    for (final mode in [PdfExportMode.vector, PdfExportMode.raster]) {
+      final output = await buildExport(source, allPages, .pdf, pdfMode: mode);
+      final pdf = await PdfDocument.openData(output.bytes);
+      try {
+        expect(pdf.pages.map((page) => page.width), [30, 16.5]);
+        final objects = await pdf.pages.first.loadPageObjects();
+        expect(objects.single.type, mode == .vector ? 2 : 3);
+        final image = (await pdf.pages.first.render())!;
+        try {
+          expect(image.pixels[(image.width * 4 + 4) * 4 + 1], greaterThan(240));
+        } finally {
+          image.dispose();
+        }
+      } finally {
+        await pdf.dispose();
+      }
+    }
 
     final exported = await buildExport(source, allPages, .png);
     final archive = ZipDecoder().decodeBytes(exported.bytes);

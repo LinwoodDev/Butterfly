@@ -82,6 +82,7 @@ class BatchExportDialog extends StatefulWidget {
 class _BatchExportDialogState extends State<BatchExportDialog> {
   ExportFormat _format = .png;
   ImageEncodingOptions _encoding = const ImageEncodingOptions();
+  PdfExportMode _pdfMode = .vector;
   int _selected = 0;
   bool _mobilePreviewExpanded = false;
   late final List<ExportItem> _items;
@@ -380,6 +381,11 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
     item: _item,
     format: _format,
     encoding: _encoding,
+    pdfMode: _pdfMode,
+    onPdfModeChanged: (mode) => setState(() {
+      _pdfMode = mode;
+      _error = null;
+    }),
     compact: compact,
     error: _error ?? _constraint,
     paddingMode: _paddingMode,
@@ -449,6 +455,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
         _items,
         _format,
         encoding: _encoding,
+        pdfMode: _pdfMode,
         onProgress: (value) {
           if (mounted) setState(() => _progress = value);
         },

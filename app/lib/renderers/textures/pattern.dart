@@ -26,7 +26,7 @@ Iterable<double> _lines(
   }
 }
 
-void _drawLines(
+void drawPatternLines(
   PatternTexture texture,
   double scale,
   Offset offset,
@@ -76,7 +76,12 @@ void drawPatternTextureOnCanvas(
 ]) {
   final paint = Paint()..color = texture.boxColor.toColor();
   canvas.drawRect(translation & size, paint);
-  _drawLines(texture, scale, offset, size, translation, (a, b, stroke, color) {
+  drawPatternLines(texture, scale, offset, size, translation, (
+    a,
+    b,
+    stroke,
+    color,
+  ) {
     canvas.drawLine(
       a,
       b,
@@ -109,7 +114,12 @@ void drawPatternTextureOnSvg(
       'fill-opacity': '${texture.boxColor.a / 255}',
     },
   );
-  _drawLines(texture, scale, offset, size, translation, (a, b, stroke, color) {
+  drawPatternLines(texture, scale, offset, size, translation, (
+    a,
+    b,
+    stroke,
+    color,
+  ) {
     group.createElement(
       'line',
       attributes: {

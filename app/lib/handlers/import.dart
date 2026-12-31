@@ -2,9 +2,10 @@ part of 'handler.dart';
 
 class ImportHandler extends Handler<ImportTool> {
   final List<Renderer<PadElement>> _renderers;
+  final List<ExportPreset> presets;
   Offset? _localPosition;
 
-  ImportHandler(super.data)
+  ImportHandler(super.data, {this.presets = const []})
     : _renderers = data.elements
           .map(Renderer.fromInstance)
           .whereType<Renderer<PadElement>>()
@@ -93,6 +94,11 @@ class ImportHandler extends Handler<ImportTool> {
         layer: state.currentLayer,
       ),
     );
+    for (final preset in presets) {
+      context.addDocumentEvent(
+        ExportPresetCreated(preset.name, placePreset(preset, placement)),
+      );
+    }
     await context.refresh();
     await context.delayedBake();
   }

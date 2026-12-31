@@ -312,6 +312,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       );
       final fileType = location?.fileType;
       NoteData? document;
+      var openingPdf = false;
       final embedData =
           widget.embedding == null || widget.data is! EmbedDocumentData
           ? null
@@ -410,6 +411,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           data: data,
           document: defaultDocument,
         );
+        openingPdf = result?.pdfLayers != null;
         document = await result?.export();
       }
       if (document != null) {
@@ -530,13 +532,13 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           : fallbackPageName;
       final page =
           document.getPage(pageName ?? '') ?? DocumentDefaults.createPage();
+      final locks = settingsCubit.state.documentStatePersistence.defaultLocks;
       final initialSession = EditorSessionCubit.buildInitial(
         restored: restoredSession,
         document: document,
         page: page,
         fallbackPageName: pageName,
-        fallbackLocks:
-            settingsCubit.state.documentStatePersistence.defaultLocks,
+        fallbackLocks: openingPdf ? locks.copyWith(lockLayer: true) : locks,
         pathKey: pathKey,
         contentHash: contentHash,
         isCreating:

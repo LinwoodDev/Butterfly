@@ -128,6 +128,10 @@ void main() {
             find.text('Export items'),
             format == .pdf ? findsOneWidget : findsNothing,
           );
+          expect(
+            find.text('Vector PDF'),
+            format == .pdf ? findsOneWidget : findsNothing,
+          );
           expect(renders, hasLength(1));
           expect(
             tester
