@@ -145,18 +145,18 @@ class SelectComponentDialog extends StatefulWidget {
 }
 
 class _SelectComponentDialogState extends State<SelectComponentDialog> {
-  late final PackFileSystem _packSystem;
+  late final ButterflyFileSystem _fileSystem;
   Future<List<(String, ButterflyComponent)>>? _componentsFuture;
 
   @override
   void initState() {
     super.initState();
-    _packSystem = context.read<ButterflyFileSystem>().buildDefaultPackSystem();
+    _fileSystem = context.read<ButterflyFileSystem>();
     _componentsFuture = _getComponents();
   }
 
   Future<List<(String, ButterflyComponent)>> _getComponents() async {
-    final files = await _packSystem.getFiles();
+    final files = await _fileSystem.getDefaultUserPacks();
     final packComponents = <(String, ButterflyComponent)>[];
     for (final file in files) {
       final pack = file.data!;

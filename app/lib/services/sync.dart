@@ -353,7 +353,15 @@ class RemoteSync(
       return null;
     }
 
-    return remoteSystem.fullSync(conflictResolution: conflictResolution);
+    try {
+      return await remoteSystem.fullSync(
+        conflictResolution: conflictResolution,
+      );
+    } finally {
+      if (type == .packs) {
+        fileSystem.invalidatePackStorage(storage);
+      }
+    }
   }
 
   /// Gets all files pending synchronization for a specific file system type.
@@ -397,7 +405,14 @@ class RemoteSync(
       throw StateError('No remote system for type: $type');
     }
 
-    final result = await remoteSystem.resolveConflict(path, resolution);
+    final SyncResult result;
+    try {
+      result = await remoteSystem.resolveConflict(path, resolution);
+    } finally {
+      if (type == .packs) {
+        fileSystem.invalidatePackStorage(storage);
+      }
+    }
 
     // Remove resolved conflict from state
     final updatedConflicts = (state.conflicts[type] ?? [])
@@ -522,7 +537,12 @@ class SyncService(
     for (var sync in _syncs.values) {
       sync.setOnlineStatus(isOnline);
     }
-    if (!wasOnline && isOnline) unawaited(_autoSyncAll());
+    if (!wasOnline && isOnline) {
+      for (final sync in _syncs.values) {
+        fileSystem.invalidatePackStorage(sync.storage);
+      }
+      unawaited(_autoSyncAll());
+    }
   }
 
   Future<void> _autoSyncAll() async {
