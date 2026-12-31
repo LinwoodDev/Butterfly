@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Ricorda lo strumento selezionato quando riapri un file",
   "persistentStateLocksDescription": "Ricorda le impostazioni di blocco quando riapri un file",
   "persistentStateNavigatorDescription": "Ricorda lo stato dell'esploratore quando riapri un file",
-  "persistentStateLayersDescription": "Ricorda lo stato del pannello di livello quando riapri un file",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Ricorda lo stato del pannello area quando riapri un file",
   "persistentStateAutoThumbnail": "Anteprime automatiche",
   "persistentStateAutoThumbnailDescription": "Mostra l'interruttore per documento e abilita l'aggiornamento delle miniature quando i documenti vengono chiusi",
