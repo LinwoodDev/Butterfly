@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Reține instrumentul selectat la redeschiderea unui fișier",
   "persistentStateLocksDescription": "Reține setările de blocare la redeschiderea unui fișier",
   "persistentStateNavigatorDescription": "Amintiţi-vă starea navigatorului la redeschiderea unui fişier",
-  "persistentStateLayersDescription": "Reține starea panoului de straturi la redeschiderea unui fișier",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Reține starea panoului de zone la redeschiderea unui fișier",
   "persistentStateAutoThumbnail": "Miniaturi automate",
   "persistentStateAutoThumbnailDescription": "Afișează comutatorul pe document și permite miniaturilor să se actualizeze atunci când documentele se închid",
