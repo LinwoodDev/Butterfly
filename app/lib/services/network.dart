@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:butterfly/api/swamp.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -534,66 +533,32 @@ class NetworkingService extends Cubit<NetworkState?> {
     _ => event.isAllowed(DocumentPermission.write),
   };
 
-  Cipher _buildCipher() => AesGcm.with256bits();
-
-  Future<SwampConnection> _createSwamp(Uri uri, String? accessToken) {
-    final cipher = _buildCipher();
-    return SwampConnection.buildSecure(
-      normalizeSwampAddress(uri),
-      cipher,
-      accessToken: accessToken?.isEmpty == true ? null : accessToken,
+  Future<SwampConnection> _createSwamp(
+    Uri uri,
+    SwampRole role,
+    String? accessToken,
+  ) async {
+    final connection = await SwampConnection.buildSecure(
+      uri,
+      AesGcm.with256bits(),
+      role: role,
+      accessToken: accessToken,
     );
-  }
-
-  Future<void> _initializeSwampRoom(SwampConnection connection) async {
-    final room = MergeStream<RoomInfo>([
-      connection.onRoomInfo,
-      // A server can also reject the room request when no token was sent.
-      connection.read
-          .where(
-            (packet) =>
-                packet.data.function == SwampEvent.authenticationFailed.index,
-          )
-          .map<RoomInfo>((_) => throw const SwampAuthenticationException()),
-      connection.onCreationFailed.map<RoomInfo>(
-        (reason) =>
-            throw StateError('Swamp room creation failed: ${reason.name}'),
-      ),
-      connection.onJoinFailed.map<RoomInfo>(
-        (reason) => throw StateError('Swamp room join failed: ${reason.name}'),
-      ),
-      connection.onClosed.map<RoomInfo>(
-        (_) => throw StateError('The Swamp connection was closed.'),
-      ),
-    ]).first;
-    await Future.wait([room, connection.init()], eagerError: true);
+    await closeNetworking(resetSettings: false);
+    return connection;
   }
 
   Future<Uint8List?> createSwampClient(Uri uri, {String? accessToken}) async {
-    if (uri.fragment.isEmpty) {
-      throw const FormatException('A Swamp invite link is required to join.');
-    }
-    await closeNetworking(resetSettings: false);
-    final connection = await _createSwamp(uri, accessToken);
+    final connection = await _createSwamp(uri, .join, accessToken);
     final rpc = NamedRpcClientNetworkerPipe<NetworkEvent, NetworkEvent>(
       config: RpcConfig(channelField: false),
     );
     connection.messagePipe.connect(rpc);
-    return _initializeClient(
-      rpc,
-      connection,
-      () => _initializeSwampRoom(connection),
-    );
+    return _initializeClient(rpc, connection, connection.initRoom);
   }
 
   Future<void> createSwampServer(Uri uri, {String? accessToken}) async {
-    if (uri.hasFragment) {
-      throw const FormatException(
-        'Enter a Swamp server address without a room.',
-      );
-    }
-    await closeNetworking(resetSettings: false);
-    final connection = await _createSwamp(uri, accessToken);
+    final connection = await _createSwamp(uri, .host, accessToken);
     final rpc = NamedRpcClientNetworkerPipe<NetworkEvent, NetworkEvent>(
       config: RpcConfig(channelField: false),
     );
@@ -601,7 +566,7 @@ class NetworkingService extends Cubit<NetworkState?> {
     _setupRpc(rpc, connection);
     connection.messagePipe.connect(rpc);
     try {
-      await _initializeSwampRoom(connection).timeout(timeout);
+      await connection.initRoom().timeout(timeout);
       emit(ServerNetworkState(connection: connection, pipe: rpc));
     } catch (_) {
       await connection.close();

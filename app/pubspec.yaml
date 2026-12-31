@@ -100,7 +100,7 @@ dependencies:
   swamp_api:
     git:
       url: https://github.com/LinwoodDev/Swamp.git
-      ref: e532412a7388d2da30e33b2423e3904f30e1c4bc
+      ref: f77c4b1ef74d2588bf351cb4a4edf550a371f997
       path: api
   lw_file_system:
     git:

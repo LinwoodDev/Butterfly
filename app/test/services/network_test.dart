@@ -54,8 +54,8 @@ void main() {
     final server = Uri.parse('example.com');
     final invite = Uri.parse('swamp+wss://example.com:443/#room:key');
     final otherServer = Uri.parse('wss://other.example.com');
-    final host = SwampTokenStorage.host;
-    final join = SwampTokenStorage.join;
+    final host = swampTokenStorage.host;
+    final join = swampTokenStorage.join;
 
     expect(
       await host.save(server, (value: 'host-token', remember: true)),
@@ -78,17 +78,24 @@ void main() {
     expect(await host.read(server), 'host-token');
   });
 
-  test('joining Swamp requires a room instead of creating one', () async {
+  test('invalid Swamp links leave the current session intact', () async {
     final service = NetworkingService();
     addTearDown(service.close);
+    await service.createSocketServer(InternetAddress.loopbackIPv4.address, 0);
+    final session = service.state;
     await expectLater(
       service.createSwampClient(Uri.parse('swamp+wss://example.com')),
+      throwsFormatException,
+    );
+    await expectLater(
+      service.createSwampClient(Uri.parse('swamp+wss://example.com#room:key')),
       throwsFormatException,
     );
     await expectLater(
       service.createSwampServer(Uri.parse('wss://example.com#room:key')),
       throwsFormatException,
     );
+    expect(service.state, same(session));
   });
 
   test('Swamp can require a hosting token and allow guest joins', () async {

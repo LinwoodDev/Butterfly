@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:swamp_api/connection.dart' show decodeSwampInvite;
 
 class ConnectCollaborationDialog extends StatefulWidget {
   const ConnectCollaborationDialog({super.key});
@@ -85,15 +86,13 @@ class ConnectCollaborationDialogState
                 if (raw.isEmpty) {
                   return LeapLocalizations.of(context).shouldNotEmpty;
                 }
-                final uri = Uri.tryParse(raw);
-                final address = uri == null
-                    ? null
-                    : Uri.tryParse(parseConnectUri(uri));
-                if (address == null ||
-                    address.toString().isEmpty ||
-                    (ConnectionTechnology.fromScheme(address.scheme) ==
-                            .swamp &&
-                        address.fragment.isEmpty)) {
+                try {
+                  final address = Uri.parse(parseConnectUri(Uri.parse(raw)));
+                  if (ConnectionTechnology.fromScheme(address.scheme) ==
+                      .swamp) {
+                    decodeSwampInvite(address);
+                  }
+                } on FormatException {
                   return AppLocalizations.of(context).urlNotValid;
                 }
                 return null;

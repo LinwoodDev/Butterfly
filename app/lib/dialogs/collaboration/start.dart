@@ -38,9 +38,9 @@ class _StartCollaborationDialogState extends State<StartCollaborationDialog> {
 
   Future<void> _loadSwampToken(String address) async {
     final revision = ++_swampTokenRevision;
-    final uri = Uri.tryParse(address.trim());
-    if (uri == null || address.trim().isEmpty || uri.hasFragment) return;
-    final token = await SwampTokenStorage.host.read(uri);
+    final uri = parseSwampServerAddress(address);
+    if (uri == null) return;
+    final token = await swampTokenStorage.host.read(uri);
     if (!mounted || revision != _swampTokenRevision || token == null) return;
     setState(() {
       _swampAccessTokenController.text = token;
@@ -54,7 +54,7 @@ class _StartCollaborationDialogState extends State<StartCollaborationDialog> {
       switch (_connectionTechnology) {
         case .swamp:
           final swamp = _swampAddressController.text.trim();
-          final uri = Uri.tryParse(swamp);
+          final uri = parseSwampServerAddress(swamp);
           if (uri == null) return;
           await _pendingSwampToken;
           if (!mounted) return;
@@ -65,7 +65,7 @@ class _StartCollaborationDialogState extends State<StartCollaborationDialog> {
             remember: _rememberSwampToken,
           );
           await widget.service.createSwampServer(uri, accessToken: token.value);
-          final saved = await SwampTokenStorage.host.save(uri, token);
+          final saved = await swampTokenStorage.host.save(uri, token);
           if (!saved && messenger.mounted) {
             messenger.showSnackBar(
               SnackBar(content: Text(localizations.swampTokenStorageFailed)),
@@ -219,8 +219,7 @@ class _StartCollaborationDialogState extends State<StartCollaborationDialog> {
                     if (value?.isEmpty ?? true) {
                       return LeapLocalizations.of(context).shouldNotEmpty;
                     }
-                    final uri = Uri.tryParse(value!.trim());
-                    if (uri == null || uri.hasFragment) {
+                    if (parseSwampServerAddress(value!) == null) {
                       return AppLocalizations.of(context).urlNotValid;
                     }
                     return null;

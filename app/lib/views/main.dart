@@ -330,7 +330,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
             connectionTechnology,
           );
         } on SwampAuthenticationException {
-          final savedToken = await SwampTokenStorage.join.read(uri);
+          final savedToken = await swampTokenStorage.join.read(uri);
           if (!isCurrentLoad()) rethrow;
           final token = await showSwampJoinTokenDialog(
             context,
@@ -352,7 +352,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
             accessToken: token.value,
           );
           if (isCurrentLoad()) {
-            swampTokenStorageFailed = !await SwampTokenStorage.join.save(
+            swampTokenStorageFailed = !await swampTokenStorage.join.save(
               uri,
               token,
             );
