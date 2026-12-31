@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Recorda l’eina seleccionada en tornar a obrir un fitxer",
   "persistentStateLocksDescription": "Recorda la configuració de bloqueig en tornar a obrir un fitxer",
   "persistentStateNavigatorDescription": "Recorda l’estat del navegador en tornar a obrir un fitxer",
-  "persistentStateLayersDescription": "Recorda l’estat del tauler de capes en tornar a obrir un fitxer",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Recorda l’estat del tauler d’àrees en tornar a obrir un fitxer",
   "persistentStateAutoThumbnail": "Miniatures automàtiques",
   "persistentStateAutoThumbnailDescription": "Mostra l’interruptor de cada document i permet actualitzar les miniatures en tancar-lo",
