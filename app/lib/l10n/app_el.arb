@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Απομνημόνευση του επιλεγμένου εργαλείου κατά την επανεκκίνηση ενός αρχείου",
   "persistentStateLocksDescription": "Απομνημόνευση ρυθμίσεων κλειδώματος όταν ανοίγετε ξανά ένα αρχείο",
   "persistentStateNavigatorDescription": "Απομνημόνευση της κατάστασης πλοήγησης κατά το άνοιγμα ενός αρχείου",
-  "persistentStateLayersDescription": "Απομνημόνευση της κατάστασης του πίνακα στρώματος κατά το άνοιγμα ενός αρχείου",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Απομνημόνευση της κατάστασης του πίνακα περιοχής κατά το άνοιγμα ενός αρχείου",
   "persistentStateAutoThumbnail": "Αυτόματες μικρογραφίες",
   "persistentStateAutoThumbnailDescription": "Εμφάνιση του διακόπτη ανά έγγραφο και επιτρέπει στις μικρογραφίες να ενημερώνονται όταν κλείνουν τα έγγραφα",
