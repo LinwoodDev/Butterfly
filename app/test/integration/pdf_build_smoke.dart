@@ -4,6 +4,7 @@ import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/asset.dart';
 import 'package:butterfly/services/batch_export.dart';
 import 'package:butterfly/services/font.dart';
+import 'package:butterfly/services/pdf_annotations.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lw_sysapi/lw_sysapi.dart';
@@ -79,9 +80,25 @@ Future<void> _checkVectorExport(PdfDocument original) async {
   final assets = AssetService(maxImageCacheBytes: 0);
   final writer = VectorPdfWriter(note, assets, .vector);
   const side = 100 * 96 / 72;
+  final annotations = await PdfAnnotations.read(original.pages.single);
+  final range = (await annotations.text).getRangeFromAB(0, 4);
+  if (range.text != 'hello') throw StateError('PDF text selection failed');
+  final pdf = PdfElement(source: path, width: side, height: side)
+      .withAnnotations({
+        'new:highlight': annotations.highlight(range),
+        'new:comment': {
+          ...annotations.comment(const Offset(35, 60), 'Grüße'),
+          'color': 0xff2255cc,
+        },
+        'new:ink': annotations.ink(const [
+          Offset(5, 70),
+          Offset(12, 75),
+          Offset(18, 70),
+        ], width: 3.5),
+      });
   final viewport = CameraViewport.unbaked(
     unbakedElements: [
-      PdfRenderer(PdfElement(source: path, width: side, height: side)),
+      PdfRenderer(pdf),
       SvgRenderer(
         SvgElement(
           source: Uri.dataFromString(
@@ -122,6 +139,26 @@ Future<void> _checkVectorExport(PdfDocument original) async {
     try {
       if (saved.pages.length != 2) throw StateError('Missing PDF pages');
       for (final page in saved.pages) {
+        final notes = await page.loadAnnotationDetails();
+        if (!notes.any(
+              (n) =>
+                  n.metadata.content == 'Grüße' &&
+                  n.color.blue == 204 &&
+                  n.color.red == 34,
+            ) ||
+            !notes.any(
+              (n) =>
+                  n.type == PdfAnnotationType.highlight &&
+                  n.quadPoints.isNotEmpty,
+            ) ||
+            !notes.any(
+              (n) =>
+                  n.inkStrokes.isNotEmpty &&
+                  n.hasAppearance &&
+                  n.inkWidth == 3.5,
+            )) {
+          throw StateError('Missing PDF comment, highlight or ink');
+        }
         final objects = await page.loadPageObjects();
         final content = (await page.loadText())!.fullText;
         if (objects.where((o) => o.type == 2).length < 2 ||

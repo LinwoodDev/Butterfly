@@ -3,6 +3,8 @@ import 'dart:math' show Point;
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/helpers/point.dart';
+import 'package:butterfly/renderers/renderer.dart';
+import 'package:butterfly/services/asset.dart';
 import 'package:butterfly/visualizer/element.dart';
 import 'package:butterfly/visualizer/tool.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -24,35 +26,64 @@ const searchShortcut = ShortcutDefinition(
   defaultActivator: SingleActivator(LogicalKeyboardKey.keyK, control: true),
 );
 
-Future<List<SearchResult>> _searchIsolate(
+Future<List<SearchResult>> searchDocument(
   NoteData noteData,
   String currentPage,
   DocumentPage page,
   String query,
-) => compute(
-  (e) => e.$1
-      .search(RegExp(RegExp.escape(e.$2), caseSensitive: false), e.$3, e.$4)
-      .take(20)
-      .toList(),
-  (noteData, query, currentPage, page),
-);
+  AssetService assets,
+) async {
+  final pattern = RegExp(RegExp.escape(query), caseSensitive: false);
+  final (results, pages) = await compute((e) {
+    final pages = <(String, List<PdfElement>, List<Area>)>[];
+    final results = e.$1
+        .search(e.$2, e.$3, e.$4, (name, page) {
+          final pdfs = page.content.whereType<PdfElement>().toList();
+          if (pdfs.isNotEmpty) pages.add((name, pdfs, page.areas));
+        })
+        .take(20)
+        .toList();
+    return (results, pages);
+  }, (noteData, pattern, currentPage, page));
+  for (final (name, pdfs, areas) in pages) {
+    if (results.length == 20) break;
+    final comments = await PdfRenderer.commentWaypoints(
+      noteData,
+      assets,
+      pdfs,
+      areas,
+    );
+    for (final comment in comments) {
+      if (comment.name!.contains(pattern)) {
+        results.add(WaypointResult(comment, name));
+      }
+      if (results.length == 20) break;
+    }
+  }
+  return results;
+}
 
-@visibleForTesting
 Point<double>? searchResultPosition(
   SearchResult result,
   EditorController controller,
   String currentPage,
 ) {
-  if (result is! ElementResult) return result.getPosition();
+  if (result is! ElementResult && result is! WaypointResult) {
+    return result.getPosition();
+  }
+  if (result is WaypointResult && result.waypoint is! PdfCommentWaypoint) {
+    return result.getPosition();
+  }
+  final page = result.getPage()!;
   final viewport = controller.rendererCubit.state.cameraViewport;
   final size = viewport.viewportSize ?? viewport.toRealSize();
   // Keep the label's start clear of overlay toolbars and leave space to read
   // to the right. PageChanged restores the target page's zoom and rotation.
   final transform = controller.transformCubit;
-  final samePage = result.page == currentPage;
+  final samePage = page == currentPage;
   final saved = samePage
       ? null
-      : controller.editorSessionCubit?.cameraForPage(result.page);
+      : controller.editorSessionCubit?.cameraForPage(page);
   // A page may have been saved with different Infinite Zoom settings.
   final camera = transform.state
       .withSize(
@@ -64,7 +95,7 @@ Point<double>? searchResultPosition(
   final delta = camera.localToGlobalDelta(
     Offset(size.width / 4, size.height / 3),
   );
-  final target = result.position.toOffset() - delta;
+  final target = result.getPosition()!.toOffset() - delta;
   return Point(target.dx, target.dy);
 }
 
@@ -104,11 +135,12 @@ class _SearchButtonState extends State<SearchButton> {
         if (!mounted || widget.controller.text.trim() != query) {
           return <SearchResult>[];
         }
-        return _searchIsolate(
+        return searchDocument(
           state.data.setInfo(state.info),
           state.pageName,
           state.page,
           query,
+          state.assetService,
         );
       },
     );
@@ -171,6 +203,8 @@ class _SearchButtonState extends State<SearchButton> {
 
   PhosphorIconData _getIcon(SearchResult item) => switch (item) {
     ElementResult e => e.element.icon(),
+    WaypointResult(waypoint: PdfCommentWaypoint()) =>
+      PhosphorIconsLight.chatText,
     WaypointResult _ => PhosphorIconsLight.mapPin,
     AreaResult _ => PhosphorIconsLight.selection,
     PageResult _ => PhosphorIconsLight.book,
@@ -180,6 +214,9 @@ class _SearchButtonState extends State<SearchButton> {
   String _getLocalizedName(SearchResult item, BuildContext context) =>
       switch (item) {
         ElementResult e => e.element.getLocalizedName(context),
+        WaypointResult(waypoint: PdfCommentWaypoint()) => AppLocalizations.of(
+          context,
+        ).pdfComment,
         WaypointResult _ => AppLocalizations.of(context).waypoint,
         AreaResult _ => AppLocalizations.of(context).area,
         PageResult _ => AppLocalizations.of(context).page,

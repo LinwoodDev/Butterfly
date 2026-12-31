@@ -15,6 +15,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../export/batch.dart';
 import '../packs/asset.dart';
+import '../../handlers/handler.dart' show editPdfPage;
 
 ContextMenuBuilder buildAreaContextMenu(
   DocumentBloc bloc,
@@ -27,7 +28,30 @@ ContextMenuBuilder buildAreaContextMenu(
 }) => (context) {
   final areaPageName = pageName ?? state.pageName;
   final isCurrentPage = areaPageName == state.pageName;
+  final pdf = isCurrentPage
+      ? state.page.layers
+            .where((l) => state.isLayerVisible(l.id))
+            .expand((l) => l.content)
+            .whereType<PdfElement>()
+            .where(
+              (e) =>
+                  e.position == area.position &&
+                  e.width == area.width &&
+                  e.height == area.height &&
+                  e.id != null,
+            )
+            .singleOrNull
+      : null;
   return [
+    if (pdf != null && bloc.embedding?.editable != false)
+      ContextMenuItem(
+        icon: const PhosphorIcon(PhosphorIconsLight.filePdf),
+        label: AppLocalizations.of(context).editPdfPage,
+        onPressed: () {
+          if (pop) Navigator.of(context).pop();
+          editPdfPage(context, bloc, pdf);
+        },
+      ),
     if (includeRenameAndEnterArea && isCurrentPage) ...[
       ContextMenuItem(
         icon: const PhosphorIcon(PhosphorIconsLight.textT, textDirection: .ltr),

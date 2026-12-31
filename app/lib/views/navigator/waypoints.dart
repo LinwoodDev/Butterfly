@@ -1,4 +1,8 @@
 import 'package:butterfly/bloc/document_bloc.dart';
+import 'package:butterfly/handlers/handler.dart' show editPdfPage;
+import 'package:butterfly/helpers/point.dart';
+import 'package:butterfly/renderers/renderer.dart';
+import 'package:butterfly/widgets/search.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
@@ -38,6 +42,71 @@ class WaypointsView extends StatefulWidget {
 
 class _WaypointsViewState extends State<WaypointsView> {
   final TextEditingController _searchController = .new();
+  DocumentPage? _page;
+  Future<List<PdfCommentWaypoint>>? _comments;
+
+  Widget _pdfComments(DocumentLoadSuccess state) {
+    if (!identical(_page, state.page)) {
+      _page = state.page;
+      _comments = PdfRenderer.commentWaypoints(
+        state.data,
+        state.assetService,
+        state.page.content.whereType<PdfElement>(),
+        state.page.areas,
+      );
+    }
+    final bloc = context.read<DocumentBloc>();
+    final query = _searchController.text.trim().toLowerCase();
+    void navigate(PdfCommentWaypoint comment) {
+      final point = searchResultPosition(
+        WaypointResult(comment, state.pageName),
+        bloc.editorController,
+        state.pageName,
+      )!;
+      bloc.transformCubit.teleport(point.toOffset());
+      bloc.bake();
+      widget.onNavigate?.call();
+    }
+
+    return FutureBuilder(
+      future: _comments,
+      builder: (context, snapshot) => Column(
+        children: [
+          if (snapshot.connectionState == ConnectionState.done)
+            for (final comment in snapshot.data ?? const <PdfCommentWaypoint>[])
+              if (comment.name!.toLowerCase().contains(query))
+                ListTile(
+                  leading: const PhosphorIcon(PhosphorIconsLight.chatText),
+                  title: Text(
+                    comment.name!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onTap: () {
+                    navigate(comment);
+                  },
+                  trailing:
+                      comment.pdf.id == null ||
+                          bloc.embedding?.editable == false
+                      ? null
+                      : IconButton(
+                          tooltip: AppLocalizations.of(context).editPdfPage,
+                          icon: const PhosphorIcon(PhosphorIconsLight.filePdf),
+                          onPressed: () {
+                            editPdfPage(
+                              context,
+                              bloc,
+                              comment.pdf,
+                              selectedKey: comment.key,
+                            );
+                            navigate(comment);
+                          },
+                        ),
+                ),
+        ],
+      ),
+    );
+  }
 
   @override
   void dispose() {
@@ -51,7 +120,7 @@ class _WaypointsViewState extends State<WaypointsView> {
       builder: (context, transform) {
         return BlocBuilder<DocumentBloc, DocumentState>(
           buildWhen: (previous, current) =>
-              previous.page?.waypoints != current.page?.waypoints,
+              !identical(previous.page, current.page),
           builder: (context, state) => Column(
             crossAxisAlignment: .stretch,
             children: [
@@ -346,6 +415,8 @@ class _WaypointsViewState extends State<WaypointsView> {
                                   );
                                 },
                               ),
+                              _pdfComments(state),
+                              const SizedBox(height: 72),
                             ],
                           ),
                           Align(

@@ -1,6 +1,7 @@
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/dialogs/import/add.dart';
+import 'package:butterfly/handlers/handler.dart' show PdfPageHandler;
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly/services/import.dart';
 import 'package:butterfly/visualizer/tool.dart';
@@ -173,7 +174,9 @@ class _EditToolbarState extends State<EditToolbar> {
           shrinkWrap: true,
           slivers: [
             if (saveState.embedding?.editable ?? true) ...[
-              if (temp != null && tempData != null) ...[
+              if (temp is! PdfPageHandler &&
+                  temp != null &&
+                  tempData != null) ...[
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -310,7 +313,8 @@ class _EditToolbarState extends State<EditToolbar> {
                     );
                     return add;
                   }
-                  final selected = i == currentIndex.index;
+                  final selected =
+                      i == currentIndex.index && temp is! PdfPageHandler;
                   final tool = tools[i];
                   final highlighted =
                       currentIndex.selection?.selected.any(

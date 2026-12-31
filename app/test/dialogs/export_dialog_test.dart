@@ -129,9 +129,25 @@ void main() {
             format == .pdf ? findsOneWidget : findsNothing,
           );
           expect(
-            find.text('Vector PDF'),
+            find.byType(DropdownMenuFormField<PdfExportMode>),
             format == .pdf ? findsOneWidget : findsNothing,
           );
+          if (format == .pdf) {
+            final menu = find.byKey(const ValueKey('pdf-export-mode'));
+            expect(
+              tester
+                  .widget<DropdownMenuFormField<PdfExportMode>>(menu)
+                  .initialValue,
+              PdfExportMode.vector,
+            );
+            await tester.tap(menu);
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 300));
+            await tester.tap(find.text('Editable handwriting').hitTestable());
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 300));
+            expect(find.textContaining('Opaque pen strokes'), findsOneWidget);
+          }
           expect(renders, hasLength(1));
           expect(
             tester

@@ -1178,8 +1178,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/pdfrx_plus"
-      ref: "4fd900e5e017db32bd148281e4a9a491c3da6680"
-      resolved-ref: "4fd900e5e017db32bd148281e4a9a491c3da6680"
+      ref: de304f0366507a8d7d55cf9eeb17c298f98bc75b
+      resolved-ref: de304f0366507a8d7d55cf9eeb17c298f98bc75b
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.1.0"

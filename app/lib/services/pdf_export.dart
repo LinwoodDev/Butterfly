@@ -78,6 +78,7 @@ class VectorPdfWriter {
   final AssetService assets;
   final PdfExportMode mode;
   final _sources = <String, PdfDocument>{};
+  final _edited = <PdfElement, PdfDocument>{};
   late final _svgs = _PdfSvgAssets(document);
   final _sheets = <PdfDocument>[];
 
@@ -92,12 +93,19 @@ class VectorPdfWriter {
       pdf = await PdfDocument.openData(bytes);
       _sources[element.source] = pdf;
     }
-    return pdf.pages[element.page];
+    final page = pdf.pages[element.page];
+    if (element.annotationChanges.isEmpty) return page;
+    final edited = _edited[element] ??= await editedPdfPage(page, element);
+    return edited.pages.single;
   }
 
   Future<void> dispose() async {
     await Future.wait(
-      [..._sheets, ..._sources.values].map((pdf) => pdf.dispose()),
+      [
+        ..._sheets,
+        ..._edited.values,
+        ..._sources.values,
+      ].map((pdf) => pdf.dispose()),
     );
   }
 
@@ -325,7 +333,9 @@ class VectorPdfWriter {
       if (r is PdfRenderer && !r.element.invert) {
         await flush();
         final e = r.element, source = await _source(e);
-        final data = await assets.computeDataFromSource(e.source, document);
+        final data = e.annotationChanges.isEmpty
+            ? await assets.computeDataFromSource(e.source, document)
+            : await source.document.encodePdf();
         if (data == null) throw StateError('Missing PDF source');
         final placement = painter.placement(r, source);
         // PDFium renders imported paper on white, even over a grid.
@@ -337,7 +347,11 @@ class VectorPdfWriter {
           ),
         );
         commands.add(
-          PdfPlacePage(data, pageIndex: e.page, transform: placement),
+          PdfPlacePage(
+            data,
+            pageIndex: source.pageNumber - 1,
+            transform: placement,
+          ),
         );
       } else if (r is ImageRenderer) {
         await flush();

@@ -14,6 +14,7 @@ import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/asset.dart';
 import 'package:butterfly/services/font.dart';
+import 'package:butterfly/services/pdf_annotations.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
@@ -247,6 +248,41 @@ class DocumentExportSource extends ExportSource {
       _disposeViewport(viewport);
     }
   });
+
+  /// Each visible placement defines a crop, including notes on top of it.
+  List<ExportItem> pdfPages(PdfElement selected, {required bool all}) {
+    final items = <ExportItem>[];
+    for (final id in all ? pages.map((p) => p.$2) : [currentPage]) {
+      final page = _page(id);
+      for (final layer in page.layers) {
+        if (state.invisibleLayers.contains(layer.id)) continue;
+        for (final pdf in layer.content.whereType<PdfElement>()) {
+          if (pdf.source != selected.source ||
+              (!all && pdf.id != selected.id)) {
+            continue;
+          }
+          final bounds = PdfRenderer.forPlacement(
+            pdf,
+            page.areas,
+          ).expandedRect!;
+          if (bounds.isEmpty) continue;
+          items.add(
+            ExportItem(
+              'PDF ${pdf.page + 1}',
+              id,
+              ImageExportOptions(
+                x: bounds.left,
+                y: bounds.top,
+                width: bounds.width,
+                height: bounds.height,
+              ),
+            ),
+          );
+        }
+      }
+    }
+    return items;
+  }
 
   @override
   List<ExportItem> areas(String id) => [

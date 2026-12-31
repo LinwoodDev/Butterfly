@@ -1945,6 +1945,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         resetAll: true,
       );
       editorController.toolCubit.state.handler.onDocumentRestored(this);
+      editorController.toolCubit.state.temporaryHandler?.onDocumentRestored(this);
     });
   }
 
@@ -2570,6 +2571,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     final controller = _editorController;
     if (identical(previous, state) || controller == null) return;
     controller.toolCubit.state.handler.onDocumentRestored(this);
+    controller.toolCubit.state.temporaryHandler?.onDocumentRestored(this);
     _scheduleHistoryReload();
     controller.markDocumentChanged(this);
   }

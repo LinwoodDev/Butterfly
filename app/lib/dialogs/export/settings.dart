@@ -101,30 +101,38 @@ class _ExportConfigurationPane extends StatelessWidget {
           ),
           if (format == .pdf) ...[
             const SizedBox(height: 12),
-            DropdownButton<PdfExportMode>(
+            DropdownMenuFormField<PdfExportMode>(
               key: const ValueKey('pdf-export-mode'),
-              value: pdfMode,
-              isExpanded: true,
-              items: [
+              initialSelection: pdfMode,
+              selectOnly: true,
+              expandedInsets: .zero,
+              label: Text(l.pdfExportMode),
+              dropdownMenuEntries: [
                 for (final mode in PdfExportMode.values)
-                  DropdownMenuItem(
+                  DropdownMenuEntry(
                     value: mode,
-                    child: Text(switch (mode) {
+                    label: switch (mode) {
                       .vector => l.pdfVector,
                       .ink => l.pdfInk,
                       .raster => l.pdfRaster,
-                    }),
+                    },
                   ),
               ],
-              onChanged: (mode) {
+              onSelected: (mode) {
                 if (mode != null) onPdfModeChanged(mode);
               },
             ),
-            if (pdfMode != .raster)
-              Text(
-                pdfMode == .ink ? l.pdfInkHint : l.pdfVectorHint,
-                style: theme.textTheme.bodySmall,
+            const SizedBox(height: 4),
+            Text(
+              switch (pdfMode) {
+                .ink => l.pdfInkHint,
+                .vector => l.pdfVectorHint,
+                .raster => l.pdfRasterHint,
+              },
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
+            ),
           ],
           if (error != null)
             Padding(

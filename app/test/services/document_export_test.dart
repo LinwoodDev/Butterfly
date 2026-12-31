@@ -275,6 +275,88 @@ void main() {
     );
   });
 
+  test(
+    'PDF actions crop each placement of the active source, independent of zoom',
+    () async {
+      Pdfrx.cacheDirectoryPath = '.';
+      configurePdfrxPlus();
+      await pdfrxFlutterInitialize();
+      await initializePdfrxPlus();
+      final source = await PdfDocument.createNew(sourceName: 'crop.pdf');
+      addTearDown(source.dispose);
+      for (final text in ['first', 'second']) {
+        final page = await source.editor.addPage(width: 75, height: 150);
+        await page.addObjects([
+          PdfDrawText(
+            text,
+            transform: const PdfAffineTransform.translation(8, 45),
+          ),
+        ]);
+      }
+      final (note, path) = NoteData(Archive())
+          .importPdf(await source.encodePdf());
+      final first = PdfElement(
+        id: 'a',
+        source: path,
+        width: 100,
+        height: 200,
+        position: const Point(-45, 50),
+      );
+      final second = first.copyWith(
+        id: 'b',
+        page: 1,
+        position: const Point(100, 400),
+        constraints: const ElementConstraints.scaled(scaleX: 2, scaleY: 2),
+      );
+      DocumentPage withPdf(List<PadElement> elements) => DocumentPage(
+        layers: [DocumentLayer(id: 'pdf', content: elements)],
+      );
+      final (base, current) = note.setPage(withPdf([]), 'A');
+      final (data, other) = base.setPage(withPdf([second]), 'B');
+      final active = withPdf([
+        first,
+        first.copyWith(
+          id: 'c',
+          source: 'another.pdf',
+          position: const Point(400, 0),
+        ),
+      ]);
+      final bloc = await _open(data, current, active);
+      final export = DocumentExportSource(
+        bloc,
+        bloc.state as DocumentLoaded,
+        const ImageExportOptions(
+          x: 999,
+          y: 999,
+          width: 500,
+          height: 300,
+          scale: 4,
+        ),
+      );
+      final single = export.pdfPages(first, all: false).single.options;
+      expect(
+        (single.x, single.y, single.width, single.height),
+        (-45, 50, 100, 200),
+      );
+      final entries = export.pdfPages(first, all: true);
+      expect(entries.map((e) => e.page), [current, other]);
+      final scaled = entries.last.options;
+      expect(
+        (scaled.x, scaled.y, scaled.width, scaled.height),
+        (100, 400, 200, 400),
+      );
+      final output = await buildExport(export, entries, .pdf);
+      final pdf = await PdfDocument.openData(output.bytes);
+      addTearDown(pdf.dispose);
+      expect(pdf.pages.map((p) => (p.width, p.height)), [
+        (75, 150),
+        (150, 300),
+      ]);
+      expect((await pdf.pages.first.loadText())!.fullText, contains('first'));
+      expect((await pdf.pages.last.loadText())!.fullText, contains('second'));
+    },
+  );
+
   test('batch scopes use unsaved active content and render other pages without navigation', () async {
     final (first, currentId) = NoteData(Archive())
         .setPage(_page(0xffff0000), 'Studies');

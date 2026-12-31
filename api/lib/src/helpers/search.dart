@@ -113,6 +113,7 @@ extension GlobalSearchHelper on NoteData {
     Pattern query, [
     String? currentPageName,
     DocumentPage? currentPage,
+    void Function(String, DocumentPage)? onPage,
   ]) sync* {
     final currentId = currentPageName == null
         ? null
@@ -122,6 +123,7 @@ extension GlobalSearchHelper on NoteData {
           ? currentPage
           : getPage(pageName);
       if (page == null) continue;
+      onPage?.call(pageName, page);
       if (name.contains(query)) yield PageResult(pageName);
       yield* page.search(query).map((e) => e.withPage(pageName));
     }

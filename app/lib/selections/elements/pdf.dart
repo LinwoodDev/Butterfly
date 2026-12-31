@@ -7,6 +7,13 @@ class PdfElementSelection extends ElementSelection<PdfElement> {
   List<Widget> buildProperties(BuildContext context) {
     final element = selected.first.element;
     return [
+      if (selected.length == 1 && element.id != null)
+        ListTile(
+          leading: const PhosphorIcon(PhosphorIconsLight.filePdf),
+          title: Text(AppLocalizations.of(context).editPdfPage),
+          onTap: () =>
+              editPdfPage(context, context.read<DocumentBloc>(), element),
+        ),
       ...super.buildProperties(context),
       CheckboxListTile(
         value: element.invert,

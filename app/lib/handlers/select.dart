@@ -4,6 +4,7 @@ class SelectHandler extends Handler<SelectTool> {
   final _selectionManager = RectSelectionForegroundManager();
   List<Renderer<PadElement>> _selected = [];
   bool _duplicate = false;
+  Offset? _lastTap;
   Offset? _rectangleFreeSelectionStart;
   RectSelectionForegroundRenderer? _rectangleFreeSelection;
   double _rectangleSelectionRotation = 0;
@@ -337,12 +338,11 @@ class SelectHandler extends Handler<SelectTool> {
     final transform = context.getCameraTransform();
     _syncSelectionRotation(transform);
     final globalPos = transform.localToGlobal(localPosition);
-    if (_selectionManager.contains(globalPos)) {
-      _selectionManager.toggleMovementMode();
-      context.refresh();
-      return;
-    }
-    _selectionManager.resetTransform();
+    final inside = _selectionManager.contains(globalPos);
+    final repeat =
+        _lastTap != null &&
+        (globalPos - _lastTap!).distance * transform.size <= 6;
+    _lastTap = forceAdd || context.isCtrlPressed ? null : globalPos;
     final settings = context.getSettings();
     final radius = settings.selectSensitivity / transform.size;
     final hits = await context.getDocumentBloc().rayCast(
@@ -351,7 +351,23 @@ class SelectHandler extends Handler<SelectTool> {
       useCollection: locks.lockCollection,
       useLayer: locks.lockLayer,
     );
-    final hit = hits.lastOrNull;
+    // rayCast returns paint order. Repeated taps walk from front to back.
+    var hit = hits.lastOrNull;
+    if (!context.isCtrlPressed && !forceAdd) {
+      final current = _selected.singleOrNull;
+      if (repeat &&
+          hits.length > 1 &&
+          current != null &&
+          hits.contains(current)) {
+        final stack = hits.toList();
+        hit = stack[(stack.indexOf(current) - 1) % stack.length];
+      } else if (inside && (current == null || hit == null || hit == current)) {
+        _selectionManager.toggleMovementMode();
+        context.refresh();
+        return;
+      }
+    }
+    _selectionManager.resetTransform();
     if (hit == null) {
       if (!context.isCtrlPressed) {
         _selected.clear();

@@ -5,9 +5,12 @@ import 'dart:ui';
 import 'package:archive/archive.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/models/viewport.dart';
+import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/asset.dart';
+import 'package:butterfly/widgets/search.dart';
 import 'package:butterfly/services/batch_export.dart';
 import 'package:butterfly/services/font.dart';
+import 'package:butterfly/services/pdf_annotations.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly_api/butterfly_text.dart' as text;
 import 'package:flutter/services.dart' show FontLoader, rootBundle;
@@ -556,6 +559,380 @@ void main() {
       containsAll([5, 2]),
     );
   });
+
+  test(
+    'comment waypoints follow each PDF placement and unsaved edits',
+    () async {
+      final source = await PdfDocument.createNew(sourceName: 'notes.pdf');
+      addTearDown(source.dispose);
+      final sheet = await source.editor.addPage(width: 100, height: 100);
+      await sheet.addObjects([
+        PdfAddAnnotation(
+          PdfAnnotationSpec(
+            type: PdfAnnotationType.text,
+            bounds: const PdfRect(10, 80, 30, 60),
+            content: 'Old note',
+          ),
+        ),
+      ]);
+      final (data, path) = NoteData(Archive())
+          .importPdf(await source.encodePdf());
+      final pdf = PdfElement(
+        id: 'pdf',
+        source: path,
+        width: 200,
+        height: 200,
+        position: const Point(10, 20),
+        rotation: 90,
+      );
+      DocumentPage page(PdfElement element) => DocumentPage(
+        layers: [
+          DocumentLayer(content: [element]),
+        ],
+      );
+      final (saved, id) = data.setPage(page(pdf), 'A');
+      final (note, other) = saved.setPage(page(pdf.copyWith(rotation: 0)), 'B');
+      final assets = AssetService();
+      addTearDown(assets.dispose);
+      final original = await searchDocument(
+        note,
+        id,
+        page(pdf),
+        'old NOTE',
+        assets,
+      );
+      final point =
+          (original.first as WaypointResult).waypoint as PdfCommentWaypoint;
+      expect(point.position.x, closeTo(150, .001));
+      expect(point.position.y, closeTo(60, .001));
+      final edited = page(
+        pdf.withAnnotations({
+          point.key: {'text': 'Drei', 'x': 10.0},
+          'new:test': {'text': 'Drei', 'x': 60.0, 'y': 70.0},
+        }),
+      );
+      final hits = await searchDocument(note, id, edited, 'drei', assets);
+      expect(hits.map((e) => e.getPage()), [id, id]);
+      expect(hits.map((e) => e.getPosition()!.y), [
+        closeTo(80, .001),
+        closeTo(140, .001),
+      ]);
+      expect(edited.waypoints, isEmpty);
+      final deleted = page(
+        pdf.withAnnotations({
+          point.key: {'deleted': true},
+        }),
+      );
+      expect(
+        (await searchDocument(
+          note,
+          id,
+          deleted,
+          'old note',
+          assets,
+        )).single.getPage(),
+        other,
+      );
+      final output = await export(
+        [edited.content],
+        data: note,
+        options: const ImageExportOptions(width: 230, height: 230),
+      );
+      final comments = await output.pages.single.loadAnnotationDetails();
+      expect(comments.map((e) => e.metadata.content), ['Drei', 'Drei']);
+    },
+  );
+
+  test(
+    'text highlights survive export and can be removed after reopening',
+    () async {
+      final doc = await PdfDocument.createNew(sourceName: 'highlight.pdf');
+      addTearDown(doc.dispose);
+      final sheet = await doc.editor.addPage(width: 75, height: 75);
+      await sheet.addObjects([
+        PdfDrawText(
+          'Hello',
+          transform: const PdfAffineTransform.translation(8, 35),
+        ),
+      ]);
+      final notes = await PdfAnnotations.read(sheet);
+      final text = await notes.text;
+      final selection = text.getRangeFromAB(0, 4);
+      final (data, path) = NoteData(Archive()).importPdf(await doc.encodePdf());
+      final pdf = PdfElement(
+        source: path,
+        width: 100,
+        height: 100,
+      ).withAnnotations({'new:test': notes.highlight(selection)});
+      final result = await export([
+        [pdf],
+      ], data: data);
+      final page = result.pages.single;
+      final highlight = (await page.loadAnnotationDetails()).single;
+      expect(highlight.type, PdfAnnotationType.highlight);
+      expect(highlight.quadPoints.single, hasLength(4));
+      expect(
+        highlight.quadPoints.single.first.x,
+        closeTo(selection.bounds.left, .01),
+      );
+      expect((await page.loadText())!.fullText, contains('Hello'));
+      final reopened = await PdfAnnotations.read(page);
+      final key = reopened.marks({}).single.key;
+      final recolored = await reopened.materialize({
+        key: {'color': 0xff00ff00, 'text': 'Important'},
+      });
+      addTearDown(recolored.dispose);
+      final saved = await PdfDocument.openData(await recolored.encodePdf());
+      addTearDown(saved.dispose);
+      final changed = saved.pages.single;
+      final mark = (await changed.loadAnnotationDetails()).single;
+      expect(mark.metadata.content, 'Important');
+      expect(mark.quadPoints.single, hasLength(4));
+      final image = (await changed.render())!;
+      addTearDown(image.dispose);
+      final pixels = image.pixels;
+      expect([
+        for (var i = 0; i < pixels.length; i += 4)
+          if (pixels[i + 1] > 200 && pixels[i] < 60 && pixels[i + 2] < 60) i,
+      ], isNotEmpty);
+      final clean = await reopened.materialize({
+        key: {'deleted': true},
+      });
+      addTearDown(clean.dispose);
+      expect(await clean.pages.single.loadAnnotationDetails(), isEmpty);
+    },
+  );
+
+  test(
+    'PDF ink preserves color, width and path across a save and reload',
+    () async {
+      final original = await export([[]]);
+      final notes = await PdfAnnotations.read(original.pages.single);
+      final (data, path) = NoteData(Archive())
+          .importPdf(await original.encodePdf());
+      final element = PdfElement(source: path, width: 100, height: 100)
+          .withAnnotations({
+            'new:pen': notes.ink(
+              const [Offset(10, 45), Offset(45, 45), Offset(65, 45)],
+              color: const SRGBColor(0xff2244cc),
+              width: 6,
+            ),
+          });
+      final restored = PadElement.fromJson(jsonDecode(jsonEncode(element)));
+      final doc = await export([
+        [restored],
+      ], data: data);
+      final page = doc.pages.single;
+      final ink = (await page.loadAnnotationDetails()).single;
+      expect(ink.inkWidth, 6);
+      expect(ink.inkStrokes.single, hasLength(3));
+      final raster = (await page.render())!;
+      addTearDown(raster.dispose);
+      final center = (45 * 75 + 30) * 4;
+      expect(
+        raster.pixels.sublist(center, center + 3),
+        unorderedEquals([34, 68, 204]),
+      );
+      expect(raster.pixels[(43 * 75 + 30) * 4], lessThan(255));
+      expect(raster.pixels[(40 * 75 + 30) * 4], 255);
+    },
+  );
+
+  test(
+    'a recolored PDF comment renders in its chosen color after saving',
+    () async {
+      final original = await export([[]]);
+      final notes = await PdfAnnotations.read(original.pages.single);
+      final first = await notes.materialize({
+        'new:note': notes.comment(const Offset(35, 40), 'Text'),
+      });
+      addTearDown(first.dispose);
+      final reopened = await PdfAnnotations.read(first.pages.single);
+      final recolored = await reopened.materialize({
+        reopened.marks({}).single.key: {'color': 0xff00ff00},
+      });
+      addTearDown(recolored.dispose);
+      final saved = await PdfDocument.openData(await recolored.encodePdf());
+      addTearDown(saved.dispose);
+      final page = saved.pages.single;
+      final image = (await page.render())!;
+      addTearDown(image.dispose);
+      final pixels = image.pixels;
+      expect(
+        [
+          for (var i = 0; i < pixels.length; i += 4)
+            if (pixels[i + 1] > 200 && pixels[i] < 60 && pixels[i + 2] < 60) i,
+        ].length,
+        greaterThan(20),
+      );
+      final comment = (await page.loadAnnotationDetails()).single;
+      expect(comment.metadata.content, 'Text');
+      expect(comment.color.values, [0, 255, 0, 255]);
+    },
+  );
+
+  test('editing pop-up comments preserves replies and locked text', () async {
+    final bytes = StringBuffer('%PDF-1.7\n');
+    final offsets = <int>[];
+    for (final body in [
+      '/Type /Catalog /Pages 2 0 R',
+      '/Type /Pages /Kids [3 0 R] /Count 1',
+      '/Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Annots [4 0 R 5 0 R 6 0 R 7 0 R]',
+      '/Type /Annot /Subtype /Text /Rect [20 20 40 40] /NM (note) /Contents (Old) /Popup 5 0 R',
+      '/Type /Annot /Subtype /Popup /Rect [60 20 160 60] /NM (popup) /Parent 4 0 R',
+      '/Type /Annot /Subtype /Text /Rect [50 50 70 70] /NM (reply) /IRT 4 0 R /Contents (Reply)',
+      '/Type /Annot /Subtype /Text /Rect [80 80 100 100] /NM (lock) /F 128 /Contents (Locked)',
+    ]) {
+      offsets.add(bytes.length);
+      bytes.writeln('${offsets.length} 0 obj << $body >> endobj');
+    }
+    final xref = bytes.length;
+    bytes.writeln('xref\n0 8\n0000000000 65535 f ');
+    for (final offset in offsets) {
+      bytes.writeln('${offset.toString().padLeft(10, '0')} 00000 n ');
+    }
+    bytes.writeln('trailer << /Size 8 /Root 1 0 R >>\nstartxref\n$xref\n%%EOF');
+    final doc = await PdfDocument.openData(utf8.encode(bytes.toString()));
+    addTearDown(doc.dispose);
+    final notes = await PdfAnnotations.read(doc.pages.single);
+    final marks = {for (final m in notes.marks({})) m.key: m};
+    expect(marks['id:note']!.canEditText, isTrue);
+    expect(marks['id:note']!.editable, isFalse);
+    expect(marks['id:lock']!.canEditText, isFalse);
+    final changed = await notes.materialize({
+      'id:note': {'text': 'Geändert'},
+      'id:reply': {'text': 'Antwort'},
+      'id:lock': {'text': 'Ignored'},
+    });
+    addTearDown(changed.dispose);
+    final reopened = await PdfDocument.openData(await changed.encodePdf());
+    addTearDown(reopened.dispose);
+    final saved = {
+      for (final m in await reopened.pages.single.loadAnnotationDetails())
+        m.id: m,
+    };
+    expect(saved['note']!.metadata.content, 'Geändert');
+    expect(saved['note']!.popupId, 'popup');
+    expect(saved['reply']!.replyTo, 'note');
+    expect(saved['reply']!.metadata.content, 'Antwort');
+    expect(saved['lock']!.metadata.content, 'Locked');
+  });
+
+  test('PDF ink only intercepts taps near the actual path', () async {
+    final original = await export([[]]);
+    final notes = await PdfAnnotations.read(original.pages.single);
+    final mark = notes.marks({
+      'new:thin': notes.ink(const [Offset(5, 5), Offset(65, 65)], width: 0.5),
+    }).single;
+    expect(notes.hitTest(mark, const Offset(30, 31)), isTrue);
+    expect(notes.hitTest(mark, const Offset(30, 60)), isFalse);
+  });
+
+  test('PDF ink can include a single dot', () async {
+    final original = await export([
+      [pen],
+    ]);
+    final notes = await PdfAnnotations.read(original.pages.single);
+    final copy = await notes.materialize({
+      'new:dot': notes.ink(const [Offset(23, 60)]),
+    });
+    addTearDown(copy.dispose);
+    final dot = (await copy.pages.single.loadAnnotationDetails()).single;
+    expect(dot.hasAppearance, isTrue);
+    final raster = (await copy.pages.single.render())!;
+    addTearDown(raster.dispose);
+    expect(
+      raster.pixels.sublist(58 * 75 * 4, 62 * 75 * 4),
+      contains(lessThan(255)),
+    );
+  });
+
+  test('editing one placement preserves source ink on the other', () async {
+    final original = await export([
+      [pen],
+    ], mode: PdfExportMode.ink);
+    final (note, path) = NoteData(Archive())
+        .importPdf(await original.encodePdf());
+    final source = PdfElement(source: path, width: 100, height: 100);
+    final annotations = await PdfAnnotations.read(original.pages.single);
+    final key = annotations.marks({}).single.key;
+    final edited = source.withAnnotations({
+      key: {'deleted': true},
+      'new:comment': annotations.comment(const Offset(18, 19), 'Grüße'),
+      'new:stroke': annotations.ink(const [
+        Offset(20, 54),
+        Offset(35, 48),
+        Offset(42, 56),
+      ]),
+    });
+    final restored =
+        PadElement.fromJson(jsonDecode(jsonEncode(edited))) as PdfElement;
+    final result = await export([
+      [restored],
+      [source],
+    ], data: note);
+    final changed = await result.pages.first.loadAnnotationDetails();
+    expect(changed, hasLength(2));
+    expect(
+      changed
+          .singleWhere((a) => a.type == PdfAnnotationType.text)
+          .metadata
+          .content,
+      'Grüße',
+    );
+    expect(
+      changed
+          .singleWhere((a) => a.type == PdfAnnotationType.ink)
+          .inkStrokes
+          .single
+          .first
+          .y,
+      21,
+    );
+    final image = (await result.pages.first.render())!;
+    addTearDown(image.dispose);
+    expect(
+      image.pixels.sublist(10 * 75 * 4, 28 * 75 * 4),
+      contains(lessThan(255)),
+      reason: 'Comment icon',
+    );
+    expect(image.pixels.sublist(45 * 75 * 4, 60 * 75 * 4), contains(0));
+    final untouched = (await result.pages.last.loadAnnotationDetails()).single;
+    expect(untouched.inkStrokes.single.first.x, 7.5);
+    expect(untouched.hasAppearance, isTrue);
+    final placed = await export(
+      [
+        [restored],
+      ],
+      data: note,
+      options: const ImageExportOptions(width: 200, height: 200),
+    );
+    expect(await placed.pages.single.loadAnnotationDetails(), hasLength(2));
+  });
+
+  test(
+    'moving Ink preserves its appearance and updates the centerline',
+    () async {
+      final original = await export([
+        [pen],
+      ], mode: PdfExportMode.ink);
+      final annotations = await PdfAnnotations.read(original.pages.single);
+      final key = annotations.marks({}).single.key;
+      final moved = await annotations.materialize({
+        key: {'y': -25.0},
+      });
+      addTearDown(moved.dispose);
+      final copy = await PdfDocument.openData(await moved.encodePdf());
+      addTearDown(copy.dispose);
+      final stroke = (await copy.pages.single.loadAnnotationDetails()).single;
+      expect(stroke.inkStrokes.single.first.y, 35);
+      expect(stroke.hasAppearance, isTrue);
+      final image = (await copy.pages.single.render())!;
+      addTearDown(image.dispose);
+      expect(image.pixels.sublist(0, 30 * 75 * 4), isNot(contains(0)));
+      expect(image.pixels.sublist(30 * 75 * 4), contains(0));
+    },
+  );
 
   test(
     'editable ink includes the pressure outline and deletes cleanly',

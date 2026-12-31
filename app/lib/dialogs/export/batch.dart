@@ -26,6 +26,8 @@ Future<void> showExportDialog(
   ExportFormat? format,
   ExportOptions? options,
   List<AreaPreset>? areas,
+  PdfElement? pdf,
+  bool allPdfPages = false,
 }) {
   bloc ??= context.read<DocumentBloc>();
   final state = bloc.state;
@@ -44,7 +46,9 @@ Future<void> showExportDialog(
       rotation: transform.rotation,
     ),
   );
-  final items = areas != null && areas.isNotEmpty
+  final items = pdf != null
+      ? source.pdfPages(pdf, all: allPdfPages)
+      : areas != null && areas.isNotEmpty
       ? source.fromPreset(ExportPreset(areas: areas))
       : options == null
       ? null
