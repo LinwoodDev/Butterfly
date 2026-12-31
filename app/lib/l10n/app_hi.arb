@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "फ़ाइल दोबारा खोलने पर चुना हुआ टूल याद रखें",
   "persistentStateLocksDescription": "फ़ाइल दोबारा खोलने पर लॉक की सेटिंग्स याद रखें",
   "persistentStateNavigatorDescription": "फ़ाइल दोबारा खोलने पर नेविगेटर की स्थिति याद रखें",
-  "persistentStateLayersDescription": "फ़ाइल दोबारा खोलने पर लेयर पैनल की स्थिति याद रखें",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "फ़ाइल दोबारा खोलने पर क्षेत्र पैनल की स्थिति याद रखें",
   "persistentStateAutoThumbnail": "अपने आप थंबनेल बनाएँ",
   "persistentStateAutoThumbnailDescription": "हर दस्तावेज़ का स्विच दिखाएँ और बंद करते समय थंबनेल अपडेट करने दें",
