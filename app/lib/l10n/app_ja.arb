@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "ファイルを再開するときに選択したツールを記憶する",
   "persistentStateLocksDescription": "ファイルを再開したときにロック設定を記憶する",
   "persistentStateNavigatorDescription": "ファイルを再開したときにナビゲータの状態を記憶する",
-  "persistentStateLayersDescription": "ファイルを再開したときのレイヤーパネルの状態を記憶する",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "ファイルを再開したときの領域パネルの状態を記憶する",
   "persistentStateAutoThumbnail": "サムネイルの自動設定",
   "persistentStateAutoThumbnailDescription": "ドキュメントごとの切り替えを表示し、ドキュメントを閉じたときにサムネイルを更新できるようにします",
