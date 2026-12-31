@@ -232,6 +232,9 @@ class DocumentPresentationState extends DocumentLoaded {
   @override
   NoteData get data => oldState.data;
 
+  @override
+  Set<String> get invisibleLayers => oldState.invisibleLayers;
+
   DocumentPresentationState copyWith({int? frame}) =>
       DocumentPresentationState.withHandler(
         handler,

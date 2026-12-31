@@ -4,12 +4,14 @@ import 'package:archive/archive.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
+import 'package:butterfly/cubits/editor_session.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/dialogs/packs/components.dart';
 import 'package:butterfly/handlers/handler.dart';
 import 'package:butterfly/models/defaults.dart';
 import 'package:butterfly/models/viewport.dart';
+import 'package:butterfly/services/document_state.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/views/navigator/view.dart';
 import 'package:butterfly/widgets/editable_list_tile.dart';
@@ -109,7 +111,7 @@ void main() {
         Area(name: 'Area A', width: 200, height: 100, position: Point(0, 0)),
         Area(name: 'Area B', width: 200, height: 100, position: Point(300, 0)),
         Area(
-          name: 'Folder/Nested Area',
+          name: 'Folder/Child/Nested Area',
           width: 200,
           height: 100,
           position: Point(600, 0),
@@ -121,7 +123,17 @@ void main() {
     String firstPageId;
     (data, firstPageId) = data.setPage(firstPage, 'First');
     (data, _) = data.setPage(
-      DocumentPage(layers: [DocumentLayer(id: 'second-layer')]),
+      DocumentPage(
+        layers: [DocumentLayer(id: 'second-layer')],
+        areas: const [
+          Area(
+            name: 'Far',
+            width: 100,
+            height: 50,
+            position: Point(10000, 10000),
+          ),
+        ],
+      ),
       'Second',
     );
     (data, _) = data.setPage(
@@ -129,10 +141,26 @@ void main() {
       'Section/Nested',
     );
 
+    final transform = TransformCubit(1);
+    final session = page != NavigatorPage.areas
+        ? null
+        : EditorSessionCubit(
+            service: DocumentStateService(
+              fileSystem.buildDocumentStateSystem(),
+            ),
+            transformCubit: transform,
+            initialState: PersistedDocumentState(
+              pageName: firstPageId,
+              pageCameras: const {
+                '1.Second': PersistedCameraState(zoom: 2, rotation: pi / 2),
+              },
+            ),
+          );
     final editorController = EditorController(
       settingsCubit,
-      TransformCubit(1),
+      transform,
       CameraViewport.unbaked(width: 400, height: 400),
+      editorSessionCubit: session,
     );
     editorController.rendererCubit.enableDirectRendering();
     editorController.viewCubit.setNavigator(page: page);
@@ -149,6 +177,7 @@ void main() {
       firstPageId,
     );
     addTearDown(() async {
+      await session?.close();
       await bloc.close();
       await editorController.close();
       await windowCubit.close();
@@ -294,6 +323,56 @@ void main() {
     expect(find.widgetWithText(EditableListTile, 'Spot'), findsOneWidget);
   });
 
+  testWidgets('area names must be unique within a page', (tester) async {
+    await pumpNavigator(tester, page: .areas, asDialog: false);
+    final tile = tester.widget<EditableListTile>(
+      find.widgetWithText(EditableListTile, 'Area A'),
+    );
+    expect(tile.validator!('Area A'), isNull);
+    expect(tile.validator!('Area B'), isNotNull);
+  });
+
+  testWidgets('a cross-page area jump restores the page before centering', (
+    tester,
+  ) async {
+    final harness = await pumpNavigator(tester, page: .areas, asDialog: false);
+    final transform = harness.editorController.transformCubit;
+    final bloc = harness.bloc;
+    transform.teleport(const Offset(70, 30), 1.5);
+    await tester.tap(
+      find.byWidgetPredicate((w) => w is IconButton && w.tooltip == 'Pages'),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Far'));
+    await tapEditableTile(tester, find.text('Far'));
+    expect(bloc.state.currentArea?.name, 'Far');
+    expect(transform.state.rotation, closeTo(pi / 2, 1e-8));
+    final position = transform.state.globalToLocal(const Offset(10050, 10025));
+    expect(position.dx, closeTo(200, 1e-8));
+    expect(position.dy, closeTo(200, 1e-8));
+    bloc.add(const PageChanged('0.First'));
+    await tester.pumpAndSettle();
+    expect(transform.state.position, const Offset(70, 30));
+    expect(transform.state.size, 1.5);
+  });
+
+  testWidgets('inserting pages preserves existing camera positions', (
+    tester,
+  ) async {
+    final harness = await pumpNavigator(tester, page: .areas, asDialog: false);
+    final transform = harness.editorController.transformCubit;
+    transform.teleport(const Offset(90, 120), 3);
+    final page = harness.bloc.state.page;
+    harness.bloc.add(
+      PagesAdded([PageAddedDetails(name: 'Inserted', index: 0, page: page)]),
+    );
+    await tester.pumpAndSettle();
+    harness.bloc.add(const PageChanged('1.First'));
+    await tester.pumpAndSettle();
+    expect(transform.state.position, const Offset(90, 120));
+    expect(transform.state.size, 3);
+  });
+
   group('DocumentNavigator dialog auto-close', () {
     testWidgets('closes dialog when selecting a page', (tester) async {
       final harness = await pumpNavigator(tester, page: .pages, asDialog: true);
@@ -415,6 +494,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DocumentNavigator), findsOneWidget);
+      await tester.tap(find.text('Child'));
+      await tester.pumpAndSettle();
       expect(find.text('Nested Area'), findsOneWidget);
     });
 

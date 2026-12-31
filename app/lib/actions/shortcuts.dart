@@ -124,12 +124,8 @@ extension ShortcutDefinitionLocalization on ShortcutDefinition {
 }
 
 final Keybinder keybinder = Keybinder(
-  store: SharedPreferencesKeybinderStore(
-    isDefault: (id) => sameShortcut(
-      keybinder.getActivator(id),
-      keybinder.getDefinition(id)!.defaultActivator,
-    ),
-  ),
+  store: const SharedPreferencesKeybinderStore(),
+  overridesOnly: true,
   definitions: [
     undoShortcut,
     redoShortcut,

@@ -190,16 +190,36 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  void mockEmptyTemplates() {
+    final templates = _MockTemplateSystem();
+    fileSystem.templates = templates;
+    when(() => templates.initialize()).thenAnswer((_) async {});
+    when(() => templates.getFiles()).thenAnswer((_) async => []);
+    when(() => templates.getDefaultFile(any())).thenAnswer((_) async => null);
+  }
+
+  testWidgets('cancelling a template import does not create a note', (
+    tester,
+  ) async {
+    mockEmptyTemplates();
+    await pumpFiles(tester);
+    final draft = await DocumentDefaults.createTemplate(name: 'Draft');
+    final importing = viewKey.currentState!.importSelectedFiles([
+      SelectedFile(name: 'Draft.bfly', read: () async => draft.exportAsBytes()),
+    ]);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+    await tester.pumpAndSettle();
+    await importing;
+    expect(await fileSystem.documents.getAsset('/notes/Draft.bfly'), isNull);
+    expect(item('Draft'), findsNothing);
+  });
+
   for (final zip in [false, true]) {
     testWidgets(
       'refreshes once after importing ${zip ? 'a ZIP' : 'multiple files'}',
       (tester) async {
-        final templates = _MockTemplateSystem();
-        fileSystem.templates = templates;
-        when(() => templates.initialize()).thenAnswer((_) async {});
-        when(() => templates.getFiles()).thenAnswer((_) async => []);
-        when(() => templates.getDefaultFile(any()))
-            .thenAnswer((_) async => null);
+        mockEmptyTemplates();
         await pumpFiles(tester);
         final archive = Archive();
         final files = <SelectedFile>[];

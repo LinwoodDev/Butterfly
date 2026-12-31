@@ -496,6 +496,34 @@ void main() {
       },
     );
 
+    test('a legacy import keeps local documents accessible', () async {
+      SharedPreferences.setMockInitialValues({'document_path': '/current'});
+      final prefs = await SharedPreferences.getInstance();
+      final cubit = SettingsCubit(prefs);
+      addTearDown(cubit.close);
+      await cubit.importSettings(
+        '{"documentPath":"/old","touchSensitivity":2}',
+      );
+      expect(cubit.state.documentPath, '/current');
+      expect(cubit.state.touchSensitivity, 2);
+      expect(ButterflySettings.fromPrefs(prefs).documentPath, '/current');
+    });
+
+    test(
+      'reset keeps the data folder and restores automatic pen detection',
+      () async {
+        SharedPreferences.setMockInitialValues({'document_path': '/current'});
+        final prefs = await SharedPreferences.getInstance();
+        final cubit = SettingsCubit(prefs);
+        addTearDown(cubit.close);
+        await cubit.changePenOnlyInput(true);
+        await cubit.resetAllSettings();
+        final restored = ButterflySettings.fromPrefs(prefs);
+        expect(restored.documentPath, '/current');
+        expect(restored.penOnlyInput, isNull);
+      },
+    );
+
     test('resets all settings but preserves recent history', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();

@@ -252,12 +252,15 @@ class TransformCubit(
     }
 
     final effectiveScreen = screen / resolution.multiplier;
-    final width = effectiveScreen.width / area.width;
-    final height = effectiveScreen.height / area.height;
+    final rotation = CameraTransform(1, Offset.zero, 1, state.rotation);
+    final bounds = rotation.globalToLocalRect(Offset.zero & area.rect.size);
+    final width = effectiveScreen.width / bounds.width;
+    final height = effectiveScreen.height / bounds.height;
     final limits = zoomLimits;
     final size = min(width, height).clamp(limits.min, limits.max);
     final position =
-        area.rect.center - effectiveScreen.center(Offset.zero) / size;
+        area.rect.center -
+        rotation.localToGlobalDelta(effectiveScreen.center(Offset.zero)) / size;
     teleport(position, size);
   }
 

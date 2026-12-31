@@ -103,9 +103,14 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     AssetService assetService,
     DocumentPage page,
   ) async {
-    final paragraph = getParagraph(document);
     await super.setup(transformCubit, document, assetService, page);
     if (_latexRunner.isDisposed) return;
+    layoutText(document);
+  }
+
+  /// Measure text before placement, even without an open editor or viewport.
+  void layoutText(NoteData document) {
+    final paragraph = getParagraph(document);
     _createTool(paragraph);
     _updateRect();
     _specialPlaceholders = _getSpecialPlaceholders(paragraph);

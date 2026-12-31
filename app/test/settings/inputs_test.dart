@@ -52,6 +52,63 @@ void main() {
     await keybinder.ready;
   });
 
+  test(
+    'settings restore shortcut overrides and preserve legacy imports',
+    () async {
+      SharedPreferences.setMockInitialValues({'document_path': '/local'});
+      final prefs = await SharedPreferences.getInstance();
+      final cubit = SettingsCubit(prefs);
+      addTearDown(cubit.close);
+      addTearDown(keybinder.resetToDefaults);
+      const custom = SingleActivator(LogicalKeyboardKey.keyD, control: true);
+      final defaults = await cubit.exportSettings();
+      await keybinder.updateBinding('label_bold', custom);
+      final saved = prefs.getString('keybinder_shortcuts');
+      final exported = await cubit.exportSettings();
+      expect(jsonDecode(exported), isNot(contains('documentPath')));
+      await keybinder.resetToDefaults();
+      await cubit.importSettings(exported);
+      expect(
+        sameShortcut(keybinder.getActivator('label_bold'), custom),
+        isTrue,
+      );
+      expect(prefs.getString('keybinder_shortcuts'), saved);
+      await cubit.importSettings('{}');
+      expect(
+        sameShortcut(keybinder.getActivator('label_bold'), custom),
+        isTrue,
+      );
+      await cubit.importSettings(defaults);
+      expect(prefs.containsKey('keybinder_shortcuts'), isFalse);
+    },
+  );
+
+  test('invalid shortcut data does not partially apply settings', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final cubit = SettingsCubit(prefs);
+    addTearDown(cubit.close);
+    addTearDown(keybinder.resetToDefaults);
+    final initial = cubit.state;
+    final input = jsonEncode({
+      'touchSensitivity': 2,
+      'shortcuts': {
+        'label_bold': {'keyId': LogicalKeyboardKey.keyD.keyId},
+        'label_italic': {'keyId': 'broken'},
+      },
+    });
+    await expectLater(cubit.importSettings(input), throwsFormatException);
+    expect(cubit.state, initial);
+    expect(prefs.containsKey('keybinder_shortcuts'), isFalse);
+    expect(
+      sameShortcut(
+        keybinder.getActivator('label_bold'),
+        keybinder.getDefinition('label_bold')!.defaultActivator,
+      ),
+      isTrue,
+    );
+  });
+
   Future<SettingsCubit> openInputs(WidgetTester tester, String page) async {
     tester.view.physicalSize = const Size(1000, 1600);
     tester.view.devicePixelRatio = 1;

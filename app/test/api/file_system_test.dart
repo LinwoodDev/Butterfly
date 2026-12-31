@@ -157,6 +157,58 @@ void main() {
     },
   );
 
+  test(
+    'nested backups omit only generated archives in their own folder',
+    () async {
+      final temp = await Directory.systemTemp.createTemp('butterfly_nested_');
+      addTearDown(() => temp.delete(recursive: true));
+      final dest = '${temp.path}/Documents/Copy';
+      final storage = LocalStorage(name: 'Local', paths: {'': dest});
+      SharedPreferences.setMockInitialValues({
+        'document_path': temp.path,
+        'connections': [storage.toJson()],
+        'backup_remote': storage.identifier,
+      });
+      final settings = SettingsCubit(await SharedPreferences.getInstance());
+      addTearDown(settings.close);
+      final system = ButterflyFileSystem(_Context(), settings);
+      addTearDown(system.dispose);
+      var now = DateTime(2026, 8, 12);
+      final service = BackupService(system, now: () => now);
+      addTearDown(service.dispose);
+      final note = DocumentDefaults.createDocument(name: 'Test').toFile();
+      await system.buildDocumentSystem().createFile('Notes/Test.bfly', note);
+      final first = await service.backupNow();
+      await File('$dest/Backups/photos.zip').writeAsBytes([1]);
+      await File('${temp.path}/Documents/$first').writeAsBytes([2]);
+      now = now.add(const Duration(days: 1));
+      final second = await service.backupNow();
+      final archive = ZipDecoder().decodeBytes(
+        await File('$dest/Backups/$second').readAsBytes(),
+      );
+      expect(archive.findFile('Documents/Notes/Test.bfly')?.content, note.data);
+      expect(archive.findFile('Documents/Copy/Backups/$first'), isNull);
+      expect(archive.findFile('Documents/Copy/Backups/photos.zip')?.content, [
+        1,
+      ]);
+      expect(archive.findFile('Documents/$first')?.content, [2]);
+
+      // A standalone data export still includes the whole selected folder.
+      final progress = <double>[];
+      final bytes = await createButterflyDataArchive(
+        system,
+        packs: false,
+        templates: false,
+        onProgress: progress.add,
+      );
+      final exported = ZipDecoder().decodeBytes(bytes);
+      expect(exported.findFile('Notes/Test.bfly')?.content, note.data);
+      expect(exported.findFile('Copy/Backups/$first'), isNotNull);
+      expect(progress.first, 0);
+      expect(progress.last, 1);
+    },
+  );
+
   test('empty storage paths disable only their directory types', () async {
     final temp = await Directory.systemTemp.createTemp('butterfly_disabled_');
     addTearDown(() => temp.delete(recursive: true));

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
@@ -175,6 +176,25 @@ void main() {
       expect(loaded, isNull);
     });
 
+    test('invalid field types do not prevent opening a document', () async {
+      await fileSystem.initialize();
+      await fileSystem.fileSystem.updateFile(
+        'path/a',
+        utf8.encode('{"camera":{"zoom":"invalid"}}'),
+      );
+      final service = DocumentStateService(fileSystem);
+      expect(await service.load(pathKey: 'path/a'), isNull);
+      await fileSystem.createFile(
+        documentStateContentKey('hash-a'),
+        const PersistedDocumentState(pageName: 'Fallback'),
+      );
+      final loaded = await service.load(
+        pathKey: 'path/a',
+        contentHash: 'hash-a',
+      );
+      expect(loaded?.pageName, 'Fallback');
+    });
+
     test('ignores unavailable remote state when opening offline', () async {
       final offlineFileSystem = _MockDocumentStateFileSystem();
       when(() => offlineFileSystem.initialize()).thenAnswer((_) async {});
@@ -256,6 +276,36 @@ void main() {
       expect(loaded?.locks, const PersistentLockState(lockZoom: true));
       expect(loaded?.areaNavigator, const PersistedAreaNavigatorState());
       expect(loaded?.autoThumbnail, isFalse);
+    });
+
+    test('first save omits disabled viewport and layer changes', () async {
+      final service = DocumentStateService(
+        fileSystem,
+        settingsProvider: () => const DocumentStatePersistenceSettings(
+          camera: false,
+          layers: false,
+        ),
+      );
+      const camera = PersistedCameraState(
+        zoom: 3,
+        positionX: 10,
+        positionY: 15,
+      );
+      await service.save(
+        const PersistedDocumentState(
+          pageName: 'First',
+          camera: camera,
+          pageCameras: {'First': camera},
+          layers: PersistedLayerState(invisibleLayers: {'hidden'}),
+        ),
+        pathKey: 'path/a',
+        persistentChanged: true,
+      );
+      final stored = await fileSystem.getFile('path/a');
+      expect(stored?.pageName, 'First');
+      expect(stored?.camera, const PersistedCameraState());
+      expect(stored?.pageCameras, isEmpty);
+      expect(stored?.layers, const PersistedLayerState());
     });
 
     test('preserves disabled categories on save', () async {
@@ -414,6 +464,41 @@ void main() {
 
       await cubit.close();
       await transformCubit.close();
+    });
+
+    test('retry writes the latest session and removes the old key', () async {
+      var fail = false;
+      fileSystem = MockTypedKeyFileSystem<PersistedDocumentState>(
+        onDecode: decodePersistedDocumentState,
+        onEncode: (state) {
+          if (fail) throw const FileSystemException('No space left on device');
+          return encodePersistedDocumentState(state);
+        },
+      );
+      final transform = TransformCubit(1);
+      addTearDown(transform.close);
+      final cubit = EditorSessionCubit(
+        service: DocumentStateService(fileSystem),
+        transformCubit: transform,
+        initialState: const PersistedDocumentState(pageName: 'First'),
+        pathKey: 'path/old',
+      );
+      addTearDown(cubit.close);
+      cubit.updatePage('Second');
+      await cubit.saveNow();
+      fail = true;
+      cubit.updatePage('Third');
+      await expectLater(
+        cubit.saveNow(pathKey: 'path/new'),
+        throwsA(isA<FileSystemException>()),
+      );
+      expect(cubit.isDirty, isTrue);
+      expect((await fileSystem.getFile('path/old'))?.pageName, 'Second');
+      fail = false;
+      await cubit.saveNow();
+      expect(cubit.isDirty, isFalse);
+      expect((await fileSystem.getFile('path/new'))?.pageName, 'Third');
+      expect(await fileSystem.getFile('path/old'), isNull);
     });
 
     test('writes session state to updated document identity', () async {

@@ -11,7 +11,6 @@ final _dataSettingsPage = SettingsLeapPage<ButterflySettings>(
       backupRemote: defaults.backupRemote,
       backupIntervalMinutes: defaults.backupIntervalMinutes,
       lastBackup: defaults.lastBackup,
-      documentPath: defaults.documentPath,
       defaultFileName: defaults.defaultFileName,
     ),
   ),

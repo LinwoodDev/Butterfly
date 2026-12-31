@@ -16,7 +16,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../cubits/transform.dart';
 import '../../dialogs/delete.dart';
 import '../../widgets/multi_select.dart';
 import '../../widgets/editable_list_tile.dart';
@@ -48,11 +47,12 @@ class _AreasViewState extends State<AreasView> {
   }
 
   List<String> _getSubgroups(List<Area> areas) {
+    final prefix = _currentGroup.isEmpty ? '' : '$_currentGroup/';
     final groups = areas
         .map((area) => area.group)
-        .where((group) => group.startsWith(_currentGroup))
-        .map((group) => group.substring(_currentGroup.length))
-        .where((sub) => sub.isNotEmpty && !sub.contains('/'))
+        .where((group) => group.startsWith(prefix))
+        .map((group) => group.substring(prefix.length).split('/').first)
+        .where((sub) => sub.isNotEmpty)
         .toSet()
         .toList();
     groups.sort();
@@ -113,7 +113,6 @@ class _AreasViewState extends State<AreasView> {
     Area? current,
     _AreaEntry entry, {
     required MultiSelectController<AreaPreset> controller,
-    List<String> folderPath = const [],
   }) {
     final area = entry.area;
     final selectionId = AreaPreset(page: entry.pageName, name: area.name);
@@ -124,16 +123,19 @@ class _AreasViewState extends State<AreasView> {
         : selected;
 
     void navigateToArea() {
-      if (!entry.isCurrentPage) {
-        bloc.add(PageChanged(entry.pageName));
-      }
-      context.read<TransformCubit>().teleportToArea(
-        area,
-        viewport.toSize(),
-        viewport.resolution,
+      bloc.navigateToArea(
+        entry.pageName,
+        area.name,
+        viewport.viewportSize ?? viewport.toRealSize(),
       );
-      bloc.add(CurrentAreaChanged(area.name, pageName: entry.pageName));
       widget.onNavigate?.call();
+    }
+
+    String nextName(String value) {
+      final trimmed = value.trim();
+      return trimmed.isEmpty || trimmed.contains('/') || area.group.isEmpty
+          ? trimmed
+          : '${area.group}/$trimmed';
     }
 
     return EditableListTile(
@@ -206,21 +208,15 @@ class _AreasViewState extends State<AreasView> {
           controller.select(selectionId);
         }
       },
+      validator: (value) => defaultNameValidator(
+        context,
+        entry.page.getAreaNames().toList(),
+      )(area.name)(nextName(value ?? '')),
       onSaved: (value) {
-        final trimmed = value.trim();
-        if (trimmed.isEmpty) return;
-        if (!entry.isCurrentPage) {
-          bloc.add(PageChanged(entry.pageName));
-        }
-        final nextName = trimmed.contains('/')
-            ? trimmed
-            : folderPath.isEmpty
-            ? trimmed
-            : '${folderPath.join('/')}/$trimmed';
-        context.read<DocumentBloc>().add(
+        bloc.add(
           AreaChanged(
             area.name,
-            area.copyWith(name: nextName),
+            area.copyWith(name: nextName(value)),
             false,
             entry.pageName,
           ),
@@ -498,6 +494,17 @@ class _AreasViewState extends State<AreasView> {
                                     (_showAllPages &&
                                         pageName.contains(search));
                               }).toList();
+                              // Legacy duplicates share a name-based action
+                              // target. Only the first one can be edited.
+                              final names = <(String, String)>{};
+                              final duplicates = {
+                                for (final (index, entry) in areas.indexed)
+                                  if (!names.add((
+                                    entry.pageName,
+                                    entry.area.name,
+                                  )))
+                                    index,
+                              };
                               final subgroups = allSubgroups
                                   .where(
                                     (group) =>
@@ -519,7 +526,21 @@ class _AreasViewState extends State<AreasView> {
                                     final group = subgroups[index];
                                     return buildAreaFolder(
                                       group,
-                                      '$_currentGroup$group',
+                                      _currentGroup.isEmpty
+                                          ? group
+                                          : '$_currentGroup/$group',
+                                    );
+                                  }
+                                  final areaIndex = index - subgroups.length;
+                                  final entry = areas[areaIndex];
+                                  if (duplicates.contains(areaIndex)) {
+                                    return ListTile(
+                                      enabled: false,
+                                      title: Text(entry.area.shortName),
+                                      subtitle: Text(
+                                        LeapLocalizations.of(context)
+                                            .alreadyExists,
+                                      ),
                                     );
                                   }
                                   return buildAreaTile(
@@ -528,11 +549,8 @@ class _AreasViewState extends State<AreasView> {
                                     state,
                                     viewportRect,
                                     current,
-                                    areas[index - subgroups.length],
+                                    entry,
                                     controller: controller,
-                                    folderPath: _currentGroup.isEmpty
-                                        ? []
-                                        : _currentGroup.split('/'),
                                   );
                                 },
                               );

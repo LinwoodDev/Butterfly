@@ -882,6 +882,7 @@ final class NoteData extends NoteDisplay<NoteData> {
     String name, {
     int? index,
     bool addNumber = true,
+    void Function(String oldName, String newName)? onPageRenamed,
   }) {
     final String current;
     if (name.isEmpty) {
@@ -895,7 +896,12 @@ final class NoteData extends NoteDisplay<NoteData> {
       current = _findUniquePageName(name, firstSuffix: addNumber ? 1 : 2);
     }
 
-    return _insertPage(utf8.encode(jsonEncode(page.toJson())), current, index);
+    return _insertPage(
+      utf8.encode(jsonEncode(page.toJson())),
+      current,
+      index,
+      onPageRenamed,
+    );
   }
 
   NoteData undoDelete(String path) {

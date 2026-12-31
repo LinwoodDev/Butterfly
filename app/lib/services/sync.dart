@@ -67,9 +67,7 @@ class const RemoteSyncState({
   /// The last error message, if any sync operation failed.
   final String? lastError,
 }) {
-  /// Creates a copy of this state with the given fields replaced.
-  ///
-  /// Note: [lastError] is always replaced (not merged) to allow clearing errors.
+  /// File and progress updates preserve errors until the next sync.
   RemoteSyncState copyWith({
     ExternalStorage? storage,
     Map<SyncFileSystemType, SyncProgress>? progress,
@@ -84,7 +82,7 @@ class const RemoteSyncState({
       files: files ?? this.files,
       conflicts: conflicts ?? this.conflicts,
       isSyncing: isSyncing ?? this.isSyncing,
-      lastError: lastError,
+      lastError: lastError ?? this.lastError,
     );
   }
 
@@ -92,6 +90,7 @@ class const RemoteSyncState({
   SyncStatus get status => switch (lastError) {
     != null => .error,
     _ when isSyncing => .syncing,
+    _ when hasConflicts => .error,
     _ => .synced,
   };
 
@@ -180,6 +179,7 @@ class RemoteSync(
   );
   final List<StreamSubscription<dynamic>> _subscriptions = [];
   Future<Map<SyncFileSystemType, FullSyncResult?>>? _activeSync;
+  int _refreshGeneration = 0;
 
   final DocumentFileSystem documentSystem = fileSystem.buildDocumentSystem(
     storage,
@@ -300,32 +300,47 @@ class RemoteSync(
   ) async {
     talker.info('Syncing remote: ${storage.identifier}');
 
-    _stateSubject.add(state.copyWith(isSyncing: true, lastError: null));
+    _stateSubject.add(
+      RemoteSyncState(storage: storage, files: state.files, isSyncing: true),
+    );
 
     final results = <SyncFileSystemType, FullSyncResult?>{};
-    String? firstError;
+    final errors = <String>[];
 
     for (final type in SyncFileSystemType.values) {
+      if (isDisposed) return results;
       try {
-        results[type] = await syncFileSystem(
+        final result = await syncFileSystem(
           type,
           conflictResolution: conflictResolution,
         );
+        results[type] = result;
+        if (result != null) {
+          errors.addAll(result.errors.map(_describeFailure));
+        }
       } catch (e, stackTrace) {
         talker.error(
           'Failed to sync $type for ${storage.identifier}',
           e,
           stackTrace,
         );
-        firstError ??= e.toString();
+        errors.add(e.toString());
         results[type] = null;
       }
     }
 
     await refreshFiles();
-    _stateSubject.add(state.copyWith(isSyncing: false, lastError: firstError));
+    if (isDisposed) return results;
+    _stateSubject.add(
+      state.copyWith(
+        isSyncing: false,
+        lastError: errors.isEmpty ? null : errors.join('\n'),
+      ),
+    );
 
-    if (firstError == null) {
+    // Updating lastSynced recreates the connection and loses any pending
+    // conflict resolutions held by its remote file system.
+    if (status == .synced) {
       if (storage is RemoteStorage) {
         await fileSystem.settingsCubit.updateLastSynced(storage.identifier);
       }
@@ -337,6 +352,12 @@ class RemoteSync(
     }
 
     return results;
+  }
+
+  String _describeFailure(SyncResult result) {
+    final reason =
+        result.error ?? result.message?.error ?? result.message?.type.name;
+    return reason == null ? result.path : '${result.path}: $reason';
   }
 
   /// Synchronizes a specific file system type with the remote storage.
@@ -368,6 +389,8 @@ class RemoteSync(
   /// Errors for individual file system types are logged but do not
   /// prevent other types from being refreshed.
   Future<void> refreshFiles() async {
+    if (isDisposed) return;
+    final generation = ++_refreshGeneration;
     final files = <SyncFileSystemType, List<SyncFile>>{};
 
     await Future.wait(
@@ -381,6 +404,8 @@ class RemoteSync(
       }),
     );
 
+    // A previous scan can finish after a sync or conflict resolution.
+    if (isDisposed || generation != _refreshGeneration) return;
     _stateSubject.add(state.copyWith(files: files));
   }
 
@@ -398,6 +423,7 @@ class RemoteSync(
     }
 
     final result = await remoteSystem.resolveConflict(path, resolution);
+    if (isDisposed || !result.success || resolution == .skip) return result;
 
     // Remove resolved conflict from state
     final updatedConflicts = (state.conflicts[type] ?? [])
@@ -407,6 +433,7 @@ class RemoteSync(
     _stateSubject.add(
       state.copyWith(conflicts: {...state.conflicts, type: updatedConflicts}),
     );
+    await refreshFiles();
 
     return result;
   }
@@ -592,7 +619,9 @@ class SyncService(
     talker.info('Syncing all remotes');
     if (kIsWeb) return;
 
-    for (final sync in _syncs.values) {
+    // Each successful sync may replace its own entry via updateLastSynced.
+    for (final sync in _syncs.values.toList()) {
+      if (sync.isDisposed) continue;
       await sync.sync(conflictResolution: conflictResolution);
     }
   }

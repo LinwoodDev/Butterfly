@@ -449,11 +449,10 @@ Future<void> exportData(BuildContext context) async {
 void importSettings(BuildContext context) async {
   final settingsCubit = context.read<SettingsCubit>();
   final result = await SystemFileDialogs.pickFile(extensions: ['json']);
-  final bytes = await result?.readAsBytes();
-  if (bytes == null) return;
-  final data = utf8.decode(bytes);
   try {
-    await settingsCubit.importSettings(data);
+    final bytes = await result?.readAsBytes();
+    if (bytes == null) return;
+    await settingsCubit.importSettings(utf8.decode(bytes));
   } catch (e) {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)

@@ -2,9 +2,15 @@ part of 'handler.dart';
 
 class ImportHandler extends Handler<ImportTool> {
   final List<Renderer<PadElement>> _renderers;
+  final void Function(
+    DocumentLoadSuccess state,
+    CameraTransform placement,
+    List<PadElement> elements,
+  )?
+  onPlace;
   Offset? _localPosition;
 
-  ImportHandler(super.data)
+  ImportHandler(super.data, {this.onPlace})
     : _renderers = data.elements
           .map(Renderer.fromInstance)
           .whereType<Renderer<PadElement>>()
@@ -66,33 +72,35 @@ class ImportHandler extends Handler<ImportTool> {
       context.getCameraTransform(),
       event.localPosition,
     );
-    context.addDocumentEvent(
-      AreasCreated(
-        data.areas
-            .map(
-              (e) => AreaPreset(
-                page: state.pageName,
-                area: placeImportedArea(e, placement),
-              ),
-            )
-            .toList(),
-      ),
-    );
-    context.addDocumentEvent(
-      ElementsCreated(
-        _renderers
-            .map(
-              (renderer) => placeImportedElement(
-                renderer,
-                placement,
-              ).copyWith(id: createUniqueId()),
-            )
-            .toList(),
-        assets: data.assets,
-        pageName: state.pageName,
-        layer: state.currentLayer,
-      ),
-    );
+    final elements = [
+      for (final renderer in _renderers)
+        placeImportedElement(
+          renderer,
+          placement,
+        ).copyWith(id: createUniqueId()),
+    ];
+    final place = onPlace;
+    if (place != null) {
+      place(state, placement, elements);
+    } else {
+      context.addDocumentEvent(
+        AreasCreated([
+          for (final area in data.areas)
+            AreaPreset(
+              page: state.pageName,
+              area: placeImportedArea(area, placement),
+            ),
+        ]),
+      );
+      context.addDocumentEvent(
+        ElementsCreated(
+          elements,
+          assets: data.assets,
+          pageName: state.pageName,
+          layer: state.currentLayer,
+        ),
+      );
+    }
     await context.refresh();
     await context.delayedBake();
   }

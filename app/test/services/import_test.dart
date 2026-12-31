@@ -2,13 +2,12 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:archive/archive.dart';
+import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
-import 'package:butterfly/cubits/editor_controller.dart';
-import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/handlers/handler.dart';
 import 'package:butterfly/helpers/element.dart';
 import 'package:butterfly/models/defaults.dart';
-import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/services/import.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,11 +20,106 @@ import 'package:material_leap/material_leap.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../helpers/import.dart';
 import '../helpers/mocks.dart';
 
 class _Clipboard extends Mock implements ClipboardManager {}
 
+class _Placement extends Mock implements EventContext {}
+
 void main() {
+  for (final interactive in [false, true]) {
+    testWidgets(
+      'mixed imports survive save, undo and redo (interactive: $interactive)',
+      (tester) async {
+        final original = DocumentDefaults.createDocument(
+          page: const DocumentPage().mapLayer(
+            'original',
+            (layer) => layer.copyWith(content: [ShapeElement(id: 'old')]),
+          ),
+        );
+        final bloc = await openImportEditor(tester, original);
+        await tester.pumpWidget(
+          RepositoryProvider<ButterflyFileSystem>.value(
+            value: bloc.state.fileSystem,
+            child: const MaterialApp(home: Scaffold()),
+          ),
+        );
+        final service = ImportService(
+          tester.element(find.byType(Scaffold)),
+          bloc: bloc,
+          useDefaultStorage: false,
+        );
+        final source = DocumentDefaults.createDocument(createDefaultPage: false)
+            .addPage(const DocumentPage(), 'Other')
+            .$1
+            .setBundledPack(DocumentDefaults.createPack().setName('Inks'));
+        const position = Offset(12, 34);
+        final saved = await tester.runAsync(() async {
+          final result = await service.importBatch(
+            [
+              (AssetFileType.rawText, utf8.encode('First\nline'), 'one'),
+              (AssetFileType.note, source.exportAsBytes(), 'note'),
+              (AssetFileType.rawText, utf8.encode('Second'), 'two'),
+            ],
+            document: original,
+            position: interactive ? null : position,
+            advanced: false,
+          );
+          final added = bloc.stream.firstWhere(
+            (s) =>
+                s is DocumentLoadSuccess && s.data.getPages().contains('Other'),
+          );
+          await result!.submit();
+          if (interactive) {
+            expect(
+              (bloc.state as DocumentLoadSuccess).data.getPages(),
+              original.getPages(),
+            );
+            final context = _Placement();
+            when(() => context.getState())
+                .thenReturn(bloc.state as DocumentLoadSuccess);
+            when(() => context.getCameraTransform())
+                .thenReturn(const CameraTransform());
+            when(() => context.refresh()).thenAnswer((_) async {});
+            when(() => context.delayedBake()).thenAnswer((_) async {});
+            final handler =
+                bloc.editorController.toolCubit.getHandler() as ImportHandler;
+            await handler.onPointerUp(
+              const PointerUpEvent(position: position),
+              context,
+            );
+          }
+          final state = await added.timeout(
+            const Duration(seconds: 5),
+          ) as DocumentLoadSuccess;
+          return NoteData.fromData(await state.saveBytes());
+        });
+        final contents = saved!.getFirstPage()!.content;
+        expect(contents.first.id, 'old');
+        final labels = contents.whereType<TextElement>().toList();
+        expect(labels, hasLength(2));
+        expect(labels.first.position, const Point(12.0, 34.0));
+        expect(labels.last.position.y, greaterThan(labels.first.position.y));
+        expect(saved.getBundledPack('Inks')?.name, 'Inks');
+        expect(saved.getPage('Other'), isNotNull);
+        while (bloc.canUndo) {
+          bloc.undo();
+        }
+        final restored = bloc.state as DocumentLoadSuccess;
+        expect(restored.page, original.getFirstPage());
+        expect(restored.data.getPages(), original.getPages());
+        while (bloc.canRedo) {
+          bloc.redo();
+        }
+        expect(
+          (bloc.state as DocumentLoadSuccess).data.getFirstPage()!.content,
+          contents,
+        );
+      },
+    );
+  }
+
   testWidgets(
     'advanced import preserves the selected pages, packs and their assets',
     (tester) async {
@@ -70,27 +164,7 @@ void main() {
       }
 
       final destination = DocumentDefaults.createDocument();
-      final settings = MockSettingsCubit();
-      when(() => settings.state)
-          .thenReturn(const ButterflySettings(autosave: false));
-      when(() => settings.stream).thenAnswer((_) => const Stream.empty());
-      final window = WindowCubit(fullScreen: false);
-      addTearDown(window.close);
-      // Page loading decodes image assets in a background isolate.
-      final bloc = (await tester.runAsync(
-        () async => DocumentBloc(
-          MockButterflyFileSystem(settingsCubit: settings),
-          EditorController(
-            settings,
-            TransformCubit(1),
-            CameraViewport.unbaked(),
-          ),
-          window,
-          destination,
-          const AssetLocation(path: 'Destination.bfly'),
-        ),
-      ))!;
-      addTearDown(bloc.close);
+      final bloc = await openImportEditor(tester, destination);
       final importing = ImportService(
         tester.element(find.byType(Scaffold)),
         bloc: bloc,

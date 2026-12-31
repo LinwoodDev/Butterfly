@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/helpers/page.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly/services/document_state.dart';
 import 'package:butterfly/views/navigator/view.dart';
@@ -52,16 +53,14 @@ class EditorSessionCubit({
         restored?.pageName != null && pages.contains(restored!.pageName)
         ? restored.pageName
         : fallbackPageName;
-    final layers = page.layers.map((e) => e.id).nonNulls.toSet();
-    final currentLayer =
-        restored?.layers.currentLayer != null &&
-            restored!.layers.currentLayer.isNotEmpty &&
-            layers.contains(restored.layers.currentLayer)
-        ? restored.layers.currentLayer
-        : page.layers.lastOrNull?.id ?? '';
+    // Visibility belongs to the whole document, including pages that have
+    // not been decoded yet. Only the drawing target is local to this page.
     final invisibleLayers =
-        restored?.layers.invisibleLayers.where(layers.contains).toSet() ??
-        const <String>{};
+        restored?.layers.invisibleLayers ?? const <String>{};
+    final currentLayer = page.drawingLayer(
+      invisibleLayers,
+      preferred: restored?.layers.currentLayer,
+    );
     return (restored ?? PersistedDocumentState(locks: fallbackLocks)).copyWith(
       pathKey: pathKey,
       contentHash: contentHash,
@@ -263,6 +262,7 @@ class EditorSessionCubit({
     final contentChanged =
         contentHash != null && contentHash != state.contentHash;
     if (!pathChanged && !contentChanged && !persistentChanged) {
+      await _saveFuture;
       return;
     }
 
@@ -271,7 +271,7 @@ class EditorSessionCubit({
       contentHash: contentHash ?? state.contentHash,
       updatedAt: DateTime.now().toUtc(),
     );
-    final previousState = state;
+    final previousState = _pendingSave?.previousState ?? state;
     _dirty = false;
     emit(next);
     _pendingSave = (
@@ -306,6 +306,10 @@ class EditorSessionCubit({
             persistentChanged: pending.persistentChanged,
           );
         } catch (e, stackTrace) {
+          // Retain the original keys for a retry, even if another edit or
+          // rename arrived during the failed write. saveNow uses the latest state.
+          _pendingSave = pending;
+          _dirty = true;
           debugPrintStack(
             label: 'Error saving document state',
             stackTrace: stackTrace,

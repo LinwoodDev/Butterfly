@@ -4,9 +4,9 @@ import 'package:archive/archive.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/services/logger.dart';
-import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/foundation.dart';
 import 'package:lw_file_system/lw_file_system.dart';
+import 'package:path/path.dart' as p;
 
 typedef BackupProgressCallback = void Function(double progress);
 
@@ -31,6 +31,7 @@ Future<Uint8List> createButterflyDataArchive(
   bool packs = true,
   bool templates = true,
   BackupProgressCallback? onProgress,
+  String? backupDirectory,
 }) async {
   if (!documents && !packs && !templates) {
     throw ArgumentError('At least one data category must be selected');
@@ -40,121 +41,82 @@ Future<Uint8List> createButterflyDataArchive(
   final encoder = ZipEncoder()..startEncode(output);
   final selectedCategories = [documents, packs, templates].where((e) => e);
   final useCategoryDirectories = selectedCategories.length > 1;
-  final packKeys = packs
-      ? await fileSystem.buildPackSystem().getKeys()
-      : const <String>[];
-  final templateKeys = templates
-      ? await fileSystem.buildTemplateSystem().getKeys()
-      : const <String>[];
+  final collections = {
+    if (packs) 'Packs': fileSystem.buildPackSystem().fileSystem,
+    if (templates) 'Templates': fileSystem.buildTemplateSystem().fileSystem,
+  };
+  final keys = {
+    for (final MapEntry(key: name, value: system) in collections.entries)
+      name: system is KeyDirectoryFileSystem
+          ? await system.getKeys(strict: true)
+          : await system.getKeys(),
+  };
   final totalTasks =
-      (documents ? 1 : 0) + packKeys.length + templateKeys.length + 1;
+      (documents ? 1 : 0) +
+      keys.values.fold<int>(0, (total, files) => total + files.length) +
+      1;
   var completedTasks = 0;
+  void completeTask() => onProgress?.call(++completedTasks / totalTasks);
 
-  void reportProgress() {
-    onProgress?.call(completedTasks / totalTasks);
+  Future<bool> isPreviousBackup(GeneralFileSystem system, String path) async {
+    if (backupDirectory == null ||
+        !_backupName.hasMatch(p.posix.basename(path))) {
+      return false;
+    }
+    final absolute = await system.getAbsolutePath(path);
+    return p.equals(backupDirectory, p.dirname(absolute));
   }
 
-  reportProgress();
-
+  onProgress?.call(0);
   if (documents) {
-    final documentSystem = fileSystem.buildDocumentSystem();
-    final directory = await documentSystem.getAsset(
-      '',
-      listLevel: oneListLevel,
-      readData: false,
-    );
-    if (directory is FileSystemDirectory<NoteFile>) {
-      await _addDirectoryToArchive(
-        documentSystem,
-        encoder,
-        directory,
-        useCategoryDirectories ? 'Documents' : '',
-      );
-    }
-    completedTasks++;
-    reportProgress();
-  }
-
-  if (packs) {
-    final packSystem = fileSystem.buildPackSystem();
-    for (final key in packKeys) {
-      final data = await packSystem.fileSystem.getFile(key);
-      if (data != null) {
-        encoder.add(
-          ArchiveFile.bytes(useCategoryDirectories ? 'Packs/$key' : key, data),
-        );
+    final system = fileSystem.buildDocumentSystem().fileSystem;
+    final prefix = useCategoryDirectories ? 'Documents/' : '';
+    await for (final entry in system.walk()) {
+      final path = '$prefix${entry.pathWithoutLeadingSlash}';
+      if (entry is RawFileSystemDirectory) {
+        if (path.isNotEmpty) {
+          encoder.add(
+            ArchiveFile.directory(path.endsWith('/') ? path : '$path/'),
+          );
+        }
+      } else {
+        if (await isPreviousBackup(system, entry.path)) continue;
+        final file = await system.readAsset(entry.path);
+        if (file is! RawFileSystemFile || file.data == null) {
+          throw StateError('Cannot read document ${entry.path}');
+        }
+        encoder.add(ArchiveFile.bytes(path, file.data!));
       }
-      completedTasks++;
-      reportProgress();
     }
+    completeTask();
   }
-
-  if (templates) {
-    final templateSystem = fileSystem.buildTemplateSystem();
-    for (final key in templateKeys) {
-      final data = await templateSystem.fileSystem.getFile(key);
-      if (data != null) {
+  for (final entry in collections.entries) {
+    final prefix = useCategoryDirectories ? '${entry.key}/' : '';
+    for (final key in keys[entry.key]!) {
+      final system = entry.value;
+      if (system is! KeyDirectoryFileSystem ||
+          !await isPreviousBackup(system.fileSystem, key)) {
+        final data = await system.getFile(key);
+        if (data == null) throw StateError('Cannot read ${entry.key}/$key');
         encoder.add(
           ArchiveFile.bytes(
-            useCategoryDirectories ? 'Templates/$key' : key,
+            '$prefix${system.normalizeRelativePath(key)}',
             data,
           ),
         );
       }
-      completedTasks++;
-      reportProgress();
+      completeTask();
     }
   }
 
   encoder.endEncode();
-  completedTasks++;
-  reportProgress();
+  completeTask();
   return Uint8List.fromList(output.getBytes());
 }
 
-Future<void> _addDirectoryToArchive(
-  GeneralDirectoryFileSystem<NoteFile> fileSystem,
-  ZipEncoder encoder,
-  FileSystemDirectory<NoteFile> directory,
-  String archivePath,
-) async {
-  final resolvedDirectory = await fileSystem.getAsset(
-    directory.path,
-    listLevel: oneListLevel,
-    readData: false,
-  );
-  if (resolvedDirectory is! FileSystemDirectory<NoteFile>) return;
-
-  final directoryPath = archivePath.isEmpty
-      ? ''
-      : archivePath.endsWith('/')
-      ? archivePath
-      : '$archivePath/';
-  if (directoryPath.isNotEmpty) {
-    encoder.add(ArchiveFile.directory(directoryPath));
-  }
-
-  for (final entity in resolvedDirectory.assets) {
-    final childPath = '$directoryPath${entity.fileName}';
-    if (entity is FileSystemDirectory<NoteFile>) {
-      await _addDirectoryToArchive(fileSystem, encoder, entity, childPath);
-      continue;
-    }
-    if (entity is! FileSystemFile<NoteFile>) continue;
-
-    final file = entity.hasData
-        ? entity
-        : await fileSystem.getAsset(
-            entity.path,
-            listLevel: noListLevel,
-            readData: true,
-          );
-    if (file is FileSystemFile<NoteFile>) {
-      final data = file.data?.data;
-      if (data != null) encoder.add(ArchiveFile.bytes(childPath, data));
-    }
-  }
-}
+final _backupName = RegExp(
+  r'^Butterfly-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.zip$',
+);
 
 class BackupService(
   final ButterflyFileSystem fileSystem, {
@@ -162,7 +124,7 @@ class BackupService(
 }) {
   Timer? _timer;
   StreamSubscription<ButterflySettings>? _settingsSubscription;
-  Future<String>? _activeBackup;
+  final _activeBackups = <String, Future<String>>{};
   bool _disposed = false;
 
   this {
@@ -172,20 +134,9 @@ class BackupService(
     _configureSchedule(fileSystem.settingsCubit.state);
   }
 
-  bool get isRunning => _activeBackup != null;
+  bool get isRunning => _activeBackups.isNotEmpty;
 
-  Future<String> backupNow() {
-    final activeBackup = _activeBackup;
-    if (activeBackup != null) return activeBackup;
-
-    final backup = _createBackup();
-    _activeBackup = backup;
-    return backup.whenComplete(() {
-      if (identical(_activeBackup, backup)) _activeBackup = null;
-    });
-  }
-
-  Future<String> _createBackup() async {
+  Future<String> backupNow() async {
     if (kIsWeb) {
       throw UnsupportedError('Backups are not supported on the web');
     }
@@ -194,47 +145,74 @@ class BackupService(
     if (storage == null) {
       throw StateError('No backup connection selected');
     }
+    final id = storage.identifier;
+    return _activeBackups.putIfAbsent(
+      id,
+      () => _createBackup(storage).whenComplete(() {
+        _activeBackups.remove(id);
+        final current = fileSystem.settingsCubit.state;
+        if (!isRunning && current.backupRemote != id) {
+          _configureSchedule(current);
+        }
+      }),
+    );
+  }
 
+  Future<String> _createBackup(ExternalStorage storage) async {
     final createdAt = _now();
-    final bytes = await createButterflyDataArchive(fileSystem);
-    final fileName = backupFileName(createdAt);
     final backupSystem = fileSystem.buildBackupSystem(storage);
+    final bytes = await createButterflyDataArchive(
+      fileSystem,
+      backupDirectory: storage is LocalStorage
+          ? await backupSystem.getDirectory()
+          : null,
+    );
+    final fileName = backupFileName(createdAt);
     await backupSystem.initialize();
     await backupSystem.updateFile(fileName, bytes, forceSync: true);
-    await fileSystem.settingsCubit.updateLastBackup(createdAt.toUtc());
+    final current = fileSystem.settingsCubit.state;
+    if (current.backupRemote == storage.identifier &&
+        current.getRemote(storage.identifier) != null) {
+      await fileSystem.settingsCubit.updateLastBackup(createdAt.toUtc());
+    }
     talker.info('Created backup $fileName on ${storage.identifier}');
     return fileName;
+  }
+
+  bool _isScheduled(String id) {
+    final current = fileSystem.settingsCubit.state;
+    return !_disposed &&
+        !kIsWeb &&
+        current.automaticBackup &&
+        current.backupRemote == id &&
+        current.getRemote(id) != null;
   }
 
   void _configureSchedule(ButterflySettings settings) {
     _timer?.cancel();
     _timer = null;
-    if (_disposed || kIsWeb || !settings.automaticBackup) return;
-    if (settings.getRemote(settings.backupRemote) == null) return;
-
+    final id = settings.backupRemote;
+    if (!_isScheduled(id)) return;
     final now = _now();
     final interval = Duration(minutes: settings.backupIntervalMinutes);
     if (isBackupDue(settings.lastBackup, now, interval)) {
-      if (_activeBackup == null) unawaited(_runScheduledBackup());
+      if (!isRunning) unawaited(_runScheduledBackup(id));
       return;
     }
 
     final nextBackup = settings.lastBackup!.add(interval);
-    _timer = Timer(nextBackup.difference(now), () {
-      if (!_disposed) unawaited(_runScheduledBackup());
-    });
+    _timer = Timer(nextBackup.difference(now), () => _runScheduledBackup(id));
   }
 
-  Future<void> _runScheduledBackup() async {
+  Future<void> _runScheduledBackup(String id) async {
+    if (!_isScheduled(id)) return;
     try {
       await backupNow();
     } catch (error, stackTrace) {
       talker.error('Failed to create scheduled backup', error, stackTrace);
-      if (!_disposed) {
+      if (_isScheduled(id)) {
         _timer?.cancel();
-        _timer = Timer(const Duration(hours: 1), () {
-          if (!_disposed) unawaited(_runScheduledBackup());
-        });
+        _timer = Timer(const Duration(hours: 1), () => _runScheduledBackup(id));
       }
     }
   }

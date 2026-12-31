@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:butterfly/actions/shortcuts.dart' show keybinder;
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/window.dart';
 import 'package:butterfly/cubits/transform.dart';
@@ -1163,6 +1164,8 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
     await prefs.setString('locale', localeTag);
     if (penOnlyInput != null) {
       await prefs.setBool('pen_only_input', penOnlyInput!);
+    } else {
+      await prefs.remove('pen_only_input');
     }
     await prefs.setBool('show_pen_only_toggle', showPenOnlyToggle);
     await prefs.setBool('input_gestures', inputGestures);
@@ -1350,6 +1353,7 @@ class SettingsCubit(SharedPreferences prefs)
       const ButterflySettings().copyWith(
         history: state.history,
         connections: state.connections,
+        documentPath: state.documentPath,
       ),
     );
     return save();
@@ -2195,23 +2199,36 @@ class SettingsCubit(SharedPreferences prefs)
     return save();
   }
 
-  Future<void> importSettings(String data) {
+  Future<void> importSettings(String data) async {
     try {
       final decoded = _decodeJsonMapOrNull(data);
       if (decoded == null) {
         throw const FormatException('Invalid settings JSON');
       }
-      final settings = ButterflySettings.fromJson(decoded)
-          .copyWith(history: state.history, connections: state.connections);
-      emit(settings);
-      return save();
+      final settings = ButterflySettings.fromJson(decoded);
+      if (decoded.containsKey('shortcuts')) {
+        await keybinder.importBindings(
+          decoded['shortcuts'] as Map<String, dynamic>,
+        );
+      }
+      emit(
+        settings.copyWith(
+          history: state.history,
+          connections: state.connections,
+          documentPath: state.documentPath,
+        ),
+      );
     } catch (e) {
-      return Future.error(FormatException('Invalid settings file: $e'));
+      throw FormatException('Invalid settings file: $e');
     }
+    await save();
   }
 
   Future<String> exportSettings() async {
-    return json.encode(state.toJson());
+    await keybinder.ready;
+    final settings = state.toJson()..remove('documentPath');
+    settings['shortcuts'] = keybinder.exportBindings();
+    return json.encode(settings);
   }
 
   Future<void> changeSelectedPalette(PackAssetLocation palette) {

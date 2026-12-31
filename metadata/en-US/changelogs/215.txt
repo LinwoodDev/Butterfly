@@ -1,14 +1,17 @@
 Changes since 2.6.6-rc.0:
-* SVG exports now embed only the visible parts of PDF pages. Re-export affected SVGs before sharing.
-* Keep images and PDFs used on other pages when deleting a copy
+* Re-export SVGs before sharing to exclude hidden parts of PDF pages
+* Stop backups on read errors and exclude previous backups
+* Sync all connections and report failed transfers
+* Keep images and PDFs still used on other pages
 * Fix missing or reordered strokes across layers ([#1376](https://github.com/LinwoodDev/Butterfly/issues/1376)) and shifting strokes when erasing
-* Exclude hidden layers from exports and previews. Apply area actions to the correct page.
-* Prevent freezes with dotted lines and the ruler. Fix grid spacing and zoom in embedded views.
-* Import only selected pages and packs and refresh the file list after batch imports
-* Fix Select All for hidden layers, locked content and web text fields
+* Exclude hidden layers from exports, previews and presentations
+* Prevent freezes with dotted lines and the ruler at high zoom
+* Respect page and pack selections and keep text in batch imports
+* Respect PDF import settings for areas and export presets
+* Fix area navigation and prevent deleting multiple areas with the same name
+* Preserve export presets when renaming pages or areas
 * Prevent lost pack edits and accidental waypoint overwrites
-* Fix ambiguous page ranges, new page locations, nested area selection, search and file history
-* Fix offset clicks on Linux
-* Fix a Windows crash when closing the app
+* Restore shortcuts without changing the current data folder
+* Fix misaligned clicks on Linux and a Windows crash on exit
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.1

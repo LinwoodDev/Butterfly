@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:archive/archive.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
+import 'package:butterfly/cubits/editor_session.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/embed/embedding.dart';
@@ -14,6 +15,7 @@ import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/renderers/foregrounds/select.dart';
 import 'package:butterfly/services/asset.dart';
+import 'package:butterfly/services/batch_export.dart';
 import 'package:butterfly/view_painter.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly_api/butterfly_text.dart' as text;
@@ -2176,6 +2178,139 @@ void main() {
     await _settleBlocEvents();
     return state as DocumentLoadSuccess;
   }
+
+  test('page changes and session restore keep other layers hidden', () async {
+    final second = bloc.state.pageName!;
+    final first = bloc.state.data!.getPages(true).first;
+    await send(const LayerVisibilityChanged('second-page-layer', false));
+    final target = await send(PageChanged(first));
+    expect(target.currentLayer, 'first-page-layer');
+    final edited = await send(ElementsCreated([PenElement(id: 'drawn')]));
+    expect(edited.page.layers.single.content.single.id, 'drawn');
+    final session = EditorSessionCubit.buildInitial(
+      document: target.data,
+      page: target.page,
+      fallbackPageName: first,
+      fallbackLocks: const PersistentLockState(),
+      restored: PersistedDocumentState(
+        layers: PersistedLayerState(invisibleLayers: target.invisibleLayers),
+      ),
+    );
+    expect(session.layers.invisibleLayers, {'second-page-layer'});
+    final back = await send(PageChanged(second));
+    expect(back.currentLayer, isNot('first-page-layer'));
+    expect(back.isLayerVisible(back.currentLayer), isTrue);
+    expect(back.page.layers.single.content, isEmpty);
+  });
+
+  test(
+    'the presentation and subsequent frames respect layer visibility',
+    () async {
+      await drawTwoLayers();
+      await send(const LayerVisibilityChanged('top', false));
+      final change = bloc.stream.first;
+      bloc.add(const PresentationModeEntered(AnimationTrack(), false));
+      final state = await change as DocumentPresentationState;
+      expect(state.invisibleLayers, {'top'});
+      expect(state.copyWith(frame: 1).invisibleLayers, {'top'});
+    },
+  );
+
+  test(
+    'area renames preserve bounds and preset references and reject duplicates',
+    () async {
+      const a = Area(name: 'A', position: Point(0, 0), width: 10, height: 10);
+      const b = Area(name: 'B', position: Point(30, 0), width: 10, height: 10);
+      final other = bloc.state.data!.getPages(true).first;
+      final page = bloc.state.pageName!;
+      await send(
+        AreasCreated([
+          const AreaPreset(area: a),
+          const AreaPreset(area: b),
+          AreaPreset(page: other, area: a),
+        ]),
+      );
+      await send(
+        ExportPresetCreated('Poster', [
+          AreaPreset(page: page, name: 'A'),
+          const AreaPreset(page: 'Page 1', name: 'A'),
+          AreaPreset(page: page, name: 'A', area: a),
+          const AreaPreset(name: 'A'),
+        ]),
+      );
+      final active = await send(const CurrentAreaChanged('A'));
+      bloc.add(AreaChanged('A', a.copyWith(name: 'B')));
+      await _settleBlocEvents();
+      expect(bloc.state, same(active));
+      final changed = await send(AreaChanged('A', a.copyWith(name: 'C')));
+      expect(changed.currentArea?.name, 'C');
+      expect(bloc.isInBounds(const Offset(5, 5)), isTrue);
+      expect(bloc.isInBounds(const Offset(30, 5)), isFalse);
+      final offscreen = await send(
+        AreaChanged('A', a.copyWith(name: 'D'), false, other),
+      );
+      final source = DocumentExportSource(
+        bloc,
+        offscreen,
+        const ImageExportOptions(width: 10, height: 10),
+      );
+      final items = source.fromPreset(source.presets.single);
+      expect(items.map((e) => e.name), ['C', 'D', 'A', 'C']);
+    },
+  );
+
+  test(
+    'a name-based action changes or removes only the first legacy duplicate',
+    () async {
+      const a = Area(name: 'A', position: Point(0, 0), width: 10, height: 10);
+      final b = a.copyWith(position: const Point(30, 0));
+      final added = await send(
+        PagesAdded([
+          PageAddedDetails(page: DocumentPage(areas: [a, b])),
+        ]),
+      );
+      final updated = a.copyWith(width: 20);
+      final changed = await send(AreaChanged('A', updated));
+      expect(changed.page.areas, [updated, b]);
+      final removed = await send(
+        AreasRemoved([AreaPreset(page: added.pageName, name: 'A')]),
+      );
+      expect(removed.page.areas, [b]);
+    },
+  );
+
+  test(
+    'export presets follow renamed, reordered and renumbered pages',
+    () async {
+      final second = bloc.state.pageName!;
+      final first = bloc.state.data!.getPages(true).first;
+      await send(
+        ExportPresetCreated('Poster', [
+          AreaPreset(page: second, name: 'Cover', quality: 2),
+          const AreaPreset(page: 'Page 2'),
+          AreaPreset(page: first),
+          const AreaPreset(),
+        ]),
+      );
+      final renamed = await send(PageRenamed(second, 'Updated'));
+      await send(PageReordered(renamed.pageName, 0));
+      final expanded = await send(
+        const PagesAdded([
+          PageAddedDetails(name: 'New', index: 0),
+          PageAddedDetails(name: 'Other', index: 1),
+        ]),
+      );
+      final reopened = NoteData.fromData(await expanded.saveBytes());
+      final preset = reopened.getInfo()!.exportPresets.single;
+      expect(preset.areas.map((a) => a.page), [
+        '2.Updated',
+        '2.Updated',
+        '3.Page 1',
+        '',
+      ]);
+      expect(preset.areas.first.quality, 2);
+    },
+  );
 
   test(
     'deleting a duplicate image preserves the original across save and reopen',

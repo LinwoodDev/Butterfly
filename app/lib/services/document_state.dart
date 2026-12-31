@@ -211,8 +211,8 @@ class DocumentStateService(
         settings.autoThumbnail) {
       return state;
     }
-    final existing = await _getFileOrNull(key);
-    if (existing == null) return state;
+    final existing =
+        await _getFileOrNull(key) ?? const PersistedDocumentState();
     return state.copyWith(
       pageName: settings.page ? state.pageName : existing.pageName,
       camera: settings.camera ? state.camera : existing.camera,

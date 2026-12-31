@@ -283,10 +283,23 @@ class _AppBarTitleState extends State<_AppBarTitle> {
     final currentState = bloc.state;
     if (currentState is! DocumentLoadSuccess) return;
     if (area != null && areaName != null) {
+      if (!mounted || currentState.currentAreaName != areaName) return;
+      final name = submitted.trim();
+      if (name == areaName) return;
+      final error = defaultNameValidator(
+        context,
+        currentState.page.getAreaNames().toList(),
+      )(areaName)(name);
+      if (error != null) {
+        _areaController.text = areaName;
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error)));
+        return;
+      }
       bloc.add(
         AreaChanged(
           areaName,
-          area.copyWith(name: submitted),
+          (currentState.currentArea ?? area).copyWith(name: name),
           false,
           currentState.pageName,
         ),

@@ -1,8 +1,50 @@
+import 'dart:async';
+
+import 'package:butterfly/api/file_system.dart';
+import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/services/sync.dart';
+import 'package:connectivity_plus_platform_interface/connectivity_plus_platform_interface.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lw_file_system/lw_file_system.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers/mocks.dart';
+
+class _Documents extends Mock implements DocumentFileSystem {}
+
+class _Remote extends Mock implements RemoteFileSystem {}
+
+class _Context extends Fake implements BuildContext {}
+
+class _Connectivity extends ConnectivityPlatform {
+  @override
+  Stream<List<ConnectivityResult>> get onConnectivityChanged =>
+      const Stream.empty();
+}
+
+class _SyncFileSystem extends MockButterflyFileSystem {
+  final DocumentFileSystem documents;
+
+  _SyncFileSystem(this.documents, {required super.settingsCubit});
+
+  @override
+  DocumentFileSystem buildDocumentSystem([
+    ExternalStorage? storage,
+    bool forceRecreate = false,
+  ]) => documents;
+}
+
+FullSyncResult _result([List<SyncResult> results = const []]) => FullSyncResult(
+  results: results,
+  startTime: DateTime.utc(2025),
+  endTime: DateTime.utc(2025),
+);
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   const remote = RemoteSyncState(
     storage: DavRemoteStorage(username: '', url: ''),
     isSyncing: true,
@@ -38,5 +80,145 @@ void main() {
     expect(SyncOverview.fromStates([done]).progress, isNull);
     final failed = done.copyWith(lastError: 'offline');
     expect(SyncOverview.fromStates([failed, syncing]).status, SyncStatus.error);
+  });
+
+  group('remote synchronization', () {
+    const first = DavRemoteStorage(
+      name: 'One',
+      username: 'test',
+      url: 'https://one.invalid',
+    );
+    const second = DavRemoteStorage(
+      name: 'Two',
+      username: 'test',
+      url: 'https://two.invalid',
+    );
+    const failure = SyncResult(
+      path: '/failed.bfly',
+      action: .uploaded,
+      success: false,
+      error: 'Upload failed',
+    );
+    late _Remote server;
+    late SettingsCubit settings;
+    late _SyncFileSystem fileSystem;
+    DateTime? lastSynced() =>
+        (settings.getRemote(first.identifier) as RemoteStorage).lastSynced;
+
+    setUp(() async {
+      FlutterSecureStorage.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({});
+      settings = SettingsCubit(await SharedPreferences.getInstance());
+      addTearDown(settings.close);
+      await settings.resetSettings(
+        (state, _) => state.copyWith(
+          connections: [first, second],
+          syncMode: SyncMode.manual,
+        ),
+      );
+      final documents = _Documents();
+      server = _Remote();
+      when(() => documents.remoteSystem).thenReturn(server);
+      when(() => server.progressStream).thenAnswer((_) => const Stream.empty());
+      when(() => server.conflictStream).thenAnswer((_) => const Stream.empty());
+      when(() => server.getAllSyncFiles()).thenAnswer((_) async => []);
+      fileSystem = _SyncFileSystem(documents, settingsCubit: settings);
+      addTearDown(fileSystem.dispose);
+    });
+
+    test('a partial failure keeps the last successful sync time', () async {
+      final sync = RemoteSync(fileSystem, first);
+      addTearDown(sync.dispose);
+      await settings.updateLastSynced(first.identifier);
+      final previous = lastSynced();
+      final partial = _result(const [
+        SyncResult(path: '/ok.bfly', action: .uploaded, success: true),
+        failure,
+      ]);
+      when(() => server.fullSync()).thenAnswer((_) async => partial);
+      final result = await sync.sync();
+      expect(result[SyncFileSystemType.documents], same(partial));
+      await sync.refreshFiles();
+      expect(sync.status, SyncStatus.error);
+      expect(sync.state.lastError, contains('/failed.bfly'));
+      expect(sync.state.lastError, contains('Upload failed'));
+      expect(sync.state.lastError, isNot(contains('/ok.bfly')));
+      expect(lastSynced(), previous);
+
+      when(() => server.fullSync()).thenAnswer((_) async => _result());
+      await sync.sync();
+      expect(sync.status, SyncStatus.synced);
+      expect(sync.state.lastError, isNull);
+    });
+
+    test('sync all survives connection replacement after success', () async {
+      final original = ConnectivityPlatform.instance;
+      ConnectivityPlatform.instance = _Connectivity();
+      addTearDown(() => ConnectivityPlatform.instance = original);
+      when(() => server.fullSync()).thenAnswer((_) async => _result());
+      final service = SyncService(_Context(), fileSystem);
+      addTearDown(service.dispose);
+      await service.sync();
+      verify(() => server.fullSync()).called(2);
+      for (final storage
+          in settings.state.connections.whereType<RemoteStorage>()) {
+        expect(storage.lastSynced, isNotNull);
+      }
+    });
+
+    for (final partial in [false, true]) {
+      test(
+        partial
+            ? 'resolving a conflict preserves an unrelated transfer error'
+            : 'conflicts stay pending until resolved and then refresh the list',
+        () async {
+          const path = '/a.bfly';
+          final conflicts = StreamController<SyncConflict>.broadcast();
+          addTearDown(conflicts.close);
+          when(() => server.conflictStream).thenAnswer((_) => conflicts.stream);
+          when(() => server.fullSync()).thenAnswer((_) async {
+            conflicts.add(const SyncConflict(path: path));
+            return _result([if (partial) failure]);
+          });
+          var file = SyncFile(
+            isDirectory: false,
+            location: const AssetLocation(path: path),
+            localLastModified: DateTime.utc(2025, 5),
+            remoteLastModified: DateTime.utc(2025, 6),
+            syncedLastModified: DateTime.utc(2025, 4),
+          );
+          when(() => server.getAllSyncFiles()).thenAnswer((_) async => [file]);
+          final sync = RemoteSync(fileSystem, first);
+          addTearDown(sync.dispose);
+          await sync.sync();
+          expect(lastSynced(), isNull);
+          expect(sync.state.hasConflicts, isTrue);
+          expect(sync.status, SyncStatus.error);
+          when(() => server.resolveConflict(path, .keepLocal)).thenAnswer(
+            (_) async =>
+                const SyncResult(path: path, action: .uploaded, success: false),
+          );
+          await sync.resolveConflict(.documents, path, .keepLocal);
+          expect(sync.state.hasConflicts, isTrue);
+          expect(sync.state.totalPendingFiles, 1);
+
+          when(() => server.resolveConflict(path, .keepRemote)).thenAnswer((
+            _,
+          ) async {
+            file = file.copyWith(localLastModified: file.remoteLastModified);
+            return const SyncResult(
+              path: path,
+              action: .downloaded,
+              success: true,
+            );
+          });
+          await sync.resolveConflict(.documents, path, .keepRemote);
+          expect(sync.state.hasConflicts, isFalse);
+          expect(sync.state.totalPendingFiles, 0);
+          expect(sync.status, partial ? SyncStatus.error : SyncStatus.synced);
+          if (partial) expect(sync.state.lastError, contains(failure.path));
+        },
+      );
+    }
   });
 }
