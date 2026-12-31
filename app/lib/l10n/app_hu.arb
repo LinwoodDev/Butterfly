@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Kijelölt eszköz megjegyzése a fájl újranyitásához",
   "persistentStateLocksDescription": "Zárolási beállítások megjegyzése a fájl újranyitásához",
   "persistentStateNavigatorDescription": "A navigátor állapotának megjegyzése a fájl újranyitásához",
-  "persistentStateLayersDescription": "A rétegpanel állapotának megjegyzése a fájl újranyitásához",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "A területpanel állapotának megjegyzése a fájl újranyitásához",
   "persistentStateAutoThumbnail": "Automatikus bélyegképek",
   "persistentStateAutoThumbnailDescription": "A kapcsoló megjelenítése dokumentumonként és a bélyegkép frissítésének engedélyezése bezáráskor",
