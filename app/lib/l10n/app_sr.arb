@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Vrati izabrani alat pri ponovnom otvaranju datoteke",
   "persistentStateLocksDescription": "Vrati podešavanja zaključavanja pri ponovnom otvaranju datoteke",
   "persistentStateNavigatorDescription": "Vrati stanje navigatora pri ponovnom otvaranju datoteke",
-  "persistentStateLayersDescription": "Vrati stanje panela slojeva pri ponovnom otvaranju datoteke",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Vrati stanje panela oblasti pri ponovnom otvaranju datoteke",
   "persistentStateAutoThumbnail": "Automatske sličice",
   "persistentStateAutoThumbnailDescription": "Prikaži prekidač za svaki dokument i omogući ažuriranje sličice pri zatvaranju",
