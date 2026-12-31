@@ -18,14 +18,10 @@ Future<void> editPdfPage(
   final renderer = controller.rendererCubit.getRenderer(pdf);
   if (renderer is! PdfRenderer ||
       !await handler._activate(renderer, selectedKey)) {
-    if (host.mounted) {
-      ScaffoldMessenger.maybeOf(host)?.showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(host).pdfEditFailed)),
-      );
-    }
-    return;
+    return _pdfEditFailed(host);
   }
   if (at != null) {
+    handler._lastTap = at;
     await handler._select(
       renderer.pagePoint(at, handler._annotations.geometry),
     );
@@ -47,6 +43,13 @@ Future<void> editPdfPage(
   );
 }
 
+void _pdfEditFailed(BuildContext host) {
+  if (!host.mounted) return;
+  ScaffoldMessenger.maybeOf(host)?.showSnackBar(
+    SnackBar(content: Text(AppLocalizations.of(host).pdfEditFailed)),
+  );
+}
+
 enum _PdfTool { select, pen, comment }
 
 class PdfPageHandler extends Handler<SelectTool> {
@@ -62,7 +65,11 @@ class PdfPageHandler extends Handler<SelectTool> {
   PdfRenderer? _target;
   String? _activeId;
   late PdfAnnotations _annotations;
-  List<PdfMark> _marks = [];
+  Iterable<PdfMark> get _marks {
+    final pdf = _target!.element;
+    return _annotations.marks((_pending[pdf.id] ?? pdf).annotationChanges);
+  }
+
   PdfMark? _selected;
   PdfPageTextRange? _range;
   int? _anchor;
@@ -70,13 +77,11 @@ class PdfPageHandler extends Handler<SelectTool> {
   Offset? _lastTap;
 
   Future<void> _select(Offset at, {String? after}) async {
-    _lastTap = at;
     _range = null;
-    final hits = _marks.reversed
-        .where((m) => _annotations.hitTest(m, at))
-        .toList();
-    final index = hits.indexWhere((m) => m.key == after);
-    _selected = hits.elementAtOrNull(index + 1);
+    _selected = _hitBelow(
+      _marks.where((m) => _annotations.hitTest(m, at)),
+      (m) => m.key == after,
+    );
     if (_selected != null) return;
     try {
       final text = await _annotations.text;
@@ -150,10 +155,9 @@ class PdfPageHandler extends Handler<SelectTool> {
       }
       _target = target;
       _activeId = pdf.id;
-      _marks = _annotations
-          .marks((_pending[pdf.id] ?? pdf).annotationChanges)
-          .toList();
-      _selected = _marks.firstWhereOrNull((m) => m.key == key);
+      _selected = key == null
+          ? null
+          : _marks.firstWhereOrNull((m) => m.key == key);
       return true;
     } catch (e, trace) {
       talker.error('Could not read PDF annotations', e, trace);
@@ -164,6 +168,14 @@ class PdfPageHandler extends Handler<SelectTool> {
   void _refresh() {
     bloc.editorController.toolCubit.refreshToolbar(bloc);
     bloc.refreshForegrounds();
+  }
+
+  void _clearSelection() {
+    _selected = null;
+    _lastTap = null;
+    _range = null;
+    _anchor = null;
+    _pickingColor = false;
   }
 
   void _update(String key, Map<String, dynamic> patch) {
@@ -182,9 +194,7 @@ class PdfPageHandler extends Handler<SelectTool> {
     } else {
       edits[key] = {...?edits[key] as Map?, ...patch};
     }
-    _selected = null;
-    _lastTap = null;
-    _range = null;
+    _clearSelection();
     final edited = _pending[pdf.id!] = pdf.withAnnotations(edits);
     bloc.add(
       ElementsChanged({
@@ -247,79 +257,53 @@ class PdfPageHandler extends Handler<SelectTool> {
   ) async {
     final state = context.getState();
     if (state == null || event.buttons != kPrimaryButton) return;
-    if (_pickingColor || (_tool == _PdfTool.pen && _selected != null)) return;
-    if (_pointer != null) {
-      resetInput(bloc);
-      return;
-    }
-    final at = context.getCameraTransform().localToGlobal(event.localPosition);
-    final pages = bloc.editorController.rendererCubit.renderers.reversed
+    if (_pickingColor || (_drawing && _selected != null)) return;
+    if (_pointer != null) return resetInput(bloc);
+    final camera = context.getCameraTransform();
+    final at = camera.localToGlobal(event.localPosition);
+    final pages = bloc.editorController.rendererCubit
+        .visibleRenderers(Rect.fromCircle(center: at, radius: 1e-7))
+        .reversed
         .whereType<PdfRenderer>()
         .where(
           (r) => state.isLayerVisible(r.layer) && r.containsCanvasPoint(at),
         )
         .toList();
-    if (pages.isEmpty) {
-      final controller = bloc.editorController;
-      controller.toolCubit.resetTemporaryHandler(
-        bloc,
-        true,
-        controller.rendererCubit,
-      );
-      return;
-    }
-    var index = pages.indexWhere((r) => r.element.id == _activeId);
+    if (pages.isEmpty) return _close();
     final selecting = _tool == _PdfTool.select;
+    var index = pages.indexWhere((r) => r.element.id == _activeId);
     final repeat =
-        selecting &&
-        index >= 0 &&
-        _lastTap != null &&
-        (pages[index].pagePoint(at, _annotations.geometry) - _lastTap!)
-                .distance <=
-            5;
-    final previous = repeat ? _selected?.key : null;
+        selecting && index >= 0 && _repeatTap(_lastTap, at, camera.size);
+    _lastTap = selecting ? at : null;
+    var previous = repeat ? _selected?.key : null;
     if (index < 0 || (selecting && !repeat)) index = 0;
     if (repeat && previous == null) index = (index + 1) % pages.length;
-    final hit = pages[index];
     _pointer = event.pointer;
-    if (!await _activate(hit)) {
-      _pointer = null;
-      final host = context.buildContext;
-      if (host.mounted) {
-        ScaffoldMessenger.maybeOf(host)?.showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(host).pdfEditFailed)),
-        );
+    while (true) {
+      final hit = pages[index];
+      if (!await _activate(hit)) {
+        _pointer = null;
+        return _pdfEditFailed(context.buildContext);
       }
-      return;
-    }
-    if (_closed || (_pointer != null && _pointer != event.pointer)) return;
-    var p = hit.pagePoint(at, _annotations.geometry);
-    if (_pointer == null) {
-      if (selecting) await _select(p, after: previous);
-      _refresh();
-      return;
-    }
-    _stroke
-      ..clear()
-      ..add(p);
-    if (selecting) {
+      if (_closed || (_pointer != null && _pointer != event.pointer)) return;
+      final p = hit.pagePoint(at, _annotations.geometry);
+      if (_pointer != null) {
+        _stroke
+          ..clear()
+          ..add(p);
+      }
+      if (!selecting) break;
       await _select(p, after: previous);
       if (_closed) return;
-      if (_pointer != event.pointer) {
-        _refresh();
-        return;
+      if (previous == null ||
+          _selected != null ||
+          _range != null ||
+          _pointer != event.pointer) {
+        break;
       }
-      // After the last annotation and the underlying text, try the next PDF.
-      if (previous != null && _selected == null && _range == null) {
-        final next = pages[(index + 1) % pages.length];
-        if (next == hit || await _activate(next)) {
-          p = next.pagePoint(at, _annotations.geometry);
-          _stroke
-            ..clear()
-            ..add(p);
-          await _select(p);
-        }
-      }
+      // No more marks or text on this page. Start at the top of the next one.
+      previous = null;
+      index = (index + 1) % pages.length;
     }
     _refresh();
   }
@@ -414,10 +398,7 @@ class PdfPageHandler extends Handler<SelectTool> {
   @override
   void onDocumentRestored(DocumentBloc bloc) {
     _target = null;
-    _range = null;
-    _selected = null;
-    _pickingColor = false;
-    _lastTap = null;
+    _clearSelection();
     _pending.clear();
     resetInput(bloc);
     bloc.editorController.toolCubit.refreshToolbar(bloc);
@@ -436,10 +417,6 @@ class PdfPageHandler extends Handler<SelectTool> {
     }
     if (old.element != _target?.element) return false;
     _target = updated.whereType<PdfRenderer>().firstOrNull;
-    final pdf = _target?.element;
-    _marks = pdf == null
-        ? []
-        : _annotations.marks(pdf.annotationChanges).toList();
     _selected = null;
     return true;
   }
@@ -453,135 +430,157 @@ class PdfPageHandler extends Handler<SelectTool> {
     Area? currentArea,
   ]) => [if (_target != null) _PdfOverlay(this)];
 
+  void _close() {
+    final controller = bloc.editorController;
+    controller.toolCubit.resetTemporaryHandler(
+      bloc,
+      true,
+      controller.rendererCubit,
+    );
+  }
+
+  void _selectTool(_PdfTool tool, [PdfMark? ink]) {
+    _clearSelection();
+    _tool = tool;
+    _selected = ink;
+    if (ink != null) {
+      _penColor = ink.color;
+      _penWidth = ink.spec.inkWidth ?? 2;
+    }
+    _refresh();
+  }
+
   @override
   PreferredSizeWidget getToolbar(DocumentBloc bloc) => PreferredSize(
-    preferredSize: const Size.fromHeight(48),
-    child: LayoutBuilder(
-      builder: (context, constraints) {
-        final l = AppLocalizations.of(context);
-        final mark = _selected;
-        final controller = bloc.editorController;
-        final pdf =
-            _target?.element ??
-            bloc.state.page?.content.whereType<PdfElement>().firstWhereOrNull(
-              (p) => p.id == _activeId,
-            );
-        final compact = constraints.maxWidth < 640;
-        void select(_PdfTool mode) {
-          _tool = mode;
-          _lastTap = null;
-          _range = null;
-          _selected = null;
-          _refresh();
-        }
+    preferredSize: kToolbarSmall,
+    child: LayoutBuilder(builder: _toolbar),
+  );
 
-        final color = mark?.color ?? _highlightColor;
-        Widget colorButton() => IconButton(
-          tooltip: LeapLocalizations.of(context).color,
-          icon: DecoratedBox(
-            decoration: BoxDecoration(
-              color: color.toColor(),
-              border: Border.all(color: ColorScheme.of(context).outline),
-              shape: BoxShape.circle,
-            ),
-            child: const SizedBox.square(dimension: 24),
+  Widget _toolbar(BuildContext context, BoxConstraints constraints) {
+    final l = AppLocalizations.of(context);
+    final mark = _selected, range = _range;
+    final color = mark?.color ?? _highlightColor;
+    final compact = constraints.maxWidth < 640;
+    Widget action(String label, IconData icon, VoidCallback run) =>
+        IconButton(tooltip: label, icon: PhosphorIcon(icon), onPressed: run);
+    void palette(bool open) {
+      _pickingColor = open;
+      _refresh();
+    }
+
+    if (_drawing || _pickingColor) {
+      return ColorToolbarView(
+        actions: [
+          BackButton(
+            onPressed: () => _drawing ? _selectTool(.select) : palette(false),
           ),
-          onPressed: () {
-            _pickingColor = true;
-            _refresh();
-          },
+          if (_drawing && mark != null)
+            action(l.save, PhosphorIconsLight.check, () {
+              _tool = .select;
+              _update(mark.key, {'color': _penColor.value, 'width': _penWidth});
+            }),
+        ],
+        color: _drawing ? _penColor : color,
+        strokeWidth: _drawing ? _penWidth : null,
+        onStrokeWidthChanged: (width) {
+          if (!width.isFinite || width <= 0) return;
+          _penWidth = width;
+          _refresh();
+        },
+        onChanged: (value) {
+          final opaque = value.withValues(a: 255);
+          if (_drawing) {
+            _penColor = opaque;
+            return _refresh();
+          }
+          _pickingColor = false;
+          if (mark == null || mark.spec.type == PdfAnnotationType.highlight) {
+            _highlightColor = opaque;
+          }
+          if (mark == null) return _refresh();
+          _update(mark.key, {'color': opaque.value});
+        },
+      );
+    }
+
+    final swatch = Tooltip(
+      message: LeapLocalizations.of(context).color,
+      child: ColorButton.srgb(
+        color: color,
+        size: 32,
+        onTap: () => palette(true),
+      ),
+    );
+    final pdf =
+        _target?.element ??
+        bloc.state.page?.content.whereType<PdfElement>().firstWhereOrNull(
+          (p) => p.id == _activeId,
         );
-        if (_pickingColor) {
-          return ColorToolbarView(
-            actions: [
-              BackButton(
-                onPressed: () {
-                  _pickingColor = false;
-                  _refresh();
-                },
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (range != null || mark != null)
+            BackButton(onPressed: () => _selectTool(.select)),
+          if (range != null) ...[
+            if (_canCopy) action(l.copy, PhosphorIconsLight.copy, _copy),
+            action(
+              l.highlighter,
+              PhosphorIconsLight.highlighterCircle,
+              () => _update(
+                'new:${createUniqueId()}',
+                _annotations.highlight(range, color: color),
+              ),
+            ),
+            swatch,
+            action(l.pdfComment, PhosphorIconsLight.chatText, () {
+              final last = _annotations.textBoxes(range).last;
+              _comment(context, _annotations.canvasRect(last).centerRight);
+            }),
+          ] else if (mark != null) ...[
+            if (mark.spec.content.isNotEmpty)
+              Tooltip(
+                message: mark.spec.content,
+                child: SizedBox(
+                  width: compact ? 112 : 240,
+                  child: Text(
+                    mark.spec.content,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            if (mark.editable &&
+                mark.spec.type == PdfAnnotationType.ink &&
+                mark.key.startsWith('new:'))
+              action(
+                l.edit,
+                PhosphorIconsLight.pen,
+                () => _selectTool(.pen, mark),
+              ),
+            if (mark.canEditText) ...[
+              swatch,
+              action(
+                mark.spec.content.isEmpty ? l.pdfComment : l.edit,
+                mark.spec.content.isEmpty
+                    ? PhosphorIconsLight.chatText
+                    : PhosphorIconsLight.pencilSimple,
+                () => _comment(context, Offset.zero, mark),
               ),
             ],
-            color: color,
-            onChanged: (value) {
-              _pickingColor = false;
-              final opaque = value.withValues(a: 255);
-              if (mark == null ||
-                  mark.spec.type == PdfAnnotationType.highlight) {
-                _highlightColor = opaque;
-              }
-              if (mark == null) {
-                _refresh();
-              } else {
-                _update(mark.key, {'color': opaque.value});
-              }
-            },
-          );
-        }
-        if (_tool == _PdfTool.pen) {
-          return ColorToolbarView(
-            actions: [
-              BackButton(onPressed: () => select(.select)),
-              if (mark != null)
-                IconButton(
-                  tooltip: l.save,
-                  icon: const PhosphorIcon(PhosphorIconsLight.check),
-                  onPressed: () {
-                    _tool = .select;
-                    _update(mark.key, {
-                      'color': _penColor.value,
-                      'width': _penWidth,
-                    });
-                  },
-                ),
-            ],
-            color: _penColor,
-            strokeWidth: _penWidth,
-            onChanged: (color) {
-              _penColor = color.withValues(a: 255);
-              _refresh();
-            },
-            onStrokeWidthChanged: (width) {
-              if (!width.isFinite || width <= 0) return;
-              _penWidth = width;
-              _refresh();
-            },
-          );
-        }
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (_range != null) ...[
-                BackButton(onPressed: () => select(.select)),
-                if (_canCopy)
-                  IconButton(
-                    tooltip: l.copy,
-                    icon: const PhosphorIcon(PhosphorIconsLight.copy),
-                    onPressed: _copy,
-                  ),
-                IconButton(
-                  tooltip: l.highlighter,
-                  icon: const PhosphorIcon(
-                    PhosphorIconsLight.highlighterCircle,
-                  ),
-                  onPressed: () => _update(
-                    'new:${createUniqueId()}',
-                    _annotations.highlight(_range!, color: _highlightColor),
-                  ),
-                ),
-                colorButton(),
-                IconButton(
-                  tooltip: l.pdfComment,
-                  icon: const PhosphorIcon(PhosphorIconsLight.chatText),
-                  onPressed: () => _comment(
-                    context,
-                    _annotations
-                        .canvasRect(_annotations.textBoxes(_range!).last)
-                        .centerRight,
-                  ),
-                ),
-              ] else if (mark == null) ...[
+            if (mark.editable)
+              action(
+                l.delete,
+                PhosphorIconsLight.trash,
+                () => _update(mark.key, {'deleted': true}),
+              ),
+          ] else
+            SegmentedButton<_PdfTool>(
+              showSelectedIcon: false,
+              selected: {_tool},
+              onSelectionChanged: (modes) => _selectTool(modes.single),
+              segments: [
                 for (final (mode, icon, label, hint) in [
                   (
                     _PdfTool.select,
@@ -597,120 +596,49 @@ class PdfPageHandler extends Handler<SelectTool> {
                     l.pdfCommentHint,
                   ),
                 ])
-                  if (compact)
-                    IconButton.filledTonal(
-                      tooltip: label,
-                      icon: PhosphorIcon(icon),
-                      isSelected: _tool == mode,
-                      style: IconButton.styleFrom(
-                        backgroundColor: _tool == mode
-                            ? ColorScheme.of(context).secondaryContainer
-                            : Colors.transparent,
-                        foregroundColor: ColorScheme.of(context).onSurface,
-                      ),
-                      onPressed: () => select(mode),
-                    )
-                  else
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: ChoiceChip(
-                        tooltip: hint,
-                        showCheckmark: false,
-                        avatar: PhosphorIcon(icon, size: 18),
-                        label: Text(label),
-                        selected: _tool == mode,
-                        onSelected: (_) => select(mode),
-                      ),
-                    ),
-              ] else ...[
-                BackButton(onPressed: () => select(_PdfTool.select)),
-                if (mark.spec.content.isNotEmpty)
-                  Tooltip(
-                    message: mark.spec.content,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: compact ? 112 : 240,
-                      ),
-                      child: Text(
-                        mark.spec.content,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ),
-                if (mark.editable &&
-                    mark.spec.type == PdfAnnotationType.ink &&
-                    mark.key.startsWith('new:'))
-                  IconButton(
-                    tooltip: l.edit,
-                    icon: const PhosphorIcon(PhosphorIconsLight.pen),
-                    onPressed: () {
-                      _penColor = mark.color;
-                      _penWidth = mark.spec.inkWidth ?? 2;
-                      _tool = .pen;
-                      _refresh();
-                    },
-                  ),
-                if (mark.canEditText) ...[
-                  colorButton(),
-                  IconButton(
-                    tooltip: mark.spec.content.isEmpty ? l.pdfComment : l.edit,
-                    icon: PhosphorIcon(
-                      mark.spec.content.isEmpty
-                          ? PhosphorIconsLight.chatText
-                          : PhosphorIconsLight.pencilSimple,
-                    ),
-                    onPressed: () => _comment(context, Offset.zero, mark),
-                  ),
-                ],
-                if (mark.editable)
-                  IconButton(
-                    tooltip: l.delete,
-                    icon: const PhosphorIcon(PhosphorIconsLight.trash),
-                    onPressed: () => _update(mark.key, {'deleted': true}),
+                  ButtonSegment(
+                    value: mode,
+                    icon: PhosphorIcon(icon),
+                    label: compact ? null : Text(label),
+                    tooltip: compact ? label : hint,
                   ),
               ],
-              if (pdf != null)
-                MenuAnchor(
-                  menuChildren: [
-                    for (final all in [false, true])
-                      MenuItemButton(
-                        leadingIcon: PhosphorIcon(
-                          all
-                              ? PhosphorIconsLight.files
-                              : PhosphorIconsLight.filePdf,
-                        ),
-                        onPressed: () => showExportDialog(
-                          context,
-                          bloc: bloc,
-                          format: .pdf,
-                          pdf: pdf,
-                          allPdfPages: all,
-                        ),
-                        child: Text(all ? l.allPdfPages : l.currentPdfPage),
-                      ),
-                  ],
-                  builder: (context, menu, _) => IconButton(
-                    tooltip: l.exportPdf,
-                    icon: const PhosphorIcon(PhosphorIconsLight.export),
-                    onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+            ),
+          if (pdf != null)
+            MenuAnchor(
+              menuChildren: [
+                for (final all in [false, true])
+                  MenuItemButton(
+                    leadingIcon: PhosphorIcon(
+                      all
+                          ? PhosphorIconsLight.files
+                          : PhosphorIconsLight.filePdf,
+                    ),
+                    onPressed: () => showExportDialog(
+                      context,
+                      bloc: bloc,
+                      format: .pdf,
+                      pdf: pdf,
+                      allPdfPages: all,
+                    ),
+                    child: Text(all ? l.allPdfPages : l.currentPdfPage),
                   ),
-                ),
-              IconButton(
-                tooltip: MaterialLocalizations.of(context).closeButtonLabel,
-                icon: const PhosphorIcon(PhosphorIconsLight.check),
-                onPressed: () => controller.toolCubit.resetTemporaryHandler(
-                  bloc,
-                  true,
-                  controller.rendererCubit,
-                ),
+              ],
+              builder: (_, menu, _) => action(
+                l.exportPdf,
+                PhosphorIconsLight.export,
+                () => menu.isOpen ? menu.close() : menu.open(),
               ),
-            ],
+            ),
+          action(
+            MaterialLocalizations.of(context).closeButtonLabel,
+            PhosphorIconsLight.check,
+            _close,
           ),
-        );
-      },
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class _PdfOverlay extends Renderer<PdfPageHandler> {

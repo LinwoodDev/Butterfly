@@ -137,18 +137,26 @@ class VectorPdfWriter {
     final elements = viewport.unbakedElements
         .where((r) => r.isVisible(bounds))
         .toList();
+    // Transform each corner once. Rotating a bounding box a second time
+    // overestimates the page and can turn a whole PDF into a raster crop.
+    Iterable<Offset> corners(PdfRenderer r) =>
+        r.rect.toPolygon().map(r.transformPoint).map(camera.globalToLocal);
+    final output = Offset.zero & size;
+    bool aligned(PdfRenderer r) {
+      final expected = output.toPolygon();
+      return corners(r).indexed
+          .every((p) => (p.$2 - expected[p.$1]).distance < .001);
+    }
+
     final first = elements.firstOrNull;
     PdfPage? base;
     // Whole-page imports preserve the source objects, annotation appearances
     // and page boxes. Compare the rendered dimensions, not the import scale.
     if (first is PdfRenderer &&
         !first.element.invert &&
-        first.rotation == 0 &&
-        first.shear == 0 &&
-        camera.rotation == 0 &&
         first.element.position.x == first.rect.left &&
         first.element.position.y == first.rect.top &&
-        _sameRect(camera.globalToLocalRect(first.rect), Offset.zero & size)) {
+        aligned(first)) {
       final page = await _source(first.element);
       if ((page.width - width).abs() < 0.001 &&
           (page.height - height).abs() < 0.001) {
@@ -200,21 +208,7 @@ class VectorPdfWriter {
           region = page;
           break;
         }
-        final blur = switch (r.element) {
-          PenElement(:final property) => math.max(
-            property.paint.blur,
-            property.fillPaint.blur,
-          ),
-          ShapeElement(:final property) => math.max(
-            property.paint.blur,
-            property.shape.fillPaint.blur,
-          ),
-          PolygonElement(:final property) => math.max(
-            property.paint.blur,
-            property.fillPaint.blur,
-          ),
-          _ => 0.0,
-        };
+        final blur = painter.blur(r);
         final bounds = camera
             .globalToLocalRect(box)
             .inflate(2 + 4 * blur * camera.size * (1 + r.shear.abs()));
@@ -292,6 +286,10 @@ class VectorPdfWriter {
     }
 
     bool complete(Renderer<PadElement> r) {
+      if (r is PdfRenderer) {
+        final page = output.inflate(.001);
+        return corners(r).every(page.contains);
+      }
       final box = r.expandedRect;
       return box == null || _inside(camera.globalToLocalRect(box), size);
     }
@@ -375,10 +373,6 @@ class VectorPdfWriter {
     await flush();
     await sheet.pages.single.addObjects(commands);
   }
-
-  static bool _sameRect(Rect a, Rect b) =>
-      (a.topLeft - b.topLeft).distance < 0.001 &&
-      (a.bottomRight - b.bottomRight).distance < 0.001;
 
   static bool _inside(Rect r, Size size) =>
       r.left >= -0.001 &&

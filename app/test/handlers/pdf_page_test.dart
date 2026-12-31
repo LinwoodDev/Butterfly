@@ -325,8 +325,12 @@ void main() {
     await waitForEdits(3, comment: 'Updated');
     bloc.sendUndo();
     await waitForEdits(3, comment: 'Hello');
+    await tester.binding.setSurfaceSize(const Size(900, 640));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Pen'));
+    expect(find.text('Comment'), findsOneWidget);
+    await tester.tap(find.text('Pen'));
+    await tester.pumpAndSettle();
+    await tester.binding.setSurfaceSize(const Size(360, 640));
     await tester.pumpAndSettle();
     final palette = tester.widget<ColorToolbarView>(
       find.byType(ColorToolbarView),

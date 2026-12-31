@@ -64,6 +64,7 @@ import '../views/toolbar/color.dart';
 import '../views/toolbar/components.dart';
 import '../views/toolbar/label.dart';
 import '../views/toolbar/presentation/toolbar.dart';
+import '../views/toolbar/view.dart' show kToolbarSmall;
 import '../widgets/context_menu.dart';
 
 import 'package:one_dollar_unistroke_recognizer/one_dollar_unistroke_recognizer.dart';

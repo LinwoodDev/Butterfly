@@ -1,5 +1,19 @@
 part of 'handler.dart';
 
+// Hits arrive in paint order. Stop just below the current selection, or
+// return the topmost hit when starting a new selection.
+T? _hitBelow<T>(Iterable<T> hits, bool Function(T) isSelected) {
+  T? below;
+  for (final hit in hits) {
+    if (isSelected(hit)) break;
+    below = hit;
+  }
+  return below;
+}
+
+bool _repeatTap(Offset? previous, Offset at, double zoom) =>
+    previous != null && (at - previous).distance * zoom <= 6;
+
 class SelectHandler extends Handler<SelectTool> {
   final _selectionManager = RectSelectionForegroundManager();
   List<Renderer<PadElement>> _selected = [];
@@ -339,9 +353,7 @@ class SelectHandler extends Handler<SelectTool> {
     _syncSelectionRotation(transform);
     final globalPos = transform.localToGlobal(localPosition);
     final inside = _selectionManager.contains(globalPos);
-    final repeat =
-        _lastTap != null &&
-        (globalPos - _lastTap!).distance * transform.size <= 6;
+    final repeat = _repeatTap(_lastTap, globalPos, transform.size);
     _lastTap = forceAdd || context.isCtrlPressed ? null : globalPos;
     final settings = context.getSettings();
     final radius = settings.selectSensitivity / transform.size;
@@ -355,12 +367,8 @@ class SelectHandler extends Handler<SelectTool> {
     var hit = hits.lastOrNull;
     if (!context.isCtrlPressed && !forceAdd) {
       final current = _selected.singleOrNull;
-      if (repeat &&
-          hits.length > 1 &&
-          current != null &&
-          hits.contains(current)) {
-        final stack = hits.toList();
-        hit = stack[(stack.indexOf(current) - 1) % stack.length];
+      if (repeat && hits.length > 1 && current != null) {
+        hit = _hitBelow(hits, (r) => r == current) ?? hit;
       } else if (inside && (current == null || hit == null || hit == current)) {
         _selectionManager.toggleMovementMode();
         context.refresh();

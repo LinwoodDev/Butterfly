@@ -131,21 +131,22 @@ void main() {
   );
 
   test(
-    'a crop cannot expose the rest of a source PDF or a crossing stroke',
+    'only visible pixels are exported for crops and inverted pages',
     () async {
       final partial = PdfElement(
         source: 'outside.pdf',
         width: 200,
         height: 200,
       );
+      final inverted = partial.copyWith(width: 50, height: 50, invert: true);
       final result = await export(
         [
-          [partial, pen],
+          [partial, pen, inverted],
         ],
         mode: PdfExportMode.ink,
         options: const ImageExportOptions(width: 50, height: 50),
         rasterize: (group, options) async {
-          expect(group.map((r) => r.element), [partial, pen]);
+          expect(group.map((r) => r.element), [partial, pen, inverted]);
           expect(options.width, 50);
           final recorder = PictureRecorder();
           Canvas(recorder).drawColor(const Color(0xff0000ff), BlendMode.src);
@@ -456,12 +457,49 @@ void main() {
     },
   );
 
+  test(
+    'SVG geometry keeps dotted lines and rounded fills as PDF paths',
+    () async {
+      final result = await export([
+        [
+          ShapeElement(
+            firstPosition: const Point(10, 15),
+            secondPosition: const Point(90, 15),
+            property: const ShapeProperty(
+              shape: LineShape(),
+              strokeWidth: 3,
+              strokeStyle: .dotted,
+              gapMultiplier: 2,
+            ),
+          ),
+          ShapeElement(
+            firstPosition: const Point(10, 30),
+            secondPosition: const Point(90, 90),
+            property: const ShapeProperty(
+              strokeWidth: 0,
+              shape: RectangleShape(topLeftCornerRadius: 40, fillPaint: red),
+            ),
+          ),
+        ],
+      ]);
+      final page = result.pages.single;
+      expect(await page.loadImages(), isEmpty);
+      final image = (await page.render(fullWidth: 100, fullHeight: 100))!;
+      addTearDown(image.dispose);
+      int green(int x, int y) => image.pixels[(y * 100 + x) * 4 + 1];
+      expect(green(11, 15), lessThan(80));
+      expect(green(18, 15), 255);
+      expect(green(11, 31), 255);
+      expect(green(50, 60), 0);
+    },
+  );
+
   test('plain labels stay searchable with an embedded font', () async {
     final label = TextElement(
       position: const Point(10, 10),
       area: text.TextArea(
         paragraph: text.TextParagraph(
-          textSpans: [text.TextSpan(text: 'Grüße')],
+          textSpans: [text.TextSpan(text: 'Grüße\nButterfly')],
         ),
       ),
     );
@@ -469,8 +507,10 @@ void main() {
       [label],
     ], options: const ImageExportOptions(width: 500, height: 200));
     final page = result.pages.single;
-    expect((await page.loadText())!.fullText, contains('Grüße'));
-    expect((await page.loadPageObjects()).single.type, 1);
+    final content = (await page.loadText())!.fullText;
+    expect(content, contains('Grüße'));
+    expect(content, contains('Butterfly'));
+    expect((await page.loadPageObjects()).map((o) => o.type), [1, 1]);
   });
 
   test(
@@ -546,12 +586,38 @@ void main() {
       containsAll([1, 2]),
     );
     expect((await result.pages.first.loadImages()), isEmpty);
-    final placed = await export(
+    // Rotating the view back to the page should still copy the page itself.
+    final rotated = pdf(0).copyWith(rotation: 45);
+    final view = ImageExportOptions(
+      width: 100,
+      height: 100,
+      x: 50,
+      y: 50 - 50 * sqrt2,
+      rotation: -pi / 4,
+    );
+    final aligned = await export(
       [
-        [pdf(0), pen],
+        [rotated],
       ],
       data: note,
-      options: const ImageExportOptions(width: 200, height: 200),
+      options: view,
+    );
+    final copy = aligned.pages.single;
+    expect((await copy.loadPageObjects()).single.type, 1);
+    expect((await copy.loadText())!.fullText, contains('first'));
+    expect(
+      (await copy.loadAnnotationDetails()).single.metadata.content,
+      'first',
+    );
+
+    final placed = await export(
+      [
+        [rotated, pen],
+      ],
+      data: note,
+      options: view.copyWith(
+        padding: const ExportPadding(top: 15, left: 15, right: 15, bottom: 15),
+      ),
     );
     expect((await placed.pages.single.loadText())!.fullText, contains('first'));
     expect(

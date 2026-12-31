@@ -9,6 +9,7 @@ import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_runtime.dart';
 import 'package:butterfly/helpers/element.dart';
 import 'package:butterfly/helpers/pdf.dart';
+import 'package:butterfly/helpers/rect.dart';
 import 'package:butterfly/helpers/svg.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/renderer.dart';

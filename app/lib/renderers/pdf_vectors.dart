@@ -2,18 +2,6 @@ part of 'renderer.dart';
 
 PdfRgba _rgba(SRGBColor color) => PdfRgba(color.r, color.g, color.b, color.a);
 
-extension PdfShapePaint on PathShape {
-  ElementPaint get fillPaint => switch (this) {
-    CircleShape(:final fillPaint) ||
-    RectangleShape(:final fillPaint) ||
-    TriangleShape(:final fillPaint) => fillPaint,
-    LineShape() => const ElementPaint.solid(color: SRGBColor.transparent),
-  };
-}
-
-bool _solid(ElementPaint paint) =>
-    paint is SolidElementPaint && paint.blur == 0;
-
 PdfAffineTransform _translate(Offset p) =>
     PdfAffineTransform.translation(p.dx, p.dy);
 
@@ -34,55 +22,48 @@ class PdfVectorPainter {
         .multiply(_translate(origin - center));
   }
 
-  /// A null result asks the caller to paint this element as an image.
-  List<PdfObjectCommand>? draw(Renderer renderer, NoteData document) =>
+  (ElementPaint, ElementPaint)? _paints(Renderer renderer) =>
       switch (renderer) {
-        PenRenderer r =>
-          _pen(r) ??
-              _gradient(
-                r,
-                document,
-                r.element.property.paint,
-                r.element.property.fillPaint,
-              ),
-        ShapeRenderer r =>
-          _shape(r) ??
-              _gradient(
-                r,
-                document,
-                r.element.property.paint,
-                r.element.property.shape.fillPaint,
-              ),
-        PolygonRenderer r =>
-          _polygon(r) ??
-              _gradient(
-                r,
-                document,
-                r.element.property.paint,
-                r.element.property.fillPaint,
-              ),
+        PenRenderer r => (
+          r.element.property.paint,
+          r.element.property.fillPaint,
+        ),
+        ShapeRenderer r => (r.element.property.paint, r._shapeFillPaint),
+        PolygonRenderer r => (
+          r.element.property.paint,
+          r.element.property.fillPaint,
+        ),
         _ => null,
       };
 
-  // Reuse the canvas renderer's SVG geometry and gradient definitions.
-  // The local viewBox keeps PDF shadings independent of canvas coordinates.
-  List<PdfObjectCommand>? _gradient(
-    Renderer renderer,
-    NoteData document,
-    ElementPaint stroke,
-    ElementPaint fill,
-  ) {
-    if (stroke is! GradientElementPaint && fill is! GradientElementPaint) {
-      return null;
-    }
+  double blur(Renderer renderer) => switch (_paints(renderer)) {
+    (final stroke, final fill) => max(stroke.blur, fill.blur),
+    null => 0,
+  };
+
+  /// Use the same geometry and paint definitions as SVG export. Only
+  /// editable ink needs the original centerline in addition to the outline.
+  List<PdfObjectCommand>? draw(Renderer renderer, NoteData document) {
+    final paints = _paints(renderer);
+    if (paints == null) return null;
+    final (stroke, fill) = paints;
     for (final paint in [stroke, fill]) {
-      if (_solid(paint)) continue;
-      if (paint is! GradientElementPaint || paint.blur != 0) return null;
+      if (paint.blur != 0) return null;
+      if (paint is SolidElementPaint) continue;
+      if (paint is! GradientElementPaint) return null;
       final gradient = paint.gradient;
       if (gradient is RadialElementGradient &&
           (gradient.focalRadius ?? 0) != 0) {
         return null;
       }
+    }
+    if (editableInk &&
+        renderer is PenRenderer &&
+        stroke is SolidElementPaint &&
+        stroke.color.a == 255 &&
+        fill.previewColor.a == 0) {
+      final ink = _ink(renderer, stroke.color);
+      if (ink != null) return [ink];
     }
     final rect = renderer.rect!;
     if (rect.isEmpty || !rect.isFinite) return null;
@@ -133,8 +114,7 @@ class PdfVectorPainter {
     final origin = r.element.getOffset(r.rect.height).toOffset();
     final transform = _transform(r, origin);
     final commands = <PdfObjectCommand>[];
-    painter.layout(maxWidth: r.rect.width);
-    final lines = painter.computeLineMetrics();
+    final lines = r._exportLines(painter);
     final color = style.getColor(parent, r.element.foreground);
     final size = style.getSize(parent) * r.scale.abs();
     final italic = style.getItalic(parent);
@@ -142,7 +122,7 @@ class PdfVectorPainter {
     if ((family != kDefaultFontFamily && (family != 'Comfortaa' || italic)) ||
         weight != text.kFontWeightNormal ||
         !RegExp(r'^[\x20-\x7e\xa0-\xff\n]*$').hasMatch(span.text)) {
-      final line = lines.singleOrNull;
+      final line = lines.singleOrNull?.$1;
       if (line == null || italic) return null;
       final anchor = Offset(
         line.left,
@@ -179,13 +159,7 @@ class PdfVectorPainter {
     }
     final data = await FontService.fontData(family, italic: italic);
     if (data == null) return null;
-    for (final line in lines) {
-      final range = painter.getLineBoundary(
-        painter.getPositionForOffset(
-          Offset(line.left + line.width / 2, line.baseline - line.ascent / 2),
-        ),
-      );
-      if (range.isCollapsed) continue;
+    for (final (line, range) in lines) {
       final content = range.textInside(span.text).trimRight();
       if (content.isEmpty) continue;
       commands.add(
@@ -203,187 +177,34 @@ class PdfVectorPainter {
     return commands;
   }
 
-  List<PdfObjectCommand>? _pen(PenRenderer r) {
-    final e = r.element, p = e.property;
-    if (e.points.isEmpty) return [];
-    if (!_solid(p.paint) || !_solid(p.fillPaint)) return null;
+  PdfAddAnnotation? _ink(PenRenderer r, SRGBColor color) {
+    final points = r._getOutlinePoints();
+    if (points.length < 2) return null;
     final origin = r._pointRect.center;
     final transform = _transform(r, origin);
-    final output = <PdfObjectCommand>[];
-    final fill = _rgba(p.fillPaint.previewColor);
-    if (fill.alpha > 0) {
-      final first = e.points.first;
-      final path = PdfVectorPath()
-        ..moveTo(first.x - origin.dx, first.y - origin.dy);
-      for (final pt in e.points.skip(1)) {
-        path.lineTo(pt.x - origin.dx, pt.y - origin.dy);
-      }
-      output.add(PdfDrawPath(path..close(), fill: fill, transform: transform));
+    PdfPoint map(Offset p) => transform.apply(PdfPoint(p.dx, p.dy));
+    final first = map(points.first);
+    final outline = PdfVectorPath()..moveTo(first.x, first.y);
+    for (final (control, end) in r._outlineCurves(points)) {
+      final c = map(control), b = map(end);
+      outline.quadraticTo(c.x, c.y, b.x, b.y);
     }
-    final color = _rgba(p.paint.previewColor);
-    if (color.alpha == 0) return output;
-    final points = r._getOutlinePoints();
-    if (points.isEmpty) return output;
-    final ink =
-        editableInk &&
-        color.alpha == 255 &&
-        fill.alpha == 0 &&
-        points.length > 1;
-    PdfPoint map(Offset p) {
-      final point = PdfPoint(p.dx, p.dy);
-      return ink ? transform.apply(point) : point;
-    }
-
-    final outline = PdfVectorPath();
-    final a = map(points.first);
-    if (points.length == 1) {
-      outline.addEllipse(a.x - 1, a.y - 1, 2, 2);
-    } else {
-      outline.moveTo(a.x, a.y);
-      for (final (control, end) in r._outlineCurves(points)) {
-        final c = map(control), b = map(end);
-        outline.quadraticTo(c.x, c.y, b.x, b.y);
-      }
-      outline.close();
-    }
-    if (ink) {
-      final rect = r.rect.shift(-origin);
-      final stroke = [for (final pt in e.points) map(pt.toOffset() - origin)];
-      if (stroke.length == 1) stroke.add(stroke.first);
-      output.add(
-        PdfAddAnnotation(
-          PdfAnnotationSpec(
-            type: PdfAnnotationType.ink,
-            bounds: transform.transformRect(
-              PdfRect(rect.left, rect.bottom, rect.right, rect.top),
-            ),
-            color: color,
-            inkStrokes: [stroke],
-            inkOutline: outline,
-          ),
+    final rect = r.rect.shift(-origin);
+    final stroke = [
+      for (final pt in r.element.points) map(pt.toOffset() - origin),
+    ];
+    if (stroke.length == 1) stroke.add(stroke.first);
+    return PdfAddAnnotation(
+      PdfAnnotationSpec(
+        type: PdfAnnotationType.ink,
+        bounds: transform.transformRect(
+          PdfRect(rect.left, rect.bottom, rect.right, rect.top),
         ),
-      );
-    } else {
-      output.add(PdfDrawPath(outline, fill: color, transform: transform));
-    }
-    return output;
-  }
-
-  List<PdfObjectCommand>? _shape(ShapeRenderer r) {
-    final e = r.element, p = e.property, shape = p.shape;
-    if (!_solid(p.paint) || !_solid(shape.fillPaint)) {
-      return null;
-    }
-    final origin = r.rect.center, w = p.strokeWidth;
-    final rect = r.rect.shift(-origin).deflate(w / 2);
-    final path = PdfVectorPath();
-    if (rect.isEmpty && shape is! LineShape) return null;
-    switch (shape) {
-      case RectangleShape():
-        _rectangle(path, rect, shape);
-      case CircleShape():
-        path.addEllipse(rect.left, rect.top, rect.width, rect.height);
-      case TriangleShape():
-        final pts = _trianglePoints(rect, e);
-        path
-            .moveTo(pts.tip.dx, pts.tip.dy)
-            .lineTo(pts.right.dx, pts.right.dy)
-            .lineTo(pts.left.dx, pts.left.dy)
-            .close();
-      case LineShape():
-        final a = e.firstPosition.toOffset() - origin,
-            b = e.secondPosition.toOffset() - origin;
-        path.moveTo(a.dx, a.dy).lineTo(b.dx, b.dy);
-    }
-    final fill = shape.fillPaint.previewColor.a > 0
-        ? _rgba(shape.fillPaint.previewColor)
-        : null;
-    final stroke = w > 0 && p.paint.previewColor.a > 0
-        ? _rgba(p.paint.previewColor)
-        : null;
-    if (stroke == null && fill == null) return [];
-    return [
-      PdfDrawPath(
-        path,
-        stroke: stroke,
-        fill: fill,
-        strokeWidth: w,
-        dashes: p.strokeStyle == .dotted
-            ? [w * p.dashMultiplier, 2 * w * p.gapMultiplier]
-            : const [],
-        transform: _transform(r, origin),
+        color: _rgba(color),
+        inkStrokes: [stroke],
+        inkOutline: outline..close(),
       ),
-    ];
-  }
-
-  void _rectangle(PdfVectorPath path, Rect rect, RectangleShape shape) {
-    Radius radius(double percentage) =>
-        Radius.circular(percentage * rect.shortestSide / 100);
-    final rounded = RRect.fromRectAndCorners(
-      rect,
-      topLeft: radius(shape.topLeftCornerRadius),
-      topRight: radius(shape.topRightCornerRadius),
-      bottomLeft: radius(shape.bottomLeftCornerRadius),
-      bottomRight: radius(shape.bottomRightCornerRadius),
-    ).scaleRadii();
-    if (rounded.isRect) {
-      path.addRect(rect.left, rect.top, rect.width, rect.height);
-      return;
-    }
-    // Same quarter-circle approximation as PdfVectorPath.addEllipse.
-    const k = 1 - .5522847498307936;
-    final l = rect.left, t = rect.top, r = rect.right, b = rect.bottom;
-    final tl = rounded.tlRadiusX,
-        tr = rounded.trRadiusX,
-        br = rounded.brRadiusX,
-        bl = rounded.blRadiusX;
-    path
-        .moveTo(l + tl, t)
-        .lineTo(r - tr, t)
-        .cubicTo(r - k * tr, t, r, t + k * tr, r, t + tr)
-        .lineTo(r, b - br)
-        .cubicTo(r, b - k * br, r - k * br, b, r - br, b)
-        .lineTo(l + bl, b)
-        .cubicTo(l + k * bl, b, l, b - k * bl, l, b - bl)
-        .lineTo(l, t + tl)
-        .cubicTo(l, t + k * tl, l + k * tl, t, l + tl, t)
-        .close();
-  }
-
-  List<PdfObjectCommand>? _polygon(PolygonRenderer r) {
-    final pts = r.element.points, p = r.element.property;
-    if (pts.isEmpty) return [];
-    if (!_solid(p.paint) || !_solid(p.fillPaint)) return null;
-    final origin = pts.first.toPoint().toOffset();
-    final path = PdfVectorPath()..moveTo(0, 0);
-    for (var i = 1; i < pts.length; i++) {
-      final a = pts[i - 1], b = pts[i];
-      if (a.handleOut == null && b.handleIn == null) {
-        path.lineTo(b.x - origin.dx, b.y - origin.dy);
-      } else {
-        path.cubicTo(
-          (a.handleOut?.x ?? a.x) - origin.dx,
-          (a.handleOut?.y ?? a.y) - origin.dy,
-          (b.handleIn?.x ?? b.x) - origin.dx,
-          (b.handleIn?.y ?? b.y) - origin.dy,
-          b.x - origin.dx,
-          b.y - origin.dy,
-        );
-      }
-    }
-    if (pts.length > 2 &&
-        (pts.last.toPoint().toOffset() - origin).distance < 1) {
-      path.close();
-    }
-    return [
-      PdfDrawPath(
-        path,
-        fill: _rgba(p.fillPaint.previewColor),
-        stroke: _rgba(p.paint.previewColor),
-        strokeWidth: p.strokeWidth,
-        transform: _transform(r, origin),
-      ),
-    ];
+    );
   }
 
   PdfAffineTransform placement(PdfRenderer r, PdfPage source) {
