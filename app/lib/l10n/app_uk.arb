@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Запам’ятовувати вибраний інструмент для повторного відкриття файлу",
   "persistentStateLocksDescription": "Пам'ятати параметри блокування при повторному відкритті файлу",
   "persistentStateNavigatorDescription": "Запам'ятовувати стан навігації при повторному відкритті файлу",
-  "persistentStateLayersDescription": "Запам’ятовувати стан панелі шарів для повторного відкриття файлу",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Запам’ятовувати стан панелі областей для повторного відкриття файлу",
   "persistentStateAutoThumbnail": "Автоматичні мініатюри",
   "persistentStateAutoThumbnailDescription": "Показувати перемикач для кожного документа й дозволяти оновлення мініатюр під час закриття документів",
