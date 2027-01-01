@@ -52,7 +52,7 @@ class _FilesNavigatorPageState extends State<FilesNavigatorPage> {
               location: _opened?.$2,
               onOpen: () async {
                 final bloc = context.read<DocumentBloc>();
-                await bloc.save();
+                if (await bloc.save() == null || !context.mounted) return;
                 openFile(context, true, _opened!.$2, _opened!.$1);
               },
               onExit: () => setState(() {
@@ -69,7 +69,7 @@ class _FilesNavigatorPageState extends State<FilesNavigatorPage> {
             initialPath: location?.parent,
             onTap: (value) async {
               final bloc = context.read<DocumentBloc>();
-              await bloc.save();
+              if (await bloc.save() == null || !context.mounted) return;
               openFile(context, true, value.location);
             },
             onPreview: (value) {

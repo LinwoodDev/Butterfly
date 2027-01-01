@@ -2637,6 +2637,69 @@ void main() {
     );
   });
 
+  for (final autosave in [false, true]) {
+    testWidgets(
+      'failed ${autosave ? 'autosave' : 'manual save'} reports once and allows retry',
+      (tester) async {
+        final storage = FailingNameCheckFileSystem()..rejectNames = true;
+        fileSystem = MockButterflyFileSystem(
+          settingsCubit: settingsCubit,
+          documents: storage,
+        );
+        when(() => settingsCubit.state).thenReturn(
+          ButterflySettings(
+            defaultTemplate: 'default',
+            autosave: autosave,
+            delayedAutosave: false,
+          ),
+        );
+        await tester.pumpWidget(buildApp());
+        router.go('/new');
+        await pumpUntil(
+          tester,
+          () => observer.lastDocumentBloc?.state is DocumentLoadSuccess,
+          'new document open',
+        );
+        await tester.pumpAndSettle();
+        final bloc = observer.lastDocumentBloc!;
+        final save = bloc.editorController.saveCubit;
+        final strings = AppLocalizations.of(
+          tester.element(find.byType(ProjectPage)),
+        );
+        final warning = find.text(strings.noteSaveFailed);
+        bloc.add(const DocumentDescriptionChanged(name: 'Draft'));
+        await tester.pumpAndSettle();
+        if (!autosave) await pressControlKey(tester, LogicalKeyboardKey.keyS);
+        await pumpUntil(
+          tester,
+          () => warning.evaluate().isNotEmpty,
+          'save failure',
+        );
+        expect(save.state.saved, SaveState.unsaved);
+        expect(save.state.location.isEmpty, isTrue);
+        await pressControlKey(tester, LogicalKeyboardKey.keyS);
+        await pumpUntil(
+          tester,
+          () => save.state.saved == SaveState.unsaved,
+          'retry failure',
+        );
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+        expect(warning, findsNothing);
+        storage.rejectNames = false;
+        await pressControlKey(tester, LogicalKeyboardKey.keyS);
+        await pumpUntil(
+          tester,
+          () => save.state.saved == SaveState.saved,
+          'successful retry',
+        );
+        expect(save.state.location.fileName, 'Draft.bfly');
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('new documents retain their target save folder', (tester) async {
     when(() => settingsCubit.state).thenReturn(
       const ButterflySettings(

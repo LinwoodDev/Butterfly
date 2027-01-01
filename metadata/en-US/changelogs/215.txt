@@ -2,6 +2,7 @@ Changes since 2.6.6-rc.0:
 * Re-export SVGs before sharing to exclude hidden parts of PDF pages
 * Stop backups on read errors and exclude previous backups
 * Sync all connections and report failed transfers
+* Keep offline WebDAV changes across restarts ([#1438](https://github.com/LinwoodDev/Butterfly/issues/1438))
 * Keep images and PDFs still used on other pages
 * Remember the active layer on each page
 * Fix missing or reordered strokes across layers ([#1376](https://github.com/LinwoodDev/Butterfly/issues/1376)) and shifting strokes when erasing

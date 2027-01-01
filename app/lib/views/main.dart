@@ -135,6 +135,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
   _ProjectDocumentRuntime? _runtime;
   (GoRouter, LocalKey)? _exitKey;
   Future<bool>? _exitConfirmation;
+  bool _saveFailureVisible = false;
   final SearchController _searchController = .new();
   late final CloseSubscription _closeSubscription;
   late final WindowCubit _windowCubit;
@@ -617,6 +618,18 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         embedding: embedding,
         networkingService: networkingService,
         editorSessionCubit: editorSessionCubit,
+        onSaveFailed: () {
+          if (!isCurrentLoad() || _saveFailureVisible) return;
+          _saveFailureVisible = true;
+          ScaffoldMessenger.of(context)
+              .showSnackBar(
+                SnackBar(
+                  content: Text(AppLocalizations.of(context).noteSaveFailed),
+                ),
+              )
+              .closed
+              .whenComplete(() => _saveFailureVisible = false);
+        },
         initialDirectory: initialDirectory,
         absolute: absolute && !(location.fileType?.isNote() ?? false),
       );
@@ -926,7 +939,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       context,
       request,
       onSaveFailed: (error) {
-        if (!mounted) return;
+        if (!mounted || _saveFailureVisible) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(error?.toString() ?? request.message)),
         );
@@ -950,7 +963,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
     final bloc = runtime?.bloc;
     if (bloc == null || bloc.isClosed) return false;
     if (bloc.editorController.saveCubit.state.saved != .saved) {
-      await bloc.save(force: true);
+      if (await bloc.save(force: true) == null) return false;
     } else {
       await runtime?.editorSessionCubit?.saveNow();
     }

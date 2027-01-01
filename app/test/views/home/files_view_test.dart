@@ -6,6 +6,7 @@ import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/dialogs/file_system/create_note.dart';
 import 'package:butterfly/models/defaults.dart';
+import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/views/files/entity.dart';
 import 'package:butterfly/views/files/view.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -26,9 +27,8 @@ class _TrackingDocumentSystem extends TypedDirectoryFileSystem<NoteFile> {
   Completer<void>? beforeNextFetch;
   Completer<void>? afterNextSnapshot;
 
-  _TrackingDocumentSystem()
+  _TrackingDocumentSystem(MockFileSystem super.fileSystem)
     : super.raw(
-        MockFileSystem(),
         onEncode: encodeNoteFile,
         onDecode: decodeNoteFile,
         config: const MockFileSystemConfig(),
@@ -78,7 +78,8 @@ class _TrackingDocumentSystem extends TypedDirectoryFileSystem<NoteFile> {
 class _MockTemplateSystem extends Mock implements TemplateFileSystem {}
 
 class _TrackingFileSystem extends MockButterflyFileSystem {
-  final documents = _TrackingDocumentSystem();
+  final storage = FailingNameCheckFileSystem();
+  late final documents = _TrackingDocumentSystem(storage);
   TemplateFileSystem? templates;
 
   @override
@@ -550,6 +551,52 @@ void main() {
     expect(fileSystem.documents.directoryFetches, 1);
     expect(asset('Other'), findsOneWidget);
     expect(renameText(tester, 'Beta'), 'Unsubmitted edit');
+  });
+
+  testWidgets('a failed folder rename keeps the edit available for retry', (
+    tester,
+  ) async {
+    await createTestNote(fileSystem.documents, '/notes/Folder/Child.bfly');
+    await pumpFiles(tester);
+    final folder = asset('Folder');
+    await startFileRename(tester, folder);
+    final field = find.descendant(of: folder, matching: find.byType(TextField));
+    await tester.enterText(field, 'Renamed');
+    fileSystem.storage.rejectNames = true;
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    final strings = AppLocalizations.of(viewKey.currentContext!);
+    expect(find.text(strings.assetRenameFailed), findsOneWidget);
+    expect(tester.widget<TextField>(field).controller!.text, 'Renamed');
+    fileSystem.storage.rejectNames = false;
+    await tester.tap(
+      find.descendant(of: folder, matching: find.byTooltip('Save')),
+    );
+    await tester.pumpAndSettle();
+    expect(asset('Renamed'), findsOneWidget);
+  });
+
+  testWidgets('new note reports a failed destination check', (tester) async {
+    await fileSystem.buildTemplateSystem().createFile(
+      'template',
+      await DocumentDefaults.createTemplate(name: 'Test template'),
+    );
+    await pumpFiles(tester);
+    fileSystem.storage.rejectNames = true;
+    await tester.tap(find.byTooltip('Create'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New note'));
+    await tester.pumpAndSettle();
+    final field = find.descendant(
+      of: find.byType(CreateNoteDialog),
+      matching: find.byType(TextFormField),
+    );
+    await tester.enterText(field, 'Draft');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    final strings = AppLocalizations.of(viewKey.currentContext!);
+    expect(find.text(strings.noteCreationFailed), findsOneWidget);
+    expect(item('Draft'), findsNothing);
   });
 
   for (final isTextBased in [false, true]) {

@@ -5,6 +5,7 @@ import 'package:butterfly/api/reveal.dart';
 import 'package:butterfly/api/save.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/dialogs/file_system/move.dart';
+import 'package:butterfly/services/logger.dart';
 import 'package:butterfly/services/sync.dart';
 import 'package:butterfly/views/files/grid.dart';
 import 'package:butterfly/views/files/list.dart';
@@ -240,19 +241,30 @@ class _FileEntityItemState extends State<FileEntityItem>
       if (_renaming) return;
       _renaming = true;
       final onChanged = widget.onChanged;
+      FileSystemEntity<NoteFile>? renamed;
       try {
-        final renamed = await renameDocumentAsset(
+        renamed = await renameDocumentAsset(
           documentSystem,
           fileSystem.settingsCubit,
           entity,
           name,
         );
-        if (renamed == null) return;
-        if (mounted) onEdit(false);
-        if (!identical(renamed, entity)) onChanged(renamed);
+      } catch (error, stackTrace) {
+        talker.error('Could not rename file or folder', error, stackTrace);
       } finally {
         _renaming = false;
       }
+      if (renamed == null) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).assetRenameFailed),
+          ),
+        );
+        return;
+      }
+      if (mounted) onEdit(false);
+      if (!identical(renamed, entity)) onChanged(renamed);
     }
 
     final draggable = LongPressDraggable<String>(

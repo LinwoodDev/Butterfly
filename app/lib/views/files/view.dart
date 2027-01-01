@@ -9,6 +9,7 @@ import 'package:butterfly/dialogs/file_system/move.dart';
 import 'package:butterfly/models/defaults.dart';
 import 'package:butterfly/services/import.dart';
 import 'package:butterfly/services/document_state.dart';
+import 'package:butterfly/services/logger.dart';
 import 'package:butterfly/views/files/entity.dart';
 import 'package:butterfly/views/files/grid.dart';
 import 'package:butterfly/views/files/recent.dart';
@@ -275,26 +276,43 @@ class FilesViewState extends State<FilesView> {
     _loadFileDates(updated);
   }
 
-  Future<void> _createFile(
-    NoteData? template, {
+  Future<void> _createFile({
+    NoteData? template,
     bool isTextBased = false,
   }) async {
-    template ??= await DocumentDefaults.createTemplate();
-    if (!mounted) return;
-    final suffix = isTextBased ? '.tbfly' : '.bfly';
-    final name = await showDialog<String>(
-      context: context,
-      builder: (context) => CreateNoteDialog(suffix: suffix),
-    );
-    if (name == null) return;
-    final path = _locationController.text;
     final remote = _remote;
-    final file = await _documentSystem.createFileWithName(
-      directory: path,
-      name: name,
-      suffix: suffix,
-      template.createDocument(name: name).toFile(isTextBased: isTextBased),
-    );
+    final documents = _documentSystem;
+    late final FileSystemFile<NoteFile> file;
+    try {
+      template ??=
+          await _templateSystem.getDefaultFile(
+            _templateSystem.storage?.defaults['template'] ??
+                _settingsCubit.state.defaultTemplate,
+          ) ??
+          await DocumentDefaults.createTemplate();
+      if (!mounted || documents != _documentSystem) return;
+      final suffix = isTextBased ? '.tbfly' : '.bfly';
+      final name = await showDialog<String>(
+        context: context,
+        builder: (context) => CreateNoteDialog(suffix: suffix),
+      );
+      if (name == null || !mounted) return;
+      file = await documents.createFileWithName(
+        directory: _locationController.text,
+        name: name,
+        suffix: suffix,
+        template.createDocument(name: name).toFile(isTextBased: isTextBased),
+      );
+    } catch (error, stackTrace) {
+      talker.error('Could not create note', error, stackTrace);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).noteCreationFailed),
+        ),
+      );
+      return;
+    }
     final pathKey = documentStatePathKeyOrNull(file.location);
     if (pathKey != null) {
       try {
@@ -807,12 +825,7 @@ class FilesViewState extends State<FilesView> {
                         },
                       ),
                       MenuItemButton(
-                        onPressed: () async => _createFile(
-                          await _templateSystem.getDefaultFile(
-                            _templateSystem.storage?.defaults['template'] ??
-                                _settingsCubit.state.defaultTemplate,
-                          ),
-                        ),
+                        onPressed: _createFile,
                         leadingIcon: const PhosphorIcon(
                           PhosphorIconsLight.filePlus,
                           textDirection: .ltr,
@@ -849,7 +862,7 @@ class FilesViewState extends State<FilesView> {
                                           cacheHeight: 18,
                                         ),
                                   child: Text(metadata?.name ?? ''),
-                                  onPressed: () => _createFile(data),
+                                  onPressed: () => _createFile(template: data),
                                 );
                               }).toList() ??
                               [],
@@ -886,8 +899,10 @@ class FilesViewState extends State<FilesView> {
                                           cacheHeight: 18,
                                         ),
                                   child: Text(metadata?.name ?? ''),
-                                  onPressed: () =>
-                                      _createFile(data, isTextBased: true),
+                                  onPressed: () => _createFile(
+                                    template: data,
+                                    isTextBased: true,
+                                  ),
                                 );
                               }).toList() ??
                               [],

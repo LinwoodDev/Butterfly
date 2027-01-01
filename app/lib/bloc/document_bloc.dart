@@ -27,6 +27,7 @@ import '../models/viewport.dart';
 import '../renderers/renderer.dart';
 import '../selections/selection.dart';
 import '../services/asset.dart';
+import '../services/logger.dart';
 import '../services/network.dart';
 
 part 'document_state.dart';
@@ -2512,18 +2513,31 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     return super.close();
   }
 
-  Future<void> save({
+  /// Returns null on failure so callers can keep the editor open for retry.
+  Future<AssetLocation?> save({
     AssetLocation? location,
+    String? name,
     bool force = false,
     bool isAutosave = false,
-  }) async => await _editorController?.saveCubit.save(
-    this,
-    _editorController!.networkingService,
-    location: location,
-    force: force,
-    isAutosave: isAutosave,
-    editorSessionCubit: _editorController!.editorSessionCubit,
-  );
+  }) async {
+    final controller = _editorController;
+    if (controller == null || controller.isClosed) return null;
+    try {
+      return await controller.saveCubit.save(
+        this,
+        controller.networkingService,
+        location: location,
+        name: name,
+        force: force,
+        isAutosave: isAutosave,
+        editorSessionCubit: controller.editorSessionCubit,
+      );
+    } catch (error, stackTrace) {
+      talker.error('Could not save note', error, stackTrace);
+      if (!controller.isClosed) controller.onSaveFailed?.call();
+      return null;
+    }
+  }
 
   bool isInBounds(Offset globalPosition) {
     final state = this.state;

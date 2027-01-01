@@ -37,6 +37,7 @@ extension FileSyncStatusVisualizer on FileSyncStatus? {
 extension SyncStatusVisualizer on SyncStatus? {
   String getLocalizedName(BuildContext context) => switch (this) {
     .syncing => AppLocalizations.of(context).syncing,
+    .pending => AppLocalizations.of(context).notSynced,
     .synced => AppLocalizations.of(context).synced,
     .error => AppLocalizations.of(context).error,
     _ => AppLocalizations.of(context).loading,
@@ -45,14 +46,32 @@ extension SyncStatusVisualizer on SyncStatus? {
   PhosphorIconData getIcon() => switch (this) {
     .synced => PhosphorIconsLight.check,
     .error => PhosphorIconsLight.warning,
+    .pending => PhosphorIconsLight.clock,
     _ => PhosphorIconsLight.arrowClockwise,
   };
 
   Color getColor(ColorScheme colorScheme) => switch (this) {
     .synced => colorScheme.primary,
     .error => colorScheme.error,
+    .pending => colorScheme.secondary,
     _ => colorScheme.onSurface,
   };
+}
+
+extension SyncFileSummaryVisualizer on SyncFileSummary {
+  SyncStatus? get _fallback => failed
+      ? .error
+      : status == null
+      ? .pending
+      : null;
+
+  String getLocalizedName(BuildContext context) =>
+      _fallback?.getLocalizedName(context) ?? status.getLocalizedName(context);
+
+  PhosphorIconData getIcon() => _fallback?.getIcon() ?? status.getIcon();
+
+  Color getColor(ColorScheme colorScheme) =>
+      _fallback?.getColor(colorScheme) ?? status.getColor(colorScheme);
 }
 
 extension SyncModeVisualizer on SyncMode {

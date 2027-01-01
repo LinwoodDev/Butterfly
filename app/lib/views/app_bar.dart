@@ -315,16 +315,14 @@ class _AppBarTitleState extends State<_AppBarTitle> {
     }
     final location = saveState.location;
     if (saveState.isCreating && (location.fileType?.isNote() ?? false)) {
-      final savedLocation = await controller.saveCubit.save(
-        bloc,
-        controller.networkingService,
+      final savedLocation = await bloc.save(
         location: location.copyWith(
           path: _titleFilePath(currentState, controller, submitted),
         ),
         name: submitted,
         force: true,
-        editorSessionCubit: controller.editorSessionCubit,
       );
+      if (savedLocation == null) return;
       if (!location.isEmpty &&
           !savedLocation.isEmpty &&
           (location.path != savedLocation.path ||
@@ -785,7 +783,7 @@ class MainPopupMenu extends StatelessWidget {
                               onPressed: () async {
                                 final router = GoRouter.of(context);
                                 final bloc = context.read<DocumentBloc>();
-                                await bloc.save();
+                                if (await bloc.save() == null) return;
                                 if (router.canPop()) {
                                   router.pop();
                                 } else {

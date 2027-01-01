@@ -11,8 +11,21 @@ import 'package:lw_file_system/lw_file_system.dart';
 
 class MockSettingsCubit extends Mock implements SettingsCubit {}
 
+// WebDAV checks the destination name before writing a new file or moving one.
+class FailingNameCheckFileSystem extends MockFileSystem {
+  bool rejectNames = false;
+
+  @override
+  Future<bool> hasAsset(String path) async {
+    if (rejectNames) {
+      throw const NetworkException('Access denied', type: .authentication);
+    }
+    return super.hasAsset(path);
+  }
+}
+
 class MockButterflyFileSystem implements ButterflyFileSystem {
-  final DocumentFileSystem _documentFileSystem = buildMockDocumentFileSystem();
+  final DocumentFileSystem _documentFileSystem;
   final TemplateFileSystem _templateFileSystem = buildMockTemplateFileSystem();
   final PackFileSystem _packFileSystem = buildMockPackFileSystem();
   final DocumentStateFileSystem _documentStateFileSystem =
@@ -20,8 +33,18 @@ class MockButterflyFileSystem implements ButterflyFileSystem {
   final DirectoryFileSystem _backupFileSystem = MockFileSystem();
   final SettingsCubit _settingsCubit;
 
-  MockButterflyFileSystem({SettingsCubit? settingsCubit})
-    : _settingsCubit = settingsCubit ?? MockSettingsCubit();
+  MockButterflyFileSystem({
+    SettingsCubit? settingsCubit,
+    MockFileSystem? documents,
+  }) : _settingsCubit = settingsCubit ?? MockSettingsCubit(),
+       _documentFileSystem = documents == null
+           ? buildMockDocumentFileSystem()
+           : TypedDirectoryFileSystem<NoteFile>.raw(
+               documents,
+               onEncode: encodeNoteFile,
+               onDecode: decodeNoteFile,
+               config: documents.config,
+             );
 
   @override
   Map<String, DocumentFileSystem> buildAllDocumentSystems({

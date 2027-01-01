@@ -206,24 +206,19 @@ class _RemoteSyncViewState extends State<_RemoteSyncView> {
         }
 
         final visibleFiles = state.visibleFiles;
-        final allFiles = <(SyncFileSystemType, SyncFile)>[];
-        for (final type in SyncFileSystemType.values) {
-          for (final file in visibleFiles[type] ?? <SyncFile>[]) {
-            allFiles.add((type, file));
-          }
-        }
-        final pendingFiles = allFiles.where((entry) => entry.$2.needsSync);
+        final allFiles = state.entries.toList();
+        final pendingFiles = allFiles.where(
+          (entry) => entry.summary.pending > 0,
+        );
         final filteredFiles = switch (_filter) {
           _SyncFileFilter.all => allFiles,
           _SyncFileFilter.notSynced => pendingFiles.toList(),
         };
         final statusCounts = <FileSyncStatus, int>{};
-        for (final (_, file) in allFiles) {
-          statusCounts.update(
-            file.status,
-            (value) => value + 1,
-            ifAbsent: () => 1,
-          );
+        for (final entry in allFiles) {
+          final status = entry.summary.status;
+          if (status == null || entry.summary.failed) continue;
+          statusCounts.update(status, (value) => value + 1, ifAbsent: () => 1);
         }
         final storage = state.storage is RemoteStorage
             ? state.storage as RemoteStorage
@@ -234,8 +229,8 @@ class _RemoteSyncViewState extends State<_RemoteSyncView> {
           _RemoteSummaryCard(
             state: state,
             cachedPaths: cachedPaths,
-            cachedFiles: allFiles.length,
-            pendingFiles: pendingFiles.length,
+            cachedFiles: allFiles.where((e) => e.file != null).length,
+            pendingFiles: state.totalPendingFiles,
             statusCounts: statusCounts,
           ),
           const SizedBox(height: 12),
@@ -243,7 +238,8 @@ class _RemoteSyncViewState extends State<_RemoteSyncView> {
             (type) => _ProgressTile(
               type: type,
               progress: state.progress[type],
-              files: visibleFiles[type] ?? const [],
+              fileCount: visibleFiles[type]?.length ?? 0,
+              summary: state.summary(type),
             ),
           ),
         ];
@@ -278,7 +274,8 @@ class _RemoteSyncViewState extends State<_RemoteSyncView> {
             ],
           ),
           const SizedBox(height: 8),
-          if (allFiles.isEmpty)
+          if (allFiles.isEmpty ||
+              (filteredFiles.isEmpty && state.status != .synced))
             Card(
               child: ListTile(
                 leading: const PhosphorIcon(PhosphorIconsLight.cloudSlash),
@@ -294,11 +291,7 @@ class _RemoteSyncViewState extends State<_RemoteSyncView> {
             )
           else
             ...filteredFiles.map(
-              (entry) => _SyncFileCard(
-                sync: widget.sync,
-                fileSystemType: entry.$1,
-                file: entry.$2,
-              ),
+              (entry) => _SyncFileCard(sync: widget.sync, entry: entry),
             ),
         ];
 
@@ -482,12 +475,14 @@ class _RemoteSummaryCard extends StatelessWidget {
 class _ProgressTile extends StatelessWidget {
   final SyncFileSystemType type;
   final SyncProgress? progress;
-  final List<SyncFile> files;
+  final int fileCount;
+  final SyncFileSummary summary;
 
   const _ProgressTile({
     required this.type,
     required this.progress,
-    required this.files,
+    required this.fileCount,
+    required this.summary,
   });
 
   String _getFileSystemTypeLabel(BuildContext context) {
@@ -502,11 +497,10 @@ class _ProgressTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progress = this.progress;
-    final pendingFiles = files.where((file) => file.needsSync).length;
     final colorScheme = ColorScheme.of(context);
-    final trailingText = pendingFiles == 0
-        ? AppLocalizations.of(context).synced
-        : '$pendingFiles ${AppLocalizations.of(context).notSynced}';
+    final trailingText = summary.pending > 0 && !summary.failed
+        ? '${summary.pending} ${AppLocalizations.of(context).notSynced}'
+        : summary.getLocalizedName(context);
     final value = progress == null || progress.totalFiles == 0
         ? null
         : progress.processedFiles / progress.totalFiles;
@@ -525,9 +519,9 @@ class _ProgressTile extends StatelessWidget {
                     crossAxisAlignment: .start,
                     children: [
                       Text(_getFileSystemTypeLabel(context)),
-                      if (files.isNotEmpty)
+                      if (fileCount > 0)
                         Text(
-                          '${files.length} ${AppLocalizations.of(context).files}',
+                          '$fileCount ${AppLocalizations.of(context).files}',
                           style: TextTheme.of(context).bodySmall
                               ?.copyWith(color: colorScheme.outline),
                         ),
@@ -536,11 +530,8 @@ class _ProgressTile extends StatelessWidget {
                 ),
                 Text(
                   trailingText,
-                  style: TextTheme.of(context).bodyMedium?.copyWith(
-                    color: pendingFiles == 0
-                        ? colorScheme.primary
-                        : colorScheme.error,
-                  ),
+                  style: TextTheme.of(context).bodyMedium
+                      ?.copyWith(color: summary.getColor(colorScheme)),
                 ),
               ],
             ),
@@ -596,14 +587,11 @@ class _StatusChip extends StatelessWidget {
 
 class _SyncFileCard extends StatelessWidget {
   final RemoteSync sync;
-  final SyncFileSystemType fileSystemType;
-  final SyncFile file;
+  final SyncEntry entry;
 
-  const _SyncFileCard({
-    required this.sync,
-    required this.fileSystemType,
-    required this.file,
-  });
+  const _SyncFileCard({required this.sync, required this.entry});
+
+  SyncFileSystemType get fileSystemType => entry.type;
 
   String _getFileSystemTypeLabel(BuildContext context) {
     return switch (fileSystemType) {
@@ -620,35 +608,35 @@ class _SyncFileCard extends StatelessWidget {
       Localizations.localeOf(context).toString(),
     ).add_Hm();
     final modified =
-        file.localLastModified ??
-        file.remoteLastModified ??
-        file.syncedLastModified;
+        entry.file?.localLastModified ??
+        entry.file?.remoteLastModified ??
+        entry.file?.syncedLastModified;
     return Card(
       child: Column(
         mainAxisSize: .min,
         children: <Widget>[
           ListTile(
-            title: Text(file.location.path),
+            title: Text(entry.path),
             subtitle: Text(
               [
                 _getFileSystemTypeLabel(context),
-                file.status.getLocalizedName(context),
+                entry.summary.getLocalizedName(context),
                 if (modified != null) dateFormatter.format(modified),
               ].join(' • '),
             ),
             leading: PhosphorIcon(
-              file.status.getIcon(),
-              color: file.status.getColor(ColorScheme.of(context)),
+              entry.summary.getIcon(),
+              color: entry.summary.getColor(ColorScheme.of(context)),
             ),
           ),
-          if (file.status == .conflict) ...[
+          if (entry.file?.status == .conflict) ...[
             Row(
               mainAxisAlignment: .end,
               children: [
                 TextButton(
                   onPressed: () => sync.resolveConflict(
                     fileSystemType,
-                    file.location.path,
+                    entry.path,
                     ConflictResolution.keepLocal,
                   ),
                   child: Text(AppLocalizations.of(context).keepLocal),
@@ -657,7 +645,7 @@ class _SyncFileCard extends StatelessWidget {
                 TextButton(
                   onPressed: () => sync.resolveConflict(
                     fileSystemType,
-                    file.location.path,
+                    entry.path,
                     ConflictResolution.keepRemote,
                   ),
                   child: Text(AppLocalizations.of(context).keepConnection),
@@ -666,7 +654,7 @@ class _SyncFileCard extends StatelessWidget {
                 TextButton(
                   onPressed: () => sync.resolveConflict(
                     fileSystemType,
-                    file.location.path,
+                    entry.path,
                     ConflictResolution.keepBoth,
                   ),
                   child: Text(AppLocalizations.of(context).keepBoth),

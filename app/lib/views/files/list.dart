@@ -7,7 +7,6 @@ import 'package:butterfly/dialogs/file_system/move.dart';
 import 'package:butterfly/services/sync.dart';
 import 'package:butterfly/visualizer/connection.dart';
 import 'package:butterfly_api/butterfly_api.dart';
-import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,27 +55,24 @@ class FileSyncStatusButton extends StatelessWidget {
         return StreamBuilder<RemoteSyncState>(
           stream: sync.stateStream,
           builder: (context, snapshot) {
-            final syncFile = snapshot.data?.visibleFiles.values
-                .expand((files) => files)
-                .lastWhereOrNull((file) => _matches(file.location.path));
-            final status =
-                syncFile?.status ??
-                (directory && cached && snapshot.hasData
-                    ? FileSyncStatus.synced
-                    : null);
-            final loading = cached && status == null;
+            final summary = snapshot.data?.summary(
+              .documents,
+              path: location.path,
+              isDirectory: directory,
+            );
+            final pending = (summary?.pending ?? 0) > 0;
             final colorScheme = ColorScheme.of(context);
-            final icon = loading
-                ? PhosphorIconsLight.arrowClockwise
-                : status?.getIcon() ?? PhosphorIconsLight.cloudSlash;
-            final color =
-                status?.getColor(colorScheme) ??
-                colorScheme.onSurfaceVariant.withAlpha(184);
-            final label = !cached
-                ? AppLocalizations.of(context).notSynced
-                : loading
-                ? AppLocalizations.of(context).loading
-                : status.getLocalizedName(context);
+            final showStatus = cached || pending;
+            final icon = showStatus
+                ? summary?.getIcon() ?? PhosphorIconsLight.arrowClockwise
+                : PhosphorIconsLight.cloudSlash;
+            final color = showStatus
+                ? summary?.getColor(colorScheme)
+                : colorScheme.onSurfaceVariant.withAlpha(184);
+            final label = showStatus
+                ? summary?.getLocalizedName(context) ??
+                      AppLocalizations.of(context).loading
+                : AppLocalizations.of(context).notSynced;
             final tooltip = !cached
                 ? label
                 : '${AppLocalizations.of(context).caches} · $label';
@@ -101,7 +97,7 @@ class FileSyncStatusButton extends StatelessWidget {
               tooltip: tooltip,
               onPressed: onPressed,
             );
-            if (!cached || status?.needsSync != true) return button;
+            if (!pending) return button;
             return Badge(smallSize: 8, child: button);
           },
         );
@@ -126,19 +122,6 @@ class FileSyncStatusButton extends StatelessWidget {
     await settingsCubit.addCache(remote.identifier, location.path);
     await syncService.syncRemote(remote.identifier);
   }
-
-  bool _matches(String syncPath) {
-    final path = location.path;
-    if (path == syncPath) return true;
-    if (!directory) return false;
-    final normalizedPath = path.endsWith('/') ? path : '$path/';
-    return syncPath.startsWith(normalizedPath);
-  }
-}
-
-extension on FileSyncStatus {
-  bool get needsSync =>
-      this == .localLatest || this == .remoteLatest || this == .conflict;
 }
 
 class FileEntityListTile extends StatelessWidget {

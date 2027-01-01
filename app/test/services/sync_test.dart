@@ -21,8 +21,9 @@ class _Context extends Fake implements BuildContext {}
 
 class _Connectivity extends ConnectivityPlatform {
   @override
-  Stream<List<ConnectivityResult>> get onConnectivityChanged =>
-      const Stream.empty();
+  final Stream<List<ConnectivityResult>> onConnectivityChanged;
+
+  _Connectivity([this.onConnectivityChanged = const Stream.empty()]);
 }
 
 class _SyncFileSystem extends MockButterflyFileSystem {
@@ -121,10 +122,137 @@ void main() {
       when(() => documents.remoteSystem).thenReturn(server);
       when(() => server.progressStream).thenAnswer((_) => const Stream.empty());
       when(() => server.conflictStream).thenAnswer((_) => const Stream.empty());
+      when(() => server.operationsStream)
+          .thenAnswer((_) => const Stream.empty());
       when(() => server.getAllSyncFiles()).thenAnswer((_) async => []);
       fileSystem = _SyncFileSystem(documents, settingsCubit: settings);
       addTearDown(fileSystem.dispose);
     });
+
+    test(
+      'a failed file scan blocks success until a fresh scan succeeds',
+      () async {
+        when(() => server.getAllSyncFiles())
+            .thenThrow(StateError('scan failed'));
+        when(() => server.fullSync()).thenAnswer((_) async => _result());
+        final sync = RemoteSync(fileSystem, first);
+        addTearDown(sync.dispose);
+        await sync.sync();
+        expect(sync.status, SyncStatus.error);
+        expect(sync.state.lastError, contains('scan failed'));
+        expect(sync.state.summary(.documents).failed, isTrue);
+        expect(sync.state.summary(.templates).failed, isFalse);
+        expect(lastSynced(), isNull);
+        when(() => server.getAllSyncFiles()).thenAnswer((_) async => []);
+        await sync.refreshFiles();
+        expect(sync.status, SyncStatus.synced);
+        expect(sync.state.lastError, isNull);
+      },
+    );
+
+    test(
+      'an unreadable queue is reported until the next successful scan',
+      () async {
+        when(() => server.operationsStream)
+            .thenAnswer((_) => Stream.error(StateError('bad queue')));
+        final sync = RemoteSync(fileSystem, first);
+        addTearDown(sync.dispose);
+        await Future<void>.delayed(Duration.zero);
+        expect(sync.state.lastError, contains('bad queue'));
+        when(() => server.operationsStream)
+            .thenAnswer((_) => Stream.value([SyncOperation(.delete, '/A')]));
+        await sync.refreshFiles();
+        expect(sync.state.lastError, isNull);
+        expect(sync.state.totalPendingFiles, 1);
+      },
+    );
+
+    test(
+      'pending and failed moves remain visible without cached files',
+      () async {
+        final operations = StreamController<List<SyncOperation>>.broadcast(
+          sync: true,
+        );
+        addTearDown(operations.close);
+        when(() => server.operationsStream)
+            .thenAnswer((_) => operations.stream);
+        when(() => server.fullSync()).thenAnswer(
+          (_) async => _result(const [
+            SyncResult(path: '/A/B', action: .queued, success: false),
+          ]),
+        );
+        final sync = RemoteSync(fileSystem, first);
+        addTearDown(sync.dispose);
+        operations.add([SyncOperation(.move, '/B', destination: '/A/B')]);
+        await sync.sync();
+        expect(lastSynced(), isNull);
+        expect(sync.status, SyncStatus.pending);
+        expect(sync.state.entries.single.path, '/A/B');
+        expect(SyncOverview.fromStates([sync.state]).pendingFiles, 1);
+        expect(
+          SyncOverview.fromStates([sync.state, remote]).status,
+          SyncStatus.syncing,
+        );
+        operations.add([
+          SyncOperation(
+            .move,
+            '/B',
+            destination: '/A/B',
+            status: .failed,
+            lastError: 'denied',
+          ),
+        ]);
+        expect(sync.status, SyncStatus.error);
+        expect(sync.state.lastError, contains('denied'));
+        expect(
+          sync.state.summary(.documents, path: '/A/B/note.bfly').failed,
+          isTrue,
+        );
+        expect(sync.state.summary(.documents, path: '/other').failed, isFalse);
+        operations.add([]);
+        await sync.refreshFiles();
+        expect(sync.state.totalPendingFiles, 0);
+        expect(sync.status, SyncStatus.synced);
+        expect(sync.state.lastError, isNull);
+      },
+    );
+
+    test(
+      'recreated file systems inherit the last connectivity before scanning',
+      () async {
+        final original = ConnectivityPlatform.instance;
+        final changes = StreamController<List<ConnectivityResult>>.broadcast();
+        addTearDown(changes.close);
+        ConnectivityPlatform.instance = _Connectivity(changes.stream);
+        addTearDown(() => ConnectivityPlatform.instance = original);
+        final service = SyncService(_Context(), fileSystem);
+        addTearDown(service.dispose);
+        final previous = service.getSync(first.identifier)!;
+        changes.add([ConnectivityResult.none]);
+        await Future<void>.delayed(Duration.zero);
+        expect(previous.state.online, isFalse);
+        clearInteractions(server);
+        await settings.addCache(first.identifier, '/A');
+        await Future<void>.delayed(Duration.zero);
+        final current = service.getSync(first.identifier)!;
+        expect(current, isNot(same(previous)));
+        expect(current.state.online, isFalse);
+        verifyInOrder([
+          () => server.setOnlineStatus(false),
+          () => server.getAllSyncFiles(),
+        ]);
+        changes.add([ConnectivityResult.wifi]);
+        await Future<void>.delayed(Duration.zero);
+        expect(current.state.online, isTrue);
+        clearInteractions(server);
+        await settings.addCache(first.identifier, '/B');
+        await Future<void>.delayed(Duration.zero);
+        verifyInOrder([
+          () => server.setOnlineStatus(true),
+          () => server.getAllSyncFiles(),
+        ]);
+      },
+    );
 
     test('a partial failure keeps the last successful sync time', () async {
       final sync = RemoteSync(fileSystem, first);

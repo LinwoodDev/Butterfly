@@ -105,7 +105,7 @@ dependencies:
   lw_file_system:
     git:
       url: https://github.com/LinwoodDev/dart_pkgs.git
-      ref: feef7682af6dad1f51ca467d247b084322204943
+      ref: 90190fdcdbd4ee4b7a0f4419799500c68e08f035
       path: packages/lw_file_system
   keybinder:
     git:

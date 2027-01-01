@@ -43,6 +43,7 @@ class EditorController(
   Embedding? embedding,
   var NetworkingService? _networkingService,
   final EditorSessionCubit? editorSessionCubit,
+  final VoidCallback? onSaveFailed,
   String? initialDirectory,
   bool absolute = false,
 }) implements EditorRuntimeContext {
@@ -363,12 +364,7 @@ class EditorController(
 
   void _scheduleAutosave(DocumentBloc bloc) {
     if (saveCubit.hasAutosave(networkingService)) {
-      saveCubit.save(
-        bloc,
-        networkingService,
-        isAutosave: true,
-        editorSessionCubit: editorSessionCubit,
-      );
+      bloc.save(isAutosave: true);
     }
   }
 

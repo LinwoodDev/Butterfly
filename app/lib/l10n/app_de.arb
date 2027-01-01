@@ -591,6 +591,9 @@
   "invertSelection": "Auswahl umkehren",
   "errorWhileImporting": "Fehler beim Importieren",
   "errorWhileImportingContent": "Beim Importieren der Datei ist ein Fehler aufgetreten.",
+  "noteSaveFailed": "Deine Änderungen konnten nicht gespeichert werden. Versuche es vor dem Schließen der Notiz erneut.",
+  "noteCreationFailed": "Die Notiz konnte nicht erstellt werden.",
+  "assetRenameFailed": "Die Datei oder der Ordner konnte nicht umbenannt werden.",
   "noteNotFound": "Die Notiz „{path}“ wurde nicht gefunden.",
   "@noteNotFound": {
     "placeholders": {
