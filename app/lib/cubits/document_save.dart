@@ -360,6 +360,9 @@ class DocumentSaveCubit(
           destination.copyWith(absolute: writeAbsolute),
           bytes,
           create: create,
+          baseContentHash: !create && storage is RemoteStorage
+              ? editorSessionCubit?.state.contentHash
+              : null,
         );
         current = saved.copyWith(absolute: destination.absolute);
         documentWritten = true;
@@ -371,7 +374,9 @@ class DocumentSaveCubit(
           editorSessionCubit,
           current,
           storage,
-          duplicate: previousLocation.remote != current.remote,
+          duplicate:
+              previousLocation.remote != current.remote ||
+              (!create && destination.path != current.path),
         );
         settingsCubit.addRecentHistory(current);
         await editorSessionCubit?.saveNow(

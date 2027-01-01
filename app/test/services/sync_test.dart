@@ -302,10 +302,14 @@ void main() {
         () async {
           const path = '/a.bfly';
           final conflicts = StreamController<SyncConflict>.broadcast();
+          final pending = <SyncConflict>[];
           addTearDown(conflicts.close);
           when(() => server.conflictStream).thenAnswer((_) => conflicts.stream);
+          when(() => server.pendingConflicts)
+              .thenAnswer((_) => pending.toList());
           when(() => server.fullSync()).thenAnswer((_) async {
-            conflicts.add(const SyncConflict(path: path));
+            pending.add(const SyncConflict(path: path));
+            conflicts.add(pending.single);
             return _result([if (partial) failure]);
           });
           var file = SyncFile(
@@ -334,6 +338,7 @@ void main() {
             _,
           ) async {
             file = file.copyWith(localLastModified: file.remoteLastModified);
+            pending.clear();
             return const SyncResult(
               path: path,
               action: .downloaded,

@@ -109,19 +109,8 @@ Future<FileSystemEntity<NoteFile>?> renameDocumentAsset(
   FileSystemEntity<NoteFile> asset,
   String name,
 ) async {
-  var path = fileSystem.convertNameToFileSystem(
-    name: name,
-    suffix: asset is FileSystemFile<NoteFile> && asset.fileExtension.isNotEmpty
-        ? '.${asset.fileExtension}'
-        : null,
-    directory: asset.location.parent,
-  );
-  if (fileSystem.normalizePath(path) == fileSystem.normalizePath(asset.path)) {
-    return asset;
-  }
-  path = await fileSystem.findAvailableName(path);
-  final renamed = await fileSystem.moveAsset(asset.path, path);
-  if (renamed == null) return null;
+  final renamed = await fileSystem.renameAssetWithName(asset, name);
+  if (renamed == null || identical(renamed, asset)) return renamed;
   await settingsCubit.moveAssetReferences(
     asset.location,
     renamed.location,

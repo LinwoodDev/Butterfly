@@ -23,16 +23,6 @@ class DocumentStateService(
   bool get persistCamera => _settings.enabled && _settings.camera;
   bool get persistLayers => _settings.enabled && _settings.layers;
 
-  bool sharesStorageWith(DocumentStateService other) {
-    if (fileSystem == other.fileSystem) return true;
-    final a = fileSystem.remoteSystem, b = other.fileSystem.remoteSystem;
-    if (a == null || b == null || a.storage.username != b.storage.username) {
-      return false;
-    }
-    return a.storage.buildVariantUri(variant: a.config.currentPathVariant) ==
-        b.storage.buildVariantUri(variant: b.config.currentPathVariant);
-  }
-
   Future<PersistedDocumentState?> load({
     String? contentHash,
     String? pathKey,
@@ -101,17 +91,13 @@ class DocumentStateService(
   }
 
   Future<List<String>> _cleanupKeys() async {
-    final keys = await fileSystem.getKeys();
+    final keys = await fileSystem.getKeys(excludePending: true);
     final remote = fileSystem.remoteSystem;
     if (remote == null) return keys;
-    // Older caches can include the entire connection. Deleting a queued file
-    // would also cancel its upload, including a failed upload awaiting retry.
-    final pending = await remote.operationsStream.first;
+    // Older caches can include the entire connection.
     return [
       for (final path in keys.map(remote.normalizePath))
-        if (isRemoteDocumentStateKey(path) &&
-            !pending.any((op) => op.touches(path)))
-          remote.normalizeRelativePath(path),
+        if (isRemoteDocumentStateKey(path)) remote.normalizeRelativePath(path),
     ];
   }
 

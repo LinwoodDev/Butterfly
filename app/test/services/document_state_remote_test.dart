@@ -24,6 +24,7 @@ void main() {
   const backup = '/Backups/Backup.zip';
   final tree = <String, String?>{};
   final log = <String>[];
+  final tags = <String, String>{};
   late HttpServer server;
   late DavRemoteStorage storage;
   late ButterflyFileSystem files;
@@ -46,13 +47,17 @@ void main() {
   }
 
   Future<void> handle(HttpRequest req) async {
-    final path = req.uri.path.replaceAll(RegExp(r'/+$'), '');
+    final path = Uri.decodeComponent(req.uri.path)
+        .replaceAll(RegExp(r'/+$'), '');
     final parent = path.substring(0, path.lastIndexOf('/'));
     final content = await utf8.decoder.bind(req).join();
     final response = req.response;
     switch (req.method) {
       case 'GET':
         response.statusCode = tree.containsKey(path) ? 200 : 404;
+        if (tags[path] case final tag?) {
+          response.headers.set(HttpHeaders.etagHeader, tag);
+        }
         if (tree[path] != null) response.write(tree[path]!);
       case 'PROPFIND':
         if (path.endsWith('/path/incomplete')) {
@@ -84,8 +89,10 @@ void main() {
             : 404;
         if (response.statusCode == 201) tree[path] = null;
       case 'PUT':
-        if (tree.containsKey(path) &&
-            req.headers.value('If-None-Match') == '*') {
+        final match = req.headers.value(HttpHeaders.ifMatchHeader);
+        if ((match != null && tags[path] != match) ||
+            (tree.containsKey(path) &&
+                req.headers.value('If-None-Match') == '*')) {
           response.statusCode = 412;
         } else {
           response.statusCode = tree.containsKey(parent) ? 201 : 404;
@@ -112,6 +119,7 @@ void main() {
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
     log.clear();
+    tags.clear();
     tree
       ..clear()
       ..addAll({
@@ -152,6 +160,74 @@ void main() {
     state = stateSystem.remoteSystem!;
     addTearDown(() => state.client.close(force: true));
   });
+
+  for (final refresh in [false, true]) {
+    test(
+      'an unpinned edit keeps both copies after a concurrent change (cache refreshed: $refresh)',
+      () async {
+        final remote = storage.copyWith(pinnedPaths: {});
+        final sync = open(() => RemoteSync(files, remote));
+        addTearDown(sync.dispose);
+        final system = sync.documentSystem;
+        final docs = system.remoteSystem!;
+        for (final fs in [
+          docs,
+          sync.documentStateSystem.remoteSystem!,
+          sync.templateSystem.remoteSystem!,
+          sync.packSystem.remoteSystem!,
+        ]) {
+          addTearDown(() => fs.client.close(force: true));
+        }
+        const location = AssetLocation(remote: 'remote', path: '/Note.bfly');
+        const path = '$base$note';
+        tags[path] = '"one"';
+        final opened =
+            await system.getAsset(location.path) as FileSystemFile<NoteFile>;
+        final baseHash = documentStateContentHash(opened.data!.data);
+        tree[path] = 'other device';
+        tags[path] = '"two"';
+        if (refresh) await docs.pullFromRemote(location.path);
+        sync.setOnlineStatus(false);
+        await system.saveFileStream(
+          location,
+          Stream.value(utf8.encode('my edit')),
+          baseContentHash: baseHash,
+        );
+        sync.setOnlineStatus(true);
+        await sync.sync();
+        expect(tree[path], 'other device');
+        final entry = sync.state.entries.singleWhere(
+          (e) => e.type == .documents,
+        );
+        expect(entry.path, location.path);
+        expect(entry.file, isNull);
+        expect(entry.summary.status, FileSyncStatus.conflict);
+        expect(entry.summary.failed, isFalse);
+        expect(sync.state.totalPendingFiles, 1);
+        expect(
+          sync.state.conflicts[SyncFileSystemType.documents]!.single.localData,
+          utf8.encode('my edit'),
+        );
+        expect(sync.state.lastError, isNull);
+        expect(
+          log.where((x) => x.startsWith('PUT $path ')),
+          refresh ? isEmpty : ['PUT $path 412'],
+        );
+        final result = await sync.resolveConflict(
+          .documents,
+          location.path,
+          .keepBoth,
+        );
+        expect(result.success, isTrue);
+        expect(tree[path], 'other device');
+        final copy = tree.keys.singleWhere((k) => tree[k] == 'my edit');
+        expect(copy, endsWith('.bfly'));
+        expect(await docs.operationsStream.first, isEmpty);
+        expect(sync.state.hasConflicts, isFalse);
+        expect(sync.state.totalPendingFiles, 0);
+      },
+    );
+  }
 
   test('a fresh full sync keeps each category in its own cache', () async {
     final sync = open(() => RemoteSync(files, storage));

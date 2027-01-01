@@ -11,6 +11,7 @@ import 'package:material_leap/material_leap.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../services/sync.dart';
+import '../services/logger.dart';
 
 class SyncDialog extends StatefulWidget {
   final String? selectedRemote;
@@ -593,6 +594,24 @@ class _SyncFileCard extends StatelessWidget {
 
   SyncFileSystemType get fileSystemType => entry.type;
 
+  Future<void> _resolve(BuildContext context, ConflictResolution choice) async {
+    try {
+      final result = await sync.resolveConflict(
+        fileSystemType,
+        entry.path,
+        choice,
+      );
+      if (result.success) return;
+    } catch (error, stackTrace) {
+      talker.error('Could not resolve sync conflict', error, stackTrace);
+    }
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).error)),
+      );
+    }
+  }
+
   String _getFileSystemTypeLabel(BuildContext context) {
     return switch (fileSystemType) {
       .documents => AppLocalizations.of(context).document,
@@ -629,39 +648,26 @@ class _SyncFileCard extends StatelessWidget {
               color: entry.summary.getColor(ColorScheme.of(context)),
             ),
           ),
-          if (entry.file?.status == .conflict) ...[
-            Row(
-              mainAxisAlignment: .end,
+          if (entry.summary.status == .conflict &&
+              entry.file?.isDirectory != true)
+            Wrap(
+              alignment: .end,
+              spacing: 8,
               children: [
                 TextButton(
-                  onPressed: () => sync.resolveConflict(
-                    fileSystemType,
-                    entry.path,
-                    ConflictResolution.keepLocal,
-                  ),
+                  onPressed: () => _resolve(context, .keepLocal),
                   child: Text(AppLocalizations.of(context).keepLocal),
                 ),
-                const SizedBox(width: 8),
                 TextButton(
-                  onPressed: () => sync.resolveConflict(
-                    fileSystemType,
-                    entry.path,
-                    ConflictResolution.keepRemote,
-                  ),
+                  onPressed: () => _resolve(context, .keepRemote),
                   child: Text(AppLocalizations.of(context).keepConnection),
                 ),
-                const SizedBox(width: 8),
                 TextButton(
-                  onPressed: () => sync.resolveConflict(
-                    fileSystemType,
-                    entry.path,
-                    ConflictResolution.keepBoth,
-                  ),
+                  onPressed: () => _resolve(context, .keepBoth),
                   child: Text(AppLocalizations.of(context).keepBoth),
                 ),
               ],
             ),
-          ],
         ],
       ),
     );

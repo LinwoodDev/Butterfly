@@ -339,7 +339,9 @@ class EditorSessionCubit({
         final pending = _pendingSave!;
         final next = pending.state;
         final destination = _service;
-        final moved = !destination.sharesStorageWith(pending.previousService);
+        final moved = !destination.fileSystem.sharesStorageWith(
+          pending.previousService.fileSystem,
+        );
         final previous = pending.previousState;
         final previousHash = previous?.contentHash;
         final previousKey = previousHash == null

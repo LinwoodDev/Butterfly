@@ -88,8 +88,7 @@ class const RemoteSyncState({
       ?_syncError,
       ...scanErrors.values,
       for (final operation in operations.values.expand((ops) => ops))
-        if (operation.status == .failed ||
-            operation.status == .permanentlyFailed)
+        if (operation.hasError)
           operation.lastError == null
               ? operation.path
               : '${operation.path}: ${operation.lastError}',
@@ -145,11 +144,10 @@ class const RemoteSyncState({
   /// Include queued paths such as deletes, even when there is no cached file.
   Iterable<SyncEntry> get entries sync* {
     for (final type in SyncFileSystemType.values) {
-      final paths = <String, SyncFile?>{
-        for (final op in operations[type] ?? const <SyncOperation>[])
-          if (op.status != .completed) op.destination ?? op.path: null,
-        for (final file in _visibleFiles(type)) file.path: file,
-      };
+      final paths = SyncFile.indexByPath(
+        _visibleFiles(type),
+        operations[type] ?? const [],
+      );
       for (final MapEntry(key: path, value: file) in paths.entries) {
         final directory = file?.isDirectory ?? false;
         yield (
@@ -309,19 +307,15 @@ class RemoteSync(
     );
 
     _subscriptions.add(
-      remoteSystem.conflictStream.listen((conflict) {
-        final currentState = _stateSubject.value;
-        final currentConflicts = List<SyncConflict>.from(
-          currentState.conflicts[type] ?? [],
+      remoteSystem.conflictStream.listen((_) {
+        _stateSubject.add(
+          state.copyWith(
+            conflicts: {
+              ...state.conflicts,
+              type: remoteSystem.pendingConflicts,
+            },
+          ),
         );
-        if (!currentConflicts.any((c) => c.path == conflict.path)) {
-          currentConflicts.add(conflict);
-          _stateSubject.add(
-            currentState.copyWith(
-              conflicts: {...currentState.conflicts, type: currentConflicts},
-            ),
-          );
-        }
       }),
     );
   }
@@ -414,7 +408,7 @@ class RemoteSync(
           errors.addAll(
             result.errors
                 .where((e) => e.action != .queued)
-                .map(_describeFailure),
+                .map((e) => e.failureDescription),
           );
         }
       } catch (e, stackTrace) {
@@ -451,12 +445,6 @@ class RemoteSync(
     }
 
     return results;
-  }
-
-  String _describeFailure(SyncResult result) {
-    final reason =
-        result.error ?? result.message?.error ?? result.message?.type.name;
-    return reason == null ? result.path : '${result.path}: $reason';
   }
 
   /// Synchronizes a specific file system type with the remote storage.
@@ -552,13 +540,10 @@ class RemoteSync(
     final result = await remoteSystem.resolveConflict(path, resolution);
     if (isDisposed || !result.success || resolution == .skip) return result;
 
-    // Remove resolved conflict from state
-    final updatedConflicts = (state.conflicts[type] ?? [])
-        .where((c) => c.path != path)
-        .toList();
-
     _stateSubject.add(
-      state.copyWith(conflicts: {...state.conflicts, type: updatedConflicts}),
+      state.copyWith(
+        conflicts: {...state.conflicts, type: remoteSystem.pendingConflicts},
+      ),
     );
     await refreshFiles();
 
@@ -798,35 +783,13 @@ class SyncService(
     // Recreate existing syncs when settings such as pinned cache paths changed.
     for (final storage in settings.connections.whereType<RemoteStorage>()) {
       final sync = _syncs[storage.identifier];
-      if (sync != null && _shouldRecreateSync(sync.storage, storage)) {
+      if (sync != null && !storage.hasSameSyncConfiguration(sync.storage)) {
         _removeSync(storage.identifier, storage);
         _createSync(storage.identifier, autoSync: false);
       }
     }
 
     _refreshStatus();
-  }
-
-  bool _shouldRecreateSync(ExternalStorage oldStorage, RemoteStorage storage) {
-    if (oldStorage is! RemoteStorage) return true;
-    return oldStorage.url != storage.url ||
-        oldStorage.username != storage.username ||
-        oldStorage.certificateSha1 != storage.certificateSha1 ||
-        oldStorage.lastSynced != storage.lastSynced ||
-        !mapEquals(oldStorage.paths, storage.paths) ||
-        !_mapListEquals(oldStorage.pinnedPaths, storage.pinnedPaths);
-  }
-
-  bool _mapListEquals(
-    Map<String, List<String>> first,
-    Map<String, List<String>> second,
-  ) {
-    if (first.length != second.length) return false;
-    for (final entry in first.entries) {
-      final other = second[entry.key];
-      if (other == null || !listEquals(entry.value, other)) return false;
-    }
-    return true;
   }
 
   void _refreshStatus() {

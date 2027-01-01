@@ -2,7 +2,7 @@ Changes since 2.6.6-rc.0:
 * Re-export SVGs before sharing to exclude hidden parts of PDF pages
 * Stop backups on read errors and exclude previous backups
 * Sync all connections and report failed transfers
-* Keep offline WebDAV changes across restarts ([#1438](https://github.com/LinwoodDev/Butterfly/issues/1438))
+* Keep offline WebDAV edits across restarts and conflicts ([#1438](https://github.com/LinwoodDev/Butterfly/issues/1438))
 * Sync WebDAV document states separately to avoid duplicate downloads ([#1439](https://github.com/LinwoodDev/Butterfly/issues/1439))
 * Keep document states, offline files and passwords with the right connection
 * Keep images and PDFs still used on other pages

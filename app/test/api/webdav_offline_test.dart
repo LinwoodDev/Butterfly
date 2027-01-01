@@ -152,6 +152,70 @@ void main() {
     });
   }
 
+  test(
+    'two offline editors keep separate readable notes on later saves',
+    () async {
+      const location = AssetLocation(remote: 'test', path: '/A/shared.bfly');
+      final remote = offlineDocuments().remoteSystem!;
+      final states = files.buildDocumentStateSystem(settings.getRemote('test'));
+      states.remoteSystem!.setOnlineStatus(false);
+      final original = DocumentDefaults.createDocument(name: 'Original')
+          .exportAsBytes();
+      await remote.cacheContent(location.path, original);
+      final window = WindowCubit(fullScreen: false);
+      addTearDown(window.close);
+      DocumentBloc openEditor() {
+        final transform = TransformCubit(1);
+        final session = EditorSessionCubit(
+          service: DocumentStateService(states),
+          transformCubit: transform,
+          pathKey: documentStatePathKey(location, remoteStorage: true),
+          contentHash: documentStateContentHash(original),
+          initialState: const PersistedDocumentState(),
+        );
+        addTearDown(session.close);
+        final controller = EditorController(
+          settings,
+          transform,
+          const CameraViewport.unbaked(),
+          editorSessionCubit: session,
+        );
+        final bloc = DocumentBloc(
+          files,
+          controller,
+          window,
+          NoteData.fromData(original),
+          location,
+        );
+        addTearDown(bloc.close);
+        return bloc;
+      }
+
+      final first = openEditor(), second = openEditor();
+      expect(await first.save(name: 'First', force: true), location);
+      final copy = (await second.save(name: 'Second', force: true))!;
+      expect(copy.path, isNot(location.path));
+      expect(copy.parent, location.parent);
+      expect(copy.remote, location.remote);
+      expect(await second.save(name: 'Second edit', force: true), copy);
+      expect(await first.save(name: 'First edit', force: true), location);
+
+      Future<String?> readName(AssetLocation path) async {
+        final file = File(await remote.getAbsolutePath(path.path));
+        return NoteData.fromData(await file.readAsBytes()).name;
+      }
+
+      expect(await readName(location), 'First edit');
+      expect(await readName(copy), 'Second edit');
+      expect(
+        (await remote.operationsStream.first).map(
+          (op) => (op.path, op.createOnly),
+        ),
+        unorderedEquals([(location.path, false), (copy.path, true)]),
+      );
+    },
+  );
+
   test('an open note saves its editor state at the new connection', () async {
     const source = AssetLocation(path: '/note.bfly');
     const target = AssetLocation(remote: 'test', path: '/note.bfly');
