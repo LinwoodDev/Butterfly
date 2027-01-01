@@ -591,6 +591,9 @@
   "invertSelection": "선택 반전",
   "errorWhileImporting": "가져오는 중 오류 발생",
   "errorWhileImportingContent": "파일을 가져오는 중 오류가 발생했습니다",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "‘{path}’ 노트를 찾을 수 없습니다.",
   "@noteNotFound": {
     "placeholders": {
