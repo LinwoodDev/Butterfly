@@ -591,6 +591,9 @@
   "invertSelection": "Odwróć zaznaczenie",
   "errorWhileImporting": "Błąd podczas importowania",
   "errorWhileImportingContent": "Wystąpił błąd podczas importowania pliku",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Nie znaleziono notatki „{path}”.",
   "@noteNotFound": {
     "placeholders": {
