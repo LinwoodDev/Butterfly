@@ -591,6 +591,9 @@
   "invertSelection": "Keer seleksie om",
   "errorWhileImporting": "Fout tydens invoer",
   "errorWhileImportingContent": "'n Fout het voorgekom tydens die invoer van die lêer",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Kon nie die nota “{path}” kry nie.",
   "@noteNotFound": {
     "placeholders": {
