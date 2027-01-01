@@ -591,6 +591,9 @@
   "invertSelection": "กลับการเลือก",
   "errorWhileImporting": "เกิดข้อผิดพลาดขณะนำเข้า",
   "errorWhileImportingContent": "เกิดข้อผิดพลาดขณะนำเข้าไฟล์",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "ไม่พบบันทึก “{path}”",
   "@noteNotFound": {
     "placeholders": {
