@@ -6,6 +6,7 @@ import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/dialogs/file_system/create_note.dart';
 import 'package:butterfly/models/defaults.dart';
+import 'package:butterfly/services/document_state.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/views/files/entity.dart';
 import 'package:butterfly/views/files/view.dart';
@@ -576,13 +577,12 @@ void main() {
     expect(asset('Renamed'), findsOneWidget);
   });
 
-  testWidgets('new note reports a failed destination check', (tester) async {
+  Future<void> createDraft(WidgetTester tester) async {
     await fileSystem.buildTemplateSystem().createFile(
       'template',
       await DocumentDefaults.createTemplate(name: 'Test template'),
     );
     await pumpFiles(tester);
-    fileSystem.storage.rejectNames = true;
     await tester.tap(find.byTooltip('Create'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('New note'));
@@ -594,9 +594,34 @@ void main() {
     await tester.enterText(field, 'Draft');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('new note reports a failed destination check', (tester) async {
+    fileSystem.storage.rejectNames = true;
+    await createDraft(tester);
     final strings = AppLocalizations.of(viewKey.currentContext!);
     expect(find.text(strings.noteCreationFailed), findsOneWidget);
     expect(item('Draft'), findsNothing);
+  });
+
+  testWidgets('new remote notes enable automatic thumbnails on reopen', (
+    tester,
+  ) async {
+    const remote = DavRemoteStorage(username: 'user', url: 'https://dav.test');
+    when(() => settings.getRemote()).thenReturn(remote);
+    await createDraft(tester);
+    expect(item('Draft'), findsOneWidget);
+    final states = DocumentStateService(
+      fileSystem.buildDocumentStateSystem(remote),
+    );
+    final location = AssetLocation(
+      remote: remote.identifier,
+      path: '/notes/Draft.bfly',
+    );
+    final state = await states.load(
+      pathKey: documentStatePathKey(location, remoteStorage: true),
+    );
+    expect(state?.autoThumbnail, isTrue);
   });
 
   for (final isTextBased in [false, true]) {

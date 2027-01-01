@@ -1,4 +1,5 @@
 import 'package:butterfly/api/file_system.dart';
+import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,9 +16,11 @@ class FileSystemAssetMoveDialog extends StatefulWidget {
   final MoveMode? moveMode;
   final List<AssetLocation> assets;
   final DocumentFileSystem fileSystem;
+  final DocumentBloc? openDocument;
   const FileSystemAssetMoveDialog({
     super.key,
     this.moveMode,
+    this.openDocument,
     required this.assets,
     required this.fileSystem,
   });
@@ -79,7 +82,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
     readData: false,
   );
 
-  Future<String> _copyAsset(
+  Future<(String, NoteFile?)> _copyAsset(
     DocumentFileSystem sourceFileSystem,
     DocumentFileSystem destinationFileSystem,
     FileSystemEntity<NoteFile> asset,
@@ -104,7 +107,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
         data,
         forceSync: true,
       );
-      return file.path;
+      return (file.path, identical(file.data, data) ? null : file.data);
     } else if (asset is FileSystemDirectory<NoteFile>) {
       newPath = await destinationFileSystem.findAvailableName(newPath);
       final remote = destinationFileSystem.remoteSystem;
@@ -130,7 +133,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
         );
       }
     }
-    return newPath;
+    return (newPath, null);
   }
 
   Future<void> _move(bool duplicate) async {
@@ -140,7 +143,18 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
       _error = null;
     });
     try {
-      await _transfer(duplicate);
+      final bloc = widget.openDocument;
+      if (bloc == null) {
+        await _transfer(duplicate);
+      } else {
+        await bloc.editorController.saveCubit.changePath(
+          bloc,
+          widget.assets.single,
+          () => _transfer(duplicate),
+          duplicate: duplicate,
+          destination: context.read<SettingsCubit>().getRemote(selectedRemote),
+        );
+      }
     } catch (error) {
       if (mounted) setState(() => _error = error.toString());
     } finally {
@@ -148,19 +162,21 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
     }
   }
 
-  Future<void> _transfer(bool duplicate) async {
+  Future<(AssetLocation, NoteFile?)?> _transfer(bool duplicate) async {
     final navigator = Navigator.of(context);
     final newLocations = <AssetLocation>[];
+    NoteFile? converted;
     final settingsCubit = context.read<SettingsCubit>();
     final remote = selectedRemote;
     final directory = selectedPath;
-    if (remote.isNotEmpty && settingsCubit.getRemote(remote) == null) {
+    final destination = settingsCubit.getRemote(remote);
+    if (remote.isNotEmpty && destination == null) {
       throw StateError('Storage connection "$remote" is unavailable');
     }
     final destinationFileSystem = _buildDocumentSystem(remote);
     final name = _singleAsset == null ? null : _nameController.text;
     if (name != null && (name.trim().isEmpty || name == '.' || name == '..')) {
-      return;
+      return null;
     }
     for (final asset in widget.assets) {
       final sameStorage = asset.remote == remote;
@@ -169,7 +185,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
           : _buildDocumentSystem(asset.remote);
       final source =
           await (_singleAsset ?? _readAsset(sourceFileSystem, asset));
-      if (!mounted) return;
+      if (!mounted) return null;
       if (source == null) continue;
 
       final isDirectory = source is FileSystemDirectory<NoteFile>;
@@ -195,12 +211,20 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
         if (transferred == null) continue;
         newPath = transferred.path;
       } else {
-        newPath = await _copyAsset(
+        (newPath, converted) = await _copyAsset(
           sourceFileSystem,
           destinationFileSystem,
           source,
           newPath,
         );
+        // The account can be removed or replaced while the upload is running.
+        // Keep the source if the uploaded copy is no longer reachable here.
+        if (documentConnectionKey(settingsCubit.getRemote(remote)) !=
+            documentConnectionKey(destination)) {
+          throw StateError(
+            'Storage connection "$remote" changed during transfer',
+          );
+        }
         if (!duplicate) await sourceFileSystem.deleteAsset(asset.path);
       }
 
@@ -217,6 +241,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
     if (mounted) {
       navigator.pop(newLocations.isEmpty ? null : newLocations);
     }
+    return newLocations.length == 1 ? (newLocations.single, converted) : null;
   }
 
   @override

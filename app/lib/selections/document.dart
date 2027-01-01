@@ -211,72 +211,82 @@ class _UtilitiesViewState extends State<_UtilitiesView>
                           )
                         : const SizedBox.shrink(),
                   ),
-                BlocSelector<DocumentBloc, DocumentState, bool>(
-                  selector: (state) =>
-                      state is DocumentLoadSuccess && state.data.isEncrypted,
-                  builder: (context, isEncrypted) => ListTile(
-                    leading: Icon(
-                      isEncrypted
-                          ? PhosphorIconsLight.lock
-                          : PhosphorIconsLight.lockOpen,
-                    ),
-                    subtitle: Text(
-                      isEncrypted
-                          ? AppLocalizations.of(context).encrypted
-                          : AppLocalizations.of(context).unencrypted,
-                    ),
-                    title: Text(
-                      isEncrypted
-                          ? AppLocalizations.of(context).unencrypt
-                          : AppLocalizations.of(context).encrypt,
-                    ),
-                    onTap: () async {
-                      if (isEncrypted) {
-                        final result = await showDialog<bool>(
-                          context: context,
-                          builder: (context) => AlertDialog(
-                            title: Text(AppLocalizations.of(context).unencrypt),
-                            content: Text(
-                              AppLocalizations.of(context).unencryptWarning,
+                BlocBuilder<DocumentSaveCubit, DocumentSaveState>(
+                  bloc: bloc.editorController.saveCubit,
+                  buildWhen: (before, after) =>
+                      before.location != after.location,
+                  builder: (context, _) {
+                    final isEncrypted = context.select(
+                      (DocumentBloc bloc) => bloc.editorController.saveCubit
+                          .isEncrypted(bloc.state),
+                    );
+                    return ListTile(
+                      leading: Icon(
+                        isEncrypted
+                            ? PhosphorIconsLight.lock
+                            : PhosphorIconsLight.lockOpen,
+                      ),
+                      subtitle: Text(
+                        isEncrypted
+                            ? AppLocalizations.of(context).encrypted
+                            : AppLocalizations.of(context).unencrypted,
+                      ),
+                      title: Text(
+                        isEncrypted
+                            ? AppLocalizations.of(context).unencrypt
+                            : AppLocalizations.of(context).encrypt,
+                      ),
+                      onTap: () async {
+                        if (isEncrypted) {
+                          final result = await showDialog<bool>(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              title: Text(
+                                AppLocalizations.of(context).unencrypt,
+                              ),
+                              content: Text(
+                                AppLocalizations.of(context).unencryptWarning,
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(context, false),
+                                  child: Text(
+                                    MaterialLocalizations.of(context)
+                                        .cancelButtonLabel,
+                                  ),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () => Navigator.pop(context, true),
+                                  child: Text(
+                                    MaterialLocalizations.of(context)
+                                        .okButtonLabel,
+                                  ),
+                                ),
+                              ],
                             ),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Navigator.pop(context, false),
-                                child: Text(
-                                  MaterialLocalizations.of(context)
-                                      .cancelButtonLabel,
-                                ),
-                              ),
-                              ElevatedButton(
-                                onPressed: () => Navigator.pop(context, true),
-                                child: Text(
-                                  MaterialLocalizations.of(context)
-                                      .okButtonLabel,
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                        if (result != true || !context.mounted) return;
-                        context.read<DocumentBloc>().add(
-                          EncryptionChanged(null),
-                        );
-                      } else {
-                        final localizations = AppLocalizations.of(context);
-                        final password = await showPasswordDialog(
-                          context,
-                          title: localizations.encrypt,
-                          passwordLabel: localizations.password,
-                          confirm: true,
-                          warning: localizations.encryptWarning,
-                        );
-                        if (password == null || !context.mounted) return;
-                        context.read<DocumentBloc>().add(
-                          EncryptionChanged(password),
-                        );
-                      }
-                    },
-                  ),
+                          );
+                          if (result != true || !context.mounted) return;
+                          context.read<DocumentBloc>().add(
+                            EncryptionChanged(null),
+                          );
+                        } else {
+                          final localizations = AppLocalizations.of(context);
+                          final password = await showPasswordDialog(
+                            context,
+                            title: localizations.encrypt,
+                            passwordLabel: localizations.password,
+                            confirm: true,
+                            warning: localizations.encryptWarning,
+                          );
+                          if (password == null || !context.mounted) return;
+                          context.read<DocumentBloc>().add(
+                            EncryptionChanged(password),
+                          );
+                        }
+                      },
+                    );
+                  },
                 ),
               ],
             ),

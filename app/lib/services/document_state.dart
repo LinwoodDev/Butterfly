@@ -23,36 +23,43 @@ class DocumentStateService(
   bool get persistCamera => _settings.enabled && _settings.camera;
   bool get persistLayers => _settings.enabled && _settings.layers;
 
+  bool sharesStorageWith(DocumentStateService other) {
+    if (fileSystem == other.fileSystem) return true;
+    final a = fileSystem.remoteSystem, b = other.fileSystem.remoteSystem;
+    if (a == null || b == null || a.storage.username != b.storage.username) {
+      return false;
+    }
+    return a.storage.buildVariantUri(variant: a.config.currentPathVariant) ==
+        b.storage.buildVariantUri(variant: b.config.currentPathVariant);
+  }
+
   Future<PersistedDocumentState?> load({
     String? contentHash,
     String? pathKey,
     bool allowContentHash = true,
   }) {
-    final canLoadByPath = pathKey != null;
-    final canLoadByContent = allowContentHash && contentHash != null;
-
-    if (!canLoadByPath && !canLoadByContent) {
-      return Future.value(null);
-    }
+    final keys = [
+      ?pathKey,
+      if (allowContentHash && contentHash != null)
+        documentStateContentKey(contentHash),
+    ];
+    if (keys.isEmpty) return Future.value(null);
     return _lock.synchronized(() async {
       final settings = _settings;
       if (!settings.enabled) return null;
-      try {
-        await fileSystem.initialize();
-        if (pathKey != null) {
-          final byPath = await _getFileOrNull(pathKey);
-          if (byPath != null) return _applySettings(byPath, settings);
+      await fileSystem.initialize();
+      for (final key in keys) {
+        try {
+          final state = await _getFileOrNull(key);
+          if (state != null) return _applySettings(state, settings);
+        } on NetworkException catch (e, stackTrace) {
+          // A renamed offline document can still have a cached content key.
+          talker.warning('Failed to load document state', e, stackTrace);
+        } on SyncQueueConflict catch (e, stackTrace) {
+          // An inaccessible state cache must not prevent opening the note.
+          talker.warning('Cannot open document state cache', e, stackTrace);
+          return null;
         }
-        if (allowContentHash && contentHash != null) {
-          final byContent = await _getFileOrNull(
-            documentStateContentKey(contentHash),
-          );
-          if (byContent != null) return _applySettings(byContent, settings);
-        }
-      } on NetworkException catch (e, stackTrace) {
-        // Document state is optional. A cached remote document must still open
-        // when its separate state record is unavailable offline.
-        talker.warning('Failed to load document state', e, stackTrace);
       }
       return null;
     });
@@ -93,11 +100,26 @@ class DocumentStateService(
     });
   }
 
+  Future<List<String>> _cleanupKeys() async {
+    final keys = await fileSystem.getKeys();
+    final remote = fileSystem.remoteSystem;
+    if (remote == null) return keys;
+    // Older caches can include the entire connection. Deleting a queued file
+    // would also cancel its upload, including a failed upload awaiting retry.
+    final pending = await remote.operationsStream.first;
+    return [
+      for (final path in keys.map(remote.normalizePath))
+        if (isRemoteDocumentStateKey(path) &&
+            !pending.any((op) => op.touches(path)))
+          remote.normalizeRelativePath(path),
+    ];
+  }
+
   Future<int> cleanup({String? contentHash, String? pathKey, DateTime? now}) =>
       _lock.synchronized(() async {
         final settings = _settings;
         await fileSystem.initialize();
-        final keys = await fileSystem.getKeys();
+        final keys = await _cleanupKeys();
         final protectedKeys = <String>{};
         final deletedKeys = <String>{};
         if (contentHash != null) {
@@ -155,7 +177,7 @@ class DocumentStateService(
 
   Future<int> cleanupAll() => _lock.synchronized(() async {
     await fileSystem.initialize();
-    final keys = await fileSystem.getKeys();
+    final keys = await _cleanupKeys();
     for (final key in keys) {
       await fileSystem.deleteFile(key);
     }
@@ -175,45 +197,43 @@ class DocumentStateService(
       return;
     }
 
-    final nextState = await _mergeDisabledSettings(oldKey ?? newKey, state);
-    await _writeFile(newKey, nextState);
+    final settings = _settings;
+    var nextState = state;
+    var createOnly = false;
+    if (!settings.page ||
+        !settings.camera ||
+        !settings.locks ||
+        !settings.tool ||
+        !settings.navigator ||
+        !settings.layers ||
+        !settings.areas ||
+        !settings.autoThumbnail) {
+      PersistedDocumentState? existing;
+      try {
+        if (oldKey != null && oldKey != newKey) {
+          existing = await _getFileOrNull(oldKey);
+        }
+        existing = await _getFileOrNull(newKey) ?? existing;
+      } on NetworkException catch (error) {
+        if (fileSystem.remoteSystem == null || !error.isRecoverable) rethrow;
+        // An offline cache miss says nothing about the values on the server.
+        createOnly = true;
+        if (existing == null) oldKey = null;
+      }
+      nextState = _mergeDisabledSettings(state, settings, existing);
+    }
+    await fileSystem.updateFile(newKey, nextState, createOnly: createOnly);
     if (oldKey != null && oldKey != newKey) {
       await fileSystem.deleteFile(oldKey);
     }
   }
 
-  Future<void> _writeFile(String key, PersistedDocumentState state) {
-    final remote = fileSystem.remoteSystem;
-    if (remote != null) {
-      // State keys are deterministic. The typed key filesystem checks the
-      // parent with PROPFIND before writing, which some WebDAV servers answer
-      // with a 207 that omits a missing parent. The remote writer caches the
-      // state and creates missing parents when its queued PUT runs.
-      return remote.updateFile(
-        '$key${fileSystem.config.keySuffix}',
-        fileSystem.onEncode(state),
-      );
-    }
-    return fileSystem.updateFile(key, state);
-  }
-
-  Future<PersistedDocumentState> _mergeDisabledSettings(
-    String key,
+  PersistedDocumentState _mergeDisabledSettings(
     PersistedDocumentState state,
-  ) async {
-    final settings = _settings;
-    if (settings.page &&
-        settings.camera &&
-        settings.locks &&
-        settings.tool &&
-        settings.navigator &&
-        settings.layers &&
-        settings.areas &&
-        settings.autoThumbnail) {
-      return state;
-    }
-    final existing =
-        await _getFileOrNull(key) ?? const PersistedDocumentState();
+    DocumentStatePersistenceSettings settings,
+    PersistedDocumentState? existing,
+  ) {
+    existing ??= const PersistedDocumentState();
     return state.copyWith(
       pageName: settings.page ? state.pageName : existing.pageName,
       camera: settings.camera ? state.camera : existing.camera,

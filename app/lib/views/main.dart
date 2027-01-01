@@ -648,6 +648,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
             : initialSession.layers.currentLayer,
         initialSession.layers.currentCollection,
         initialSession.layers.invisibleLayers,
+        remote,
       );
       final isImportedDocument =
           documentOpened && !(location.fileType?.isNote() ?? false);

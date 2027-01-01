@@ -328,7 +328,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final cubit = SettingsCubit(prefs);
       addTearDown(cubit.close);
-      passwordStorage.write(remote, 'saved-password');
+      await passwordStorage.write(remote, 'saved-password');
       final original = cubit.state.connections;
       final icon = Uint8List.fromList([1, 2, 3]);
 

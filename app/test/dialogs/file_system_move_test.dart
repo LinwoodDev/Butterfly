@@ -141,6 +141,22 @@ void main() {
     expect(result, isNull);
   });
 
+  testWidgets('replacing the target during upload preserves the source', (
+    tester,
+  ) async {
+    await moveToCloud(tester);
+    final settings = fileSystem.settingsCubit;
+    final target = settings.getRemote('Cloud')! as DavRemoteStorage;
+    when(() => settings.getRemote('Cloud'))
+        .thenReturn(target.copyWith(username: 'replacement'));
+    fileSystem.cloud.upload.complete();
+    await tester.pumpAndSettle();
+    expect(await fileSystem.documents.hasAsset('/parent/note.bfly'), isTrue);
+    expect(await fileSystem.cloud.loadAbsolute('/note.bfly'), [1, 2, 3]);
+    expect(result, isNull);
+    expect(find.textContaining('changed during transfer'), findsOneWidget);
+  });
+
   testWidgets(
     'moving to cloud waits for the upload before deleting the local file',
     (tester) async {

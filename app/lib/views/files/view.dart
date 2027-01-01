@@ -313,7 +313,10 @@ class FilesViewState extends State<FilesView> {
       );
       return;
     }
-    final pathKey = documentStatePathKeyOrNull(file.location);
+    final pathKey = documentStatePathKeyOrNull(
+      file.location,
+      remoteStorage: remote is RemoteStorage,
+    );
     if (pathKey != null) {
       try {
         await DocumentStateService(

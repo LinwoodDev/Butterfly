@@ -12,7 +12,6 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lw_file_system/lw_file_system.dart';
 import 'package:material_leap/material_leap.dart';
@@ -23,7 +22,6 @@ import 'package:nativeapi/nativeapi.dart' as nativeapi;
 part 'settings.freezed.dart';
 part 'settings.g.dart';
 
-const secureStorage = FlutterSecureStorage();
 const kRecentHistorySize = 5;
 const kDefaultFileName = '{date}';
 const kFallbackSecondaryStylusButton = 0x20;
@@ -1762,7 +1760,13 @@ class SettingsCubit(SharedPreferences prefs)
 
   Future<void> save() => state.save();
 
-  Future<void> addRemote(ExternalStorage storage, {required String password}) {
+  Future<void> addRemote(
+    ExternalStorage storage, {
+    required String password,
+  }) async {
+    if (storage is RemoteStorage) {
+      await passwordStorage.write(storage, password);
+    }
     emit(
       state.copyWith(
         connections: List.from(state.connections)
@@ -1770,9 +1774,6 @@ class SettingsCubit(SharedPreferences prefs)
           ..add(storage),
       ),
     );
-    if (storage is RemoteStorage) {
-      passwordStorage.write(storage, password);
-    }
     return save();
   }
 
@@ -1795,12 +1796,16 @@ class SettingsCubit(SharedPreferences prefs)
         .whereType<RemoteStorage>()
         .firstWhereOrNull((storage) => storage.identifier == identifier);
     if (remote != null) {
+      await passwordStorage.delete(remote);
       await connectionEncryptionPasswordStorage.delete(remote);
     }
     emit(
       state.copyWith(
         connections: state.connections
             .where((r) => r.identifier != identifier)
+            .toList(),
+        history: state.history
+            .where((entry) => entry.remote != identifier)
             .toList(),
         defaultRemote: state.defaultRemote == identifier
             ? ''
@@ -1814,7 +1819,6 @@ class SettingsCubit(SharedPreferences prefs)
         lastBackup: state.backupRemote == identifier ? null : state.lastBackup,
       ),
     );
-    await const FlutterSecureStorage().delete(key: 'connections/$identifier');
     return save();
   }
 

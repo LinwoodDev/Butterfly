@@ -366,7 +366,8 @@ Future<void> _reauthenticateConnection(
     return;
   }
 
-  passwordStorage.write(storage, password);
+  await passwordStorage.write(storage, password);
+  if (!context.mounted) return;
   messenger.showSnackBar(SnackBar(content: Text(localizations.saved)));
 }
 

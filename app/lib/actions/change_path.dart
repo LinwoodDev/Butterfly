@@ -8,8 +8,6 @@ import 'package:lw_sysapi/lw_sysapi.dart' show SystemFileDialogs;
 import 'package:keybinder/keybinder.dart';
 import 'package:lw_file_system/lw_file_system.dart';
 
-import '../cubits/settings.dart';
-
 class ChangePathIntent extends Intent {
   const ChangePathIntent();
 }
@@ -31,15 +29,15 @@ class ChangePathAction extends Action<ChangePathIntent> {
     final cubit = bloc.editorController;
     final location = cubit.saveCubit.state.location;
     if (location.path == '') return;
-    final settings = context.read<SettingsCubit>().state;
-    if (location.isRemote && !settings.hasRemote(location.remote)) {
-      throw StateError(
-        'Storage connection "${location.remote}" is unavailable',
+    final DocumentFileSystem fileSystem;
+    try {
+      fileSystem = context.read<ButterflyFileSystem>().buildDocumentSystem(
+        cubit.saveCubit.getRemoteStorage(),
       );
+    } on StateError {
+      cubit.onSaveFailed?.call();
+      return;
     }
-    final fileSystem = context.read<ButterflyFileSystem>().buildDocumentSystem(
-      settings.getRemote(location.remote),
-    );
     if (location.absolute) {
       final directory = await SystemFileDialogs.getDirectoryPath();
       if (directory == null) return;
@@ -47,29 +45,25 @@ class ChangePathAction extends Action<ChangePathIntent> {
         directory.replaceAll('\\', '/'),
         location.fileName,
       );
-      if (!await fileSystem.moveAbsolute(location.path, newPath)) return;
-      final moved = location.copyWith(path: newPath);
-      cubit.saveCubit.setSaveState(location: moved, isCreating: false);
-      await cubit.settingsCubit.moveAssetReferences(location, moved);
-      await bloc.save(force: true);
+      await cubit.saveCubit.changePath(bloc, location, () async {
+        if (!await fileSystem.moveAbsolute(location.path, newPath)) return null;
+        final moved = location.copyWith(path: newPath);
+        await cubit.settingsCubit.moveAssetReferences(location, moved);
+        return (moved, null);
+      });
       return;
     }
     var asset = await fileSystem.getAsset(location.path);
     if (asset == null) return;
     if (context.mounted) {
-      var newLocations = await showDialog<List<AssetLocation>>(
+      await showDialog<List<AssetLocation>>(
         context: context,
         builder: (context) => FileSystemAssetMoveDialog(
-          assets: [asset.location],
+          assets: [location],
           fileSystem: fileSystem,
+          openDocument: bloc,
         ),
       );
-      if (newLocations == null) return;
-      cubit.saveCubit.setSaveState(
-        location: newLocations.first,
-        isCreating: false,
-      );
-      bloc.save();
     }
   }
 }

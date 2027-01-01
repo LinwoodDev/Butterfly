@@ -302,10 +302,12 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     String? currentLayer,
     String? currentCollection,
     Set<String>? invisibleLayers,
+    ExternalStorage? storage,
   ]) {
     final resolvedAssetService = assetService ?? AssetService();
     editorController.saveCubit.setSaveState(
       location: location,
+      storage: storage,
       absolute: absolute,
     );
     return DocumentBloc._(
@@ -2010,7 +2012,13 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       var data = current.data;
       final password = event.password;
       data = data.changePassword(password);
-      _saveState(emit, state: current.copyWith(data: data));
+      _saveState(
+        emit,
+        state: current.copyWith(
+          data: data,
+          passwordRevision: editorController.saveCubit.passwordRevision,
+        ),
+      );
     });
     on<DocumentRebuilt>((event, emit) {
       var state = this.state;

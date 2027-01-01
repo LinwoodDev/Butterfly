@@ -12,17 +12,17 @@ extension ConnectionEncryptionStorageExtension on ExternalStorage {
 }
 
 class ConnectionEncryptionPasswordStorage {
-  final FlutterSecureStorage secureStorage;
+  final SecureStoragePasswordStorage _storage;
   final Map<String, String> _passwords = {};
 
   ConnectionEncryptionPasswordStorage({
-    this.secureStorage = const FlutterSecureStorage(),
-  });
+    FlutterSecureStorage secureStorage = const FlutterSecureStorage(),
+  }) : _storage = SecureStoragePasswordStorage(
+         secureStorage: secureStorage,
+         namespace: 'connection-encryption',
+       );
 
-  String _key(RemoteStorage storage) =>
-      'connection-encryption ${storage.encodeIdentifier()}';
-
-  String? read(RemoteStorage storage) => _passwords[storage.identifier];
+  String? read(RemoteStorage storage) => _passwords[storage.connectionKey];
 
   Future<void> preload(Iterable<ExternalStorage> storages) async {
     final encryptedStorages = storages.whereType<RemoteStorage>().where(
@@ -30,21 +30,22 @@ class ConnectionEncryptionPasswordStorage {
     );
     await Future.wait(
       encryptedStorages.map((storage) async {
-        final password = await secureStorage.read(key: _key(storage));
-        if (password != null) _passwords[storage.identifier] = password;
+        await _storage.migrate(storage);
+        final password = await _storage.read(storage);
+        if (password != null) _passwords[storage.connectionKey] = password;
       }),
     );
   }
 
   Future<void> write(RemoteStorage storage, String password) async {
     if (password.isEmpty) return delete(storage);
-    _passwords[storage.identifier] = password;
-    await secureStorage.write(key: _key(storage), value: password);
+    await _storage.write(storage, password);
+    _passwords[storage.connectionKey] = password;
   }
 
   Future<void> delete(RemoteStorage storage) async {
-    _passwords.remove(storage.identifier);
-    await secureStorage.delete(key: _key(storage));
+    await _storage.delete(storage);
+    _passwords.remove(storage.connectionKey);
   }
 }
 

@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class EditorSessionCubit({
-  required final DocumentStateService service,
+  required var DocumentStateService _service,
   required final TransformCubit _transformCubit,
   required PersistedDocumentState initialState,
   String? pathKey,
@@ -32,6 +32,7 @@ class EditorSessionCubit({
     PersistedDocumentState state,
     bool persistentChanged,
     PersistedDocumentState? previousState,
+    DocumentStateService previousService,
   })?
   _pendingSave;
   var _dirty = false;
@@ -148,7 +149,7 @@ class EditorSessionCubit({
     _dirty = true;
   }
 
-  PersistedCameraState cameraForPage(String pageName) => service.persistCamera
+  PersistedCameraState cameraForPage(String pageName) => _service.persistCamera
       ? state.pageCameras[pageName] ?? const PersistedCameraState()
       : const PersistedCameraState();
 
@@ -161,7 +162,7 @@ class EditorSessionCubit({
       state.copyWith(
         pageName: pageName,
         layers: layers.copyWith(
-          currentLayer: service.persistLayers
+          currentLayer: _service.persistLayers
               ? layers.pageLayers[pageName] ?? ''
               : '',
         ),
@@ -278,6 +279,27 @@ class EditorSessionCubit({
     });
   }
 
+  void changeLocation({
+    String? pathKey,
+    String? contentHash,
+    DocumentStateService? destination,
+    bool duplicate = false,
+  }) {
+    final next = state.copyWith(
+      pathKey: pathKey,
+      contentHash: contentHash ?? state.contentHash,
+    );
+    _pendingSave = (
+      state: next,
+      previousState: duplicate ? null : state,
+      previousService: _service,
+      persistentChanged: true,
+    );
+    _service = destination ?? _service;
+    _dirty = true;
+    emit(next);
+  }
+
   Future<void> saveNow({String? pathKey, String? contentHash}) async {
     _onTransformChanged(_transformCubit.state);
     final persistentChanged = _dirty;
@@ -296,12 +318,14 @@ class EditorSessionCubit({
       contentHash: contentHash ?? state.contentHash,
       updatedAt: DateTime.now().toUtc(),
     );
-    final previousState = _pendingSave?.previousState ?? state;
+    final pending = _pendingSave;
+    final previousState = pending == null ? state : pending.previousState;
     _dirty = false;
     emit(next);
     _pendingSave = (
       state: next,
       previousState: previousState,
+      previousService: pending?.previousService ?? _service,
       persistentChanged:
           persistentChanged || (_pendingSave?.persistentChanged ?? false),
     );
@@ -314,26 +338,40 @@ class EditorSessionCubit({
       while (_pendingSave != null) {
         final pending = _pendingSave!;
         final next = pending.state;
-        final previousState = pending.previousState;
+        final destination = _service;
+        final moved = !destination.sharesStorageWith(pending.previousService);
+        final previous = pending.previousState;
+        final previousHash = previous?.contentHash;
+        final previousKey = previousHash == null
+            ? null
+            : documentStateContentKey(previousHash);
         _pendingSave = null;
 
         try {
-          await service.save(
+          await destination.save(
             next,
             contentKey: next.contentHash == null
                 ? null
                 : documentStateContentKey(next.contentHash!),
             pathKey: next.pathKey,
-            previousContentKey: previousState?.contentHash == null
-                ? null
-                : documentStateContentKey(previousState!.contentHash!),
-            previousPathKey: previousState?.pathKey,
+            previousContentKey: moved ? null : previousKey,
+            previousPathKey: moved ? null : previous?.pathKey,
             persistentChanged: pending.persistentChanged,
           );
+          // Old keys belong to the source even when both servers use the
+          // same relative path. A copy has no source records to remove.
+          if (moved && previous != null) {
+            await pending.previousService.save(
+              previous,
+              previousContentKey: previousKey,
+              previousPathKey: previous.pathKey,
+              persistentChanged: true,
+            );
+          }
         } catch (e, stackTrace) {
           // Retain the original keys for a retry, even if another edit or
           // rename arrived during the failed write. saveNow uses the latest state.
-          _pendingSave = pending;
+          if (_service == destination) _pendingSave = pending;
           _dirty = true;
           debugPrintStack(
             label: 'Error saving document state',

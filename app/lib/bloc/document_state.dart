@@ -115,6 +115,7 @@ abstract class DocumentLoaded extends DocumentState {
 
 class DocumentLoadSuccess extends DocumentLoaded {
   final StorageType storageType;
+  final int passwordRevision;
   @override
   final String currentCollection;
   final String currentAreaName;
@@ -133,6 +134,7 @@ class DocumentLoadSuccess extends DocumentLoaded {
     super.info,
     super.absolute = false,
     this.storageType = .local,
+    this.passwordRevision = 0,
     String? currentAreaName,
     this.currentCollection = '',
     String? currentLayer,
@@ -155,6 +157,7 @@ class DocumentLoadSuccess extends DocumentLoaded {
 
   DocumentLoadSuccess copyWith({
     NoteData? data,
+    int? passwordRevision,
     DocumentPage? page,
     String? pageName,
     FileMetadata? metadata,
@@ -166,6 +169,7 @@ class DocumentLoadSuccess extends DocumentLoaded {
     Set<String>? invisibleLayers,
   }) => DocumentLoadSuccess(
     data ?? this.data,
+    passwordRevision: passwordRevision ?? this.passwordRevision,
     assetService: assetService,
     page: page ?? this.page,
     pageName: pageName ?? this.pageName,

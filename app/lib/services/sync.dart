@@ -742,9 +742,15 @@ class SyncService(
     return sync;
   }
 
-  void _removeSync(String remote) {
+  void _removeSync(String remote, [RemoteStorage? replacement]) {
     final sync = _syncs.remove(remote);
-    sync?.dispose();
+    if (sync == null) return;
+    // Let the current request finish, but stop the previous account's retries.
+    if (documentConnectionKey(sync.storage) !=
+        documentConnectionKey(replacement)) {
+      sync.setOnlineStatus(false);
+    }
+    sync.dispose();
   }
 
   /// Sync all remotes
@@ -793,7 +799,7 @@ class SyncService(
     for (final storage in settings.connections.whereType<RemoteStorage>()) {
       final sync = _syncs[storage.identifier];
       if (sync != null && _shouldRecreateSync(sync.storage, storage)) {
-        _removeSync(storage.identifier);
+        _removeSync(storage.identifier, storage);
         _createSync(storage.identifier, autoSync: false);
       }
     }

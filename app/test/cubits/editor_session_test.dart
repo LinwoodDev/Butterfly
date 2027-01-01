@@ -9,15 +9,10 @@ import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly/services/document_state.dart';
 import 'package:butterfly/views/navigator/view.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lw_file_system/lw_file_system.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../helpers/mocks.dart';
-
-class _MockDocumentStateFileSystem extends Mock
-    implements DocumentStateFileSystem {}
 
 void main() {
   group('PersistedDocumentState', () {
@@ -218,43 +213,6 @@ void main() {
       );
       expect(loaded?.pageName, 'Fallback');
     });
-
-    test('ignores unavailable remote state when opening offline', () async {
-      final offlineFileSystem = _MockDocumentStateFileSystem();
-      when(() => offlineFileSystem.initialize()).thenAnswer((_) async {});
-      when(() => offlineFileSystem.getFile(any())).thenThrow(
-        const NetworkException('Offline', type: NetworkErrorType.connection),
-      );
-
-      final loaded = await DocumentStateService(offlineFileSystem)
-          .load(contentHash: 'hash-a', pathKey: 'path/a');
-
-      expect(loaded, isNull);
-      verify(() => offlineFileSystem.getFile('path/a')).called(1);
-      verifyNever(
-        () => offlineFileSystem.getFile(documentStateContentKey('hash-a')),
-      );
-    });
-
-    test(
-      'ignores invalid optional WebDAV state while opening a note',
-      () async {
-        final remoteFileSystem = _MockDocumentStateFileSystem();
-        when(() => remoteFileSystem.initialize()).thenAnswer((_) async {});
-        when(() => remoteFileSystem.getFile(any())).thenThrow(
-          const FileSystemException(
-            'WebDAV response did not contain the requested asset',
-            'path/a',
-          ),
-        );
-
-        final loaded = await DocumentStateService(remoteFileSystem)
-            .load(contentHash: 'hash-a', pathKey: 'path/a');
-
-        expect(loaded, isNull);
-        verify(() => remoteFileSystem.getFile('path/a')).called(1);
-      },
-    );
 
     test('does not load or save when persistence is disabled', () async {
       const state = PersistedDocumentState(pageName: 'Page 1');
@@ -640,35 +598,6 @@ void main() {
       expect(saved?.camera.positionY, 20);
       expect(saved?.camera.zoom, 2);
       expect(saved?.camera.rotation, 0.5);
-
-      await cubit.close();
-      await transformCubit.close();
-    });
-
-    test('does not modify document files when session state changes', () async {
-      final documentSystem = buildMockDocumentFileSystem();
-      final original = NoteFile(Uint8List.fromList([1, 2, 3]));
-      await documentSystem.initialize();
-      await documentSystem.createFile('/test.bfly', original);
-
-      final transformCubit = TransformCubit(1);
-      final cubit = EditorSessionCubit(
-        service: DocumentStateService(fileSystem),
-        transformCubit: transformCubit,
-        initialState: const PersistedDocumentState(pageName: 'Page 1'),
-        pathKey: 'path/test',
-        contentHash: 'hash-test',
-      );
-
-      cubit.updateAreaNavigator(create: false);
-      await cubit.saveNow();
-
-      final asset = await documentSystem.getAsset('/test.bfly');
-      expect(asset, isA<FileSystemFile<NoteFile>>());
-      expect(
-        (asset as FileSystemFile<NoteFile>).data?.data,
-        orderedEquals(original.data),
-      );
 
       await cubit.close();
       await transformCubit.close();

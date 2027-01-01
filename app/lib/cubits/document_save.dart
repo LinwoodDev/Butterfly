@@ -24,6 +24,32 @@ class DocumentSaveCubit(
   this : super(initial);
 
   final savingLock = Lock();
+  String? _connectionKey;
+  String? _createdPassword;
+  int _passwordRevision = 0;
+  int get passwordRevision => _passwordRevision;
+
+  // A file can acquire a password when created on another connection.
+  // Undo must keep it until an explicit password edit for this file.
+  String? _filePassword(DocumentState document) {
+    final current = document is DocumentPresentationState
+        ? document.oldState
+        : document;
+    return current is DocumentLoadSuccess &&
+            current.passwordRevision < _passwordRevision
+        ? _createdPassword
+        : null;
+  }
+
+  bool isEncrypted(DocumentState document) =>
+      document.data?.isEncrypted == true || _filePassword(document) != null;
+
+  void _adoptPassword(String? password) {
+    if (password == null) return;
+    _createdPassword = password;
+    _passwordRevision++;
+  }
+
   DateTime? _lastSavedUpdate;
   bool _canvasInputActive = false;
   Timer? _autosaveTimer;
@@ -95,27 +121,116 @@ class DocumentSaveCubit(
 
   void setSaveState({
     AssetLocation? location,
+    ExternalStorage? storage,
     SaveState? saved,
     bool absolute = false,
     bool? isCreating,
     bool keepRead = false,
-  }) => emit(
-    state.copyWith(
-      location: location ?? state.location,
-      isCreating: isCreating ?? state.isCreating,
-      saved: (absolute || (keepRead && state.saved == SaveState.absoluteRead))
-          ? SaveState.absoluteRead
-          : saved ?? state.saved,
-    ),
-  );
+  }) {
+    if (location != null && location.remote != state.location.remote) {
+      _connectionKey = documentConnectionKey(
+        storage ?? settingsCubit.getRemote(location.remote),
+      );
+    }
+    emit(
+      state.copyWith(
+        location: location ?? state.location,
+        isCreating: isCreating ?? state.isCreating,
+        saved: (absolute || (keepRead && state.saved == SaveState.absoluteRead))
+            ? SaveState.absoluteRead
+            : saved ?? state.saved,
+      ),
+    );
+  }
 
   void _setDelayed(bool delayed) =>
       emit(state.copyWith(isSaveDelayed: delayed));
 
   void changeFullScreen(bool value) => emit(state.copyWith(fullScreen: value));
 
-  ExternalStorage? getRemoteStorage() =>
-      settingsCubit.getRemote(state.location.remote);
+  ExternalStorage? getRemoteStorage() {
+    final location = state.location;
+    final storage = settingsCubit.getRemote(location.remote);
+    if (location.isRemote &&
+        (storage == null || documentConnectionKey(storage) != _connectionKey)) {
+      throw StateError(
+        'Storage connection "${location.remote}" is unavailable',
+      );
+    }
+    return storage;
+  }
+
+  String? _commitLocation(
+    DocumentBloc bloc,
+    EditorSessionCubit? session,
+    AssetLocation current,
+    ExternalStorage? storage, {
+    bool duplicate = false,
+    String? contentHash,
+    bool? isCreating,
+  }) {
+    final pathKey = documentStatePathKeyOrNull(
+      current,
+      remoteStorage: storage is RemoteStorage,
+    );
+    if (current != state.location) {
+      session?.changeLocation(
+        pathKey: pathKey,
+        contentHash: contentHash,
+        duplicate: duplicate,
+        destination: state.location.remote == current.remote
+            ? null
+            : DocumentStateService(
+                bloc.state.fileSystem.buildDocumentStateSystem(storage),
+                settingsProvider: () =>
+                    settingsCubit.state.documentStatePersistence,
+              ),
+      );
+    }
+    setSaveState(location: current, isCreating: isCreating, storage: storage);
+    return pathKey;
+  }
+
+  Future<void> changePath(
+    DocumentBloc bloc,
+    AssetLocation source,
+    Future<(AssetLocation, NoteFile?)?> Function() transfer, {
+    bool duplicate = false,
+    ExternalStorage? destination,
+  }) async {
+    final moved = await savingLock.synchronized(() async {
+      if (isClosed || source != state.location) {
+        throw StateError('The open document has changed');
+      }
+      final session = bloc.editorController.editorSessionCubit;
+      await session?.saveNow();
+      getRemoteStorage();
+      final remote = destination?.identifier ?? '';
+      if (documentConnectionKey(settingsCubit.getRemote(remote)) !=
+          documentConnectionKey(destination)) {
+        throw StateError('Storage connection "$remote" is unavailable');
+      }
+      final password = readConnectionEncryptionPassword(destination);
+      final result = await transfer();
+      if (result == null || isClosed) return false;
+      final (target, file) = result;
+      if (target.remote != remote) {
+        throw StateError('Unexpected transfer destination');
+      }
+      if (file != null && file.isEncrypted()) _adoptPassword(password);
+      _commitLocation(
+        bloc,
+        session,
+        target,
+        destination,
+        duplicate: duplicate,
+        isCreating: false,
+        contentHash: file == null ? null : documentStateContentHash(file.data),
+      );
+      return true;
+    });
+    if (moved) await bloc.save();
+  }
 
   bool hasAutosave(NetworkingService networkingService) =>
       settingsCubit.state.autosave &&
@@ -152,6 +267,7 @@ class DocumentSaveCubit(
 
     if (isClosed) return location ?? state.location;
     if (!needsDocumentWrite()) {
+      getRemoteStorage();
       await editorSessionCubit?.saveNow();
       return state.location;
     }
@@ -169,7 +285,9 @@ class DocumentSaveCubit(
       final previousLocation = state.location;
       final absolute = state.absolute;
       final wasReadOnly = state.saved == SaveState.absoluteRead;
-      final storage = settingsCubit.getRemote(current.remote);
+      final storage = current.remote == previousLocation.remote
+          ? getRemoteStorage()
+          : settingsCubit.getRemote(current.remote);
       if (current.isRemote && storage == null) {
         throw StateError(
           'Storage connection "${current.remote}" is unavailable',
@@ -223,10 +341,19 @@ class DocumentSaveCubit(
                 ),
               )
             : current;
+        final inheritedPassword = _filePassword(blocState);
+        String? addedPassword;
+        if (!currentData.isEncrypted && inheritedPassword != null) {
+          currentData = currentData.changePassword(inheritedPassword);
+        } else if (create && !currentData.isEncrypted) {
+          currentData = addConnectionPasswordToNoteData(storage, currentData);
+          addedPassword = currentData.password;
+        }
         late Digest digest;
         final bytes = _exportNoteStream(
           currentData,
-          text: destination.fileType == .textNote,
+          text:
+              destination.fileType == .textNote && currentData.password == null,
           onDigest: (value) => digest = value,
         );
         final saved = await fileSystem.saveFileStream(
@@ -238,13 +365,17 @@ class DocumentSaveCubit(
         documentWritten = true;
         _lastSavedUpdate = currentData.getMetadata()?.updatedAt;
         if (isClosed) return current;
-        setSaveState(location: current);
+        _adoptPassword(addedPassword);
+        final pathKey = _commitLocation(
+          bloc,
+          editorSessionCubit,
+          current,
+          storage,
+          duplicate: previousLocation.remote != current.remote,
+        );
         settingsCubit.addRecentHistory(current);
         await editorSessionCubit?.saveNow(
-          pathKey: documentStatePathKeyOrNull(
-            current,
-            remoteStorage: storage is RemoteStorage,
-          ),
+          pathKey: pathKey,
           contentHash: digest.toString(),
         );
         if (isClosed) {

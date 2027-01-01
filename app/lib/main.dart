@@ -47,9 +47,12 @@ Future<void> main([List<String> args = const []]) async {
 
   final prefs = await SharedPreferences.getInstance();
   final settingsCubit = SettingsCubit(prefs);
-  await connectionEncryptionPasswordStorage.preload(
-    settingsCubit.state.connections,
-  );
+  try {
+    await loadConnectionPasswords(settingsCubit.state.connections);
+  } catch (error, stackTrace) {
+    // A locked system keyring must not prevent opening local notebooks.
+    talker.error('Could not load connection credentials', error, stackTrace);
+  }
   await setup(nativeTitleBar: settingsCubit.state.nativeTitleBar);
   var initialLocation = '/';
   final argParser = ArgParser();
