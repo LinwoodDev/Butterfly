@@ -591,6 +591,9 @@
   "invertSelection": "Обратить выделение",
   "errorWhileImporting": "Ошибка при импорте",
   "errorWhileImportingContent": "Произошла ошибка при импорте файла",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Не удалось найти заметку «{path}».",
   "@noteNotFound": {
     "placeholders": {
