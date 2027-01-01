@@ -591,6 +591,9 @@
   "invertSelection": "Seçimi tersine çevir",
   "errorWhileImporting": "İçeri aktarılırken hata oluştu",
   "errorWhileImportingContent": "Dosya içeri aktarırken bir hata oluştu",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "“{path}” notu bulunamadı.",
   "@noteNotFound": {
     "placeholders": {
