@@ -591,6 +591,9 @@
   "invertSelection": "Käännä valinta",
   "errorWhileImporting": "Virhe tuotaessa",
   "errorWhileImportingContent": "Tiedoston tuonnin yhteydessä tapahtui virhe",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Muistiinpanoa ”{path}” ei löytynyt.",
   "@noteNotFound": {
     "placeholders": {
