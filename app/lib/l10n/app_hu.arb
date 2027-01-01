@@ -591,6 +591,9 @@
   "invertSelection": "Kijelölés megfordítása",
   "errorWhileImporting": "Hiba az importálás során",
   "errorWhileImportingContent": "Hiba történt a fájl importálása közben",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "A(z) „{path}” jegyzet nem található.",
   "@noteNotFound": {
     "placeholders": {
