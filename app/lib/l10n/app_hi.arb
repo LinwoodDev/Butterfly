@@ -591,6 +591,9 @@
   "invertSelection": "चयन को उलट दें",
   "errorWhileImporting": "आयात करते समय त्रुटि",
   "errorWhileImportingContent": "फ़ाइल आयात करते समय एक त्रुटि हुई",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "“{path}” नोट नहीं मिला।",
   "@noteNotFound": {
     "placeholders": {
