@@ -591,6 +591,9 @@
   "invertSelection": "Đảo ngược lựa chọn",
   "errorWhileImporting": "Lỗi khi nhập",
   "errorWhileImportingContent": "Đã xảy ra lỗi khi nhập tệp tin",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Không tìm thấy ghi chú “{path}”.",
   "@noteNotFound": {
     "placeholders": {
