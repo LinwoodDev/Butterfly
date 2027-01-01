@@ -591,6 +591,9 @@
   "invertSelection": "Invertir selección",
   "errorWhileImporting": "Error al importar",
   "errorWhileImportingContent": "Se ha producido un error al importar el archivo",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "No se encontró la nota «{path}».",
   "@noteNotFound": {
     "placeholders": {
