@@ -591,6 +591,9 @@
   "invertSelection": "Balik pilihan",
   "errorWhileImporting": "Kesalahan saat mengimpor",
   "errorWhileImportingContent": "Terjadi kesalahan saat mengimpor berkas",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Catatan “{path}” tidak ditemukan.",
   "@noteNotFound": {
     "placeholders": {
