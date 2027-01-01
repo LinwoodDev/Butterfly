@@ -591,6 +591,9 @@
   "invertSelection": "הפוך בחירה",
   "errorWhileImporting": "שגיאה במהלך הייבוא",
   "errorWhileImportingContent": "אירעה שגיאה במהלך ייבוא הקובץ",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "הפתק „{path}” לא נמצא.",
   "@noteNotFound": {
     "placeholders": {
