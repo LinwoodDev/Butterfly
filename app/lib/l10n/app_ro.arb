@@ -591,6 +591,9 @@
   "invertSelection": "Inversează selecția",
   "errorWhileImporting": "Eroare la importare",
   "errorWhileImportingContent": "A apărut o eroare la importarea fișierului",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Nu s-a găsit nota „{path}”.",
   "@noteNotFound": {
     "placeholders": {
