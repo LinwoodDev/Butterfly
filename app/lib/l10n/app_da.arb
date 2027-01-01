@@ -591,6 +591,9 @@
   "invertSelection": "Invertér valg",
   "errorWhileImporting": "Fejl under import",
   "errorWhileImportingContent": "Der opstod en fejl under import af filen",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Kunne ikke finde noten »{path}«.",
   "@noteNotFound": {
     "placeholders": {
