@@ -591,6 +591,9 @@
   "invertSelection": "Selectie omkeren",
   "errorWhileImporting": "Fout tijdens importeren",
   "errorWhileImportingContent": "Er is een fout opgetreden tijdens het importeren van het bestand",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Kan de notitie ‘{path}’ niet vinden.",
   "@noteNotFound": {
     "placeholders": {
