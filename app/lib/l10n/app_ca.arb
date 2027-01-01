@@ -591,6 +591,9 @@
   "invertSelection": "Inverteix la selecció",
   "errorWhileImporting": "Error en importar",
   "errorWhileImportingContent": "Ha ocorregut un error en importar el fitxer",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "No s’ha trobat la nota «{path}».",
   "@noteNotFound": {
     "placeholders": {
