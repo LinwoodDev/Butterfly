@@ -591,6 +591,9 @@
   "invertSelection": "選択を反転",
   "errorWhileImporting": "インポート中のエラー",
   "errorWhileImportingContent": "ファイルのインポート中にエラーが発生しました",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "ノート「{path}」が見つかりません。",
   "@noteNotFound": {
     "placeholders": {
