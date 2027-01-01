@@ -591,6 +591,9 @@
   "invertSelection": "Obrni izbor",
   "errorWhileImporting": "Greška prilikom uvoza",
   "errorWhileImportingContent": "Došlo je do greške prilikom uvoza datoteke",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Beleška „{path}“ nije pronađena.",
   "@noteNotFound": {
     "placeholders": {
