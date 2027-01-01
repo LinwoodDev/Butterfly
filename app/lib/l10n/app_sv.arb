@@ -591,6 +591,9 @@
   "invertSelection": "Invertera markering",
   "errorWhileImporting": "Fel vid import",
   "errorWhileImportingContent": "Ett fel inträffade när filen skulle importeras",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Det gick inte att hitta anteckningen ”{path}”.",
   "@noteNotFound": {
     "placeholders": {
