@@ -591,6 +591,9 @@
   "invertSelection": "Obrátit výběr",
   "errorWhileImporting": "Chyba při importovaní",
   "errorWhileImportingContent": "Při nahrávaní souboru došlo k chybě",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Poznámka „{path}“ nebyla nalezena.",
   "@noteNotFound": {
     "placeholders": {
