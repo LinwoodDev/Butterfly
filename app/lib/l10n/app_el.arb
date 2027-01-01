@@ -591,6 +591,9 @@
   "invertSelection": "Αντιστροφή επιλογής",
   "errorWhileImporting": "Σφάλμα κατά την εισαγωγή",
   "errorWhileImportingContent": "Παρουσιάστηκε σφάλμα κατά την εισαγωγή του αρχείου",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Δεν βρέθηκε η σημείωση «{path}».",
   "@noteNotFound": {
     "placeholders": {
