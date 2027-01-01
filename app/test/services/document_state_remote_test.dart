@@ -39,8 +39,10 @@ void main() {
 
   String entry(String path) {
     final value = tree[path];
-    return '''<d:response><d:href>$path</d:href><d:propstat><d:prop>
+    final href = path.split('/').map(Uri.encodeComponent).join('/');
+    return '''<d:response><d:href>$href</d:href><d:propstat><d:prop>
     <d:resourcetype>${value == null ? '<d:collection/>' : ''}</d:resourcetype>
+    ${tags[path] == null ? '' : '<d:getetag>${tags[path]}</d:getetag>'}
     ${value == null ? '' : '<d:getlastmodified>Wed, 01 Jan 2025 00:00:00 GMT</d:getlastmodified>'}
     <d:getcontentlength>${value?.length ?? 0}</d:getcontentlength>
     </d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>''';
@@ -97,7 +99,11 @@ void main() {
         } else {
           response.statusCode = tree.containsKey(parent) ? 201 : 404;
         }
-        if (response.statusCode == 201) tree[path] = content;
+        if (response.statusCode == 201) {
+          tree[path] = content;
+          tags[path] = '"revision-${log.length}"';
+          response.headers.set(HttpHeaders.etagHeader, tags[path]!);
+        }
       default:
         response.statusCode = 405;
     }
@@ -228,6 +234,37 @@ void main() {
       },
     );
   }
+
+  test('Nextcloud syncs escaped note names and padded state keys', () async {
+    tree['$base/Documents/R&D.bfly'] = 'remote note';
+    final sync = open(() => RemoteSync(files, storage));
+    addTearDown(sync.dispose);
+    final docs = sync.documentSystem.remoteSystem!;
+    for (final fs in [
+      docs,
+      sync.templateSystem.remoteSystem!,
+      sync.packSystem.remoteSystem!,
+    ]) {
+      addTearDown(() => fs.client.close(force: true));
+    }
+    expect(pathKey, endsWith('='));
+    const saved = PersistedDocumentState(pageName: 'Page 1');
+    await DocumentStateService(stateSystem)
+        .save(saved, pathKey: pathKey, persistentChanged: true);
+    await sync.sync();
+    expect(sync.status, SyncStatus.synced, reason: sync.state.lastError);
+    expect(tree['$base/DocumentStates/$pathKey'], jsonEncode(saved));
+    final note = File(await docs.getAbsolutePath('/R&D.bfly'));
+    expect(await note.readAsString(), 'remote note');
+
+    tree['$base/Documents/A+B.bfly'] = 'another note';
+    log.clear();
+    await sync.sync();
+    expect(sync.status, SyncStatus.synced, reason: sync.state.lastError);
+    final added = File(await docs.getAbsolutePath('/A+B.bfly'));
+    expect(await added.readAsString(), 'another note');
+    expect(log.where((line) => line.startsWith('PUT ')), isEmpty);
+  });
 
   test('a fresh full sync keeps each category in its own cache', () async {
     final sync = open(() => RemoteSync(files, storage));
