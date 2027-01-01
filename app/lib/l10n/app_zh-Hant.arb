@@ -591,6 +591,9 @@
   "invertSelection": "反向選取",
   "errorWhileImporting": "匯入時發生錯誤",
   "errorWhileImportingContent": "匯入檔案時發生錯誤",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "找不到筆記「{path}」。",
   "@noteNotFound": {
     "placeholders": {
