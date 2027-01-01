@@ -591,6 +591,9 @@
   "invertSelection": "ଚୟନ ବିପରୀତ",
   "errorWhileImporting": "ଆମଦାନି ସମୟରେ ତ୍ରୁଟି",
   "errorWhileImportingContent": "ଫାଇଲ୍ ଆମଦାନି ସମୟରେ ତ୍ରୁଟି ଘଟିଛି।",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "“{path}” ଟିପ୍ପଣୀ ମିଳିଲା ନାହିଁ।",
   "@noteNotFound": {
     "placeholders": {
