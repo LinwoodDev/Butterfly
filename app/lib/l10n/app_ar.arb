@@ -591,6 +591,9 @@
   "invertSelection": "إعكس التحديد",
   "errorWhileImporting": "حدث خطأ أثناء الاستيراد",
   "errorWhileImportingContent": "حدث خطأ أثناء استيراد الملف",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "تعذر العثور على الملاحظة «{path}».",
   "@noteNotFound": {
     "placeholders": {
