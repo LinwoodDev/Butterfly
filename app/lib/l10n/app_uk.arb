@@ -591,6 +591,9 @@
   "invertSelection": "Інвертувати виділення",
   "errorWhileImporting": "Помилка при імпорті",
   "errorWhileImportingContent": "Помилка при імпорті файлу",
+  "noteSaveFailed": "Could not save your changes. Try again before closing the note.",
+  "noteCreationFailed": "Could not create the note.",
+  "assetRenameFailed": "Could not rename the file or folder.",
   "noteNotFound": "Не вдалося знайти нотатку «{path}».",
   "@noteNotFound": {
     "placeholders": {
