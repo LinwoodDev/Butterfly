@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 import 'dart:ui';
 
@@ -26,6 +27,7 @@ class MockDocumentBloc extends Mock implements DocumentBloc {}
 void main() {
   setUpAll(() {
     registerFallbackValue(Rect.zero);
+    registerFallbackValue(Offset.zero);
     registerFallbackValue(ElementsCreated([]));
   });
 
@@ -70,6 +72,27 @@ void main() {
     });
 
     tearDown(() => toolCubit.close());
+
+    test('Shift and a fixed width create a serializable square table', () {
+      handler = TableHandler(TableTool(constrainedWidth: 100));
+      when(() => context.getToolState())
+          .thenReturn(ToolRuntimeState(handler: handler));
+      when(() => context.viewportSize).thenReturn(const Size(800, 600));
+      when(() => bloc.isInBounds(any())).thenReturn(true);
+      when(() => context.isShiftPressed).thenReturn(true);
+      when(() => context.isAltPressed).thenReturn(false);
+      handler.onScaleStart(
+        ScaleStartDetails(localFocalPoint: const Offset(400, 300)),
+        context,
+      );
+      handler.onScaleUpdate(
+        ScaleUpdateDetails(localFocalPoint: const Offset(425, 360)),
+        context,
+      );
+      final element = handler.getTransformed(controller).single as TableElement;
+      expect(jsonEncode(element), isNotEmpty);
+      expect(element.secondPosition, const Point(500, 400));
+    });
 
     List<TableTargetIndicatorRenderer> selection() => handler
         .createForegrounds(

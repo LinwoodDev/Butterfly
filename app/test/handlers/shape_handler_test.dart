@@ -1,14 +1,23 @@
+import 'dart:convert';
 import 'dart:math';
 import 'dart:ui';
 
+import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/handlers/handler.dart';
 import 'package:butterfly_api/butterfly_api.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockEditorController extends Mock implements EditorController {}
+
+class _Context extends Mock implements EventContext {}
+
+class _Bloc extends Mock implements DocumentBloc {}
+
+class _ToolCubit extends Mock implements ToolCubit {}
 
 void main() {
   late MockEditorController cubit;
@@ -19,6 +28,58 @@ void main() {
     when(() => cubit.transformCubit).thenReturn(camera);
     addTearDown(camera.close);
   });
+
+  setUpAll(() => registerFallbackValue(Offset.zero));
+
+  for (final (width, height, ratio, expected) in const [
+    (100.0, 0.0, 0.0, Point(110.0, 120.0)),
+    (0.0, 100.0, 0.0, Point(110.0, 120.0)),
+    (0.0, 0.0, 3.0, Point(100.0, 50.0)),
+    (0.0, 0.0, 0.5, Point(70.0, 140.0)),
+    (100.0, 0.0, 2.0, Point(110.0, 70.0)),
+    (0.0, 100.0, 2.0, Point(210.0, 120.0)),
+  ]) {
+    test(
+      'constrained size ($width, $height) with ratio $ratio serializes at the expected dimensions',
+      () {
+        final handler = ShapeHandler(
+          ShapeTool(
+            constrainedWidth: width,
+            constrainedHeight: height,
+            constrainedAspectRatio: ratio,
+            constrain: ratio == 0,
+          ),
+        );
+        final context = _Context();
+        final bloc = _Bloc();
+        final tools = _ToolCubit();
+        when(() => context.getEditorController()).thenReturn(cubit);
+        when(() => cubit.toolCubit).thenReturn(tools);
+        when(() => tools.refreshToolbar(bloc)).thenAnswer((_) async {});
+        when(() => context.getCameraTransform())
+            .thenReturn(const CameraTransform());
+        when(() => context.getToolState())
+            .thenReturn(ToolRuntimeState(handler: handler));
+        when(() => context.viewportSize).thenReturn(const Size(800, 600));
+        when(() => context.getDocumentBloc()).thenReturn(bloc);
+        when(() => bloc.isInBounds(any())).thenReturn(true);
+        when(() => context.isShiftPressed).thenReturn(false);
+        when(() => context.isAltPressed).thenReturn(false);
+        when(() => context.refreshForegrounds()).thenAnswer((_) async {});
+        handler.onScaleStart(
+          ScaleStartDetails(localFocalPoint: const Offset(10, 20)),
+          context,
+        );
+        handler.onScaleUpdate(
+          ScaleUpdateDetails(localFocalPoint: const Offset(70, 50)),
+          context,
+        );
+        final element = handler.getTransformed(cubit).single as ShapeElement;
+        expect(jsonEncode(element), isNotEmpty);
+        expect(element.secondPosition, expected);
+      },
+    );
+  }
 
   test('snaps line endpoints to 45 degree increments', () {
     const start = Offset(10, 20);

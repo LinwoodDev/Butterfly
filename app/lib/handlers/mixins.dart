@@ -166,32 +166,20 @@ abstract class PastingHandler<T> extends Handler<T> {
     var width = (right - left).abs();
     var height = (bottom - top).abs();
     final aspectRatio = getAspectRatio(_aspectRatio);
-    if (constraintedHeight != 0) {
-      height = constraintedHeight;
-      bottom = top + height * verticalDirection;
-    }
-    if (constraintedWidth != 0) {
-      width = constraintedWidth;
-      right = left + width * horizontalDirection;
-    }
-    if (aspectRatio != 0 &&
-        (constraintedHeight == 0 || constraintedWidth == 0)) {
-      if (constraintedHeight != 0) {
-        height = constraintedHeight;
-        width = constraintedAspectRatio * height;
-        right = left + width * horizontalDirection;
-      } else if (constraintedWidth != 0) {
-        width = constraintedWidth;
-        height = width / constraintedAspectRatio;
-        bottom = top + height * verticalDirection;
+    final fixedHeight = constraintedHeight != 0;
+    final fixedWidth = constraintedWidth != 0;
+    if (fixedHeight) height = constraintedHeight;
+    if (fixedWidth) width = constraintedWidth;
+    if (aspectRatio != 0 && !(fixedHeight && fixedWidth)) {
+      // Keep the fixed side or expand the drag to contain both endpoints.
+      if (fixedHeight || (!fixedWidth && width < height * aspectRatio)) {
+        width = aspectRatio * height;
       } else {
-        final largest = max(width, height);
-        width = aspectRatio * largest;
-        height = largest / aspectRatio;
-        right = left + width * horizontalDirection;
-        bottom = top + height * verticalDirection;
+        height = width / aspectRatio;
       }
     }
+    right = left + width * horizontalDirection;
+    bottom = top + height * verticalDirection;
     if (_center) {
       top -= height * verticalDirection;
       left -= width * horizontalDirection;
