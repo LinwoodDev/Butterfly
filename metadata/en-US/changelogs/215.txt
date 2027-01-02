@@ -1,4 +1,3 @@
-Changes since 2.6.6-rc.0:
 * Re-export SVGs before sharing to exclude hidden parts of PDF pages
 * Stop backups on read errors and exclude previous backups
 * Sync all connections and report failed transfers
@@ -6,6 +5,8 @@ Changes since 2.6.6-rc.0:
 * Fix Nextcloud sync for filenames with special characters ([#1440](https://github.com/LinwoodDev/Butterfly/issues/1440))
 * Sync WebDAV document states separately to avoid duplicate downloads ([#1439](https://github.com/LinwoodDev/Butterfly/issues/1439))
 * Keep document states, offline files and passwords with the right connection
+* Preserve bundled packs, fonts, toolbars and presets in text-based files
+* Restore text and tools from older notes and prevent overwriting unreadable pages ([#1442](https://github.com/LinwoodDev/Butterfly/issues/1442))
 * Prevent incomplete WebDAV moves when offline or waiting for uploads ([#1443](https://github.com/LinwoodDev/Butterfly/issues/1443))
 * Keep pinned colors and pack edits on the selected connection ([#1445](https://github.com/LinwoodDev/Butterfly/issues/1445))
 * Fix saving constrained shapes and tables with a fixed width or height ([#1446](https://github.com/LinwoodDev/Butterfly/issues/1446))

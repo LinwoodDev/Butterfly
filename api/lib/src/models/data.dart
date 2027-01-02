@@ -357,22 +357,44 @@ final class NoteData extends NoteDisplay<NoteData> {
     return pages.firstWhereOrNull((entry) => entry.$1 == name)?.$2;
   }
 
+  final _previewPages = <String, Uint8List>{};
+
   @useResult
-  Uint8List? getRawPage([String name = '']) =>
-      getAsset('$kPagesArchiveDirectory/${resolvePageId(name) ?? name}.json');
+  Uint8List? getRawPage([String name = '']) {
+    final id = resolvePageId(name) ?? name;
+    final data = getAsset('$kPagesArchiveDirectory/$id.json');
+    if (data == null || getMetadata()?.fileVersion != 13) return data;
+    // Previews compare byte buffers by identity across widget rebuilds.
+    return _previewPages.putIfAbsent(id, () {
+      try {
+        final page = jsonDecode(utf8.decode(data)) as Map<String, dynamic>;
+        if (repairLegacyPage(this, page)) return utf8.encode(jsonEncode(page));
+      } on FormatException {
+        return data;
+      } on TypeError {
+        return data;
+      }
+      return data;
+    });
+  }
 
   @useResult
   DocumentPage? getPage([String name = '']) {
-    final data = getRawPage(name);
+    final data = getAsset(
+      '$kPagesArchiveDirectory/${resolvePageId(name) ?? name}.json',
+    );
     if (data == null) {
       return null;
     }
     try {
-      final content = utf8.decode(data);
-      final json = jsonDecode(content) as Map<String, dynamic>;
+      final json = jsonDecode(utf8.decode(data)) as Map<String, dynamic>;
+      if (getMetadata()?.fileVersion == 13) repairLegacyPage(this, json);
       return DocumentPage.fromJson(json);
-    } catch (e) {
-      return null;
+    } catch (error, stack) {
+      Error.throwWithStackTrace(
+        FormatException('Invalid page "$name": $error'),
+        stack,
+      );
     }
   }
 
@@ -435,7 +457,11 @@ final class NoteData extends NoteDisplay<NoteData> {
         .where((element) => element.$1 >= index)
         .toList();
     if (nextPages.isEmpty) return this;
-    final nextPagesData = nextPages.map((e) => (e, getPage(e.$3))).toList();
+    // Reindexing only changes archive paths. Decoding can lose unknown
+    // element fields or prevent an unrelated page from being moved.
+    final nextPagesData = nextPages
+        .map((e) => (e, getAsset('$kPagesArchiveDirectory/${e.$3}.json')!))
+        .toList();
     var noteData = this;
     noteData = noteData.removeAssets(
       nextPages.map((e) => '$kPagesArchiveDirectory/${e.$3}.json').toList(),
@@ -445,7 +471,7 @@ final class NoteData extends NoteDisplay<NoteData> {
       final newName = '$nextIndex.$lastName';
       noteData = noteData.setAsset(
         '$kPagesArchiveDirectory/$newName.json',
-        utf8.encode(jsonEncode(data?.toJson())),
+        data,
       );
       if (onPageRenamed != null && oldFullName != newName) {
         onPageRenamed(oldFullName, newName);
@@ -478,8 +504,10 @@ final class NoteData extends NoteDisplay<NoteData> {
 
   @useResult
   List<(int, String, String)> _getPagesOrder() =>
-      getAssets('$kPagesArchiveDirectory/', true)
-          .map((e) {
+      getAssets('$kPagesArchiveDirectory/')
+          .where((file) => file.endsWith('.json'))
+          .map((file) {
+            final e = file.substring(0, file.length - '.json'.length);
             if (e.contains('.')) {
               final split = e.split('.');
               return (
@@ -558,12 +586,14 @@ final class NoteData extends NoteDisplay<NoteData> {
     if (data == null) {
       return null;
     }
-    final content = utf8.decode(data);
     try {
-      final json = jsonDecode(content) as Map<String, dynamic>;
+      final json = jsonDecode(utf8.decode(data)) as Map<String, dynamic>;
       return DocumentInfo.fromJson(json);
-    } catch (e) {
-      return null;
+    } catch (error, stack) {
+      Error.throwWithStackTrace(
+        FormatException('Invalid document info: $error'),
+        stack,
+      );
     }
   }
 

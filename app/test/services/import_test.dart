@@ -28,6 +28,21 @@ class _Clipboard extends Mock implements ClipboardManager {}
 class _Placement extends Mock implements EventContext {}
 
 void main() {
+  testWidgets('opening a ready note only reads pages on demand', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    final note = DocumentDefaults.createDocument()
+        .setRawPage(utf8.encode('{'), 'Broken')
+        .$1;
+    final result = ImportResult.ready(
+      service: ImportService(tester.element(find.byType(Scaffold))),
+      document: note,
+    );
+    expect(await result.export(), same(note));
+    expect(() => result.pages, throwsFormatException);
+  });
+
   testWidgets('undo keeps presets for the elements left on the first page', (
     tester,
   ) async {

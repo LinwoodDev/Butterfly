@@ -24,7 +24,9 @@ NoteData archiveNoteDataMigrator(Archive archive, {String? password}) {
   var metadata = noteData.getMetadata();
   if (metadata != null) {
     final fileVersion = metadata.fileVersion ?? kFileVersion;
-    if (fileVersion < kFileVersion) {
+    // Previous releases could mark a partially migrated archive as v13.
+    // Repair those entries without changing the format or its metadata.
+    if (fileVersion < kFileVersion || fileVersion == 13) {
       noteData = _migrate(noteData, metadata);
     }
     metadata = noteData.getMetadata();
@@ -39,10 +41,13 @@ NoteData archiveNoteDataMigrator(Archive archive, {String? password}) {
 
 NoteData _migrate(NoteData noteData, FileMetadata metadata) {
   final version = metadata.fileVersion ?? kFileVersion;
+  Iterable<String> jsonFiles(String directory) =>
+      noteData.getAssets('$directory/').where((path) => path.endsWith('.json'));
+
   if (version < 9) {
     var pagePath = '$kPagesArchiveDirectory/default.json';
     if (noteData.getAsset(pagePath) == null) {
-      final pages = noteData.getAssets('$kPagesArchiveDirectory/').toList();
+      final pages = jsonFiles(kPagesArchiveDirectory).toList();
       if (pages.isNotEmpty) {
         pagePath = '$kPagesArchiveDirectory/${pages.first}';
       }
@@ -54,17 +59,17 @@ NoteData _migrate(NoteData noteData, FileMetadata metadata) {
         kInfoArchiveFile,
         utf8.encode(
           json.encode({
-            'painters': (pageData['painters'] as List?)?.where(
-              (element) => element['type'] != 'waypoint',
-            ),
             ...pageData,
+            'painters': (pageData['painters'] as List? ?? [])
+                .where((element) => element['type'] != 'waypoint')
+                .toList(),
           }),
         ),
       );
     }
   }
   if (version < 10) {
-    for (final page in noteData.getAssets('$kPagesArchiveDirectory/')) {
+    for (final page in jsonFiles(kPagesArchiveDirectory)) {
       final data = noteData.getAsset('$kPagesArchiveDirectory/$page');
       if (data == null) continue;
       final pageData = json.decode(utf8.decode(data)) as Map<String, dynamic>;
@@ -76,7 +81,8 @@ NoteData _migrate(NoteData noteData, FileMetadata metadata) {
         };
       }
       pageData['backgrounds'] = [
-        if (backgroundType != 'empty') pageData['background'],
+        if (backgroundType != null && backgroundType != 'empty')
+          pageData['background'],
       ];
       noteData = noteData.setAsset(
         '$kPagesArchiveDirectory/$page',
@@ -87,7 +93,7 @@ NoteData _migrate(NoteData noteData, FileMetadata metadata) {
     if (info != null) {
       final infoData = json.decode(utf8.decode(info)) as Map<String, dynamic>;
       infoData['view'] = infoData['tool'];
-      infoData['tools'] = (infoData['painters'] as List).map((e) {
+      infoData['tools'] = (infoData['painters'] as List? ?? []).map((e) {
         if (e['type'] == 'hand') {
           e['type'] = 'select';
         } else if (e['type'] == 'move') {
@@ -102,7 +108,7 @@ NoteData _migrate(NoteData noteData, FileMetadata metadata) {
     }
   }
   if (version < 11) {
-    for (final page in noteData.getAssets('$kPagesArchiveDirectory/')) {
+    for (final page in jsonFiles(kPagesArchiveDirectory)) {
       final data = noteData.getAsset('$kPagesArchiveDirectory/$page');
       if (data == null) continue;
       final pageData = json.decode(utf8.decode(data)) as Map<String, dynamic>;
@@ -122,7 +128,7 @@ NoteData _migrate(NoteData noteData, FileMetadata metadata) {
     final info = noteData.getAsset(kInfoArchiveFile);
     if (info != null) {
       final infoData = json.decode(utf8.decode(info)) as Map<String, dynamic>;
-      infoData['tools'] = (infoData['tools'] as List).map((e) {
+      infoData['tools'] = (infoData['tools'] as List? ?? []).map((e) {
         if (e['type'] == 'layer') {
           e['type'] = 'collection';
         }
@@ -134,203 +140,189 @@ NoteData _migrate(NoteData noteData, FileMetadata metadata) {
       );
     }
   }
-  if (version < 12) {
-    Map? resolvePackAssetLocation(dynamic location, String kind) {
-      if (location is! Map) return null;
-      final pack = location['pack'] as String?;
-      final name = location['name'] as String?;
-      if ((pack?.isEmpty ?? true) || (name?.isEmpty ?? true)) {
-        return null;
-      }
-      final packData = noteData.getAsset('$kPacksArchiveDirectory/$pack.bfly');
-      if (packData == null) return null;
-      final data = NoteData.fromData(packData);
-      final item = data.getAsset('$kind/$name');
-      if (item == null) return null;
-      return {'name': name, 'item': item};
-    }
-
-    void updatePenProperty(Map? property) {
-      if (property == null) return;
-      if (property['fill'] != true) {
-        property['fill'] = SRGBColor.transparent.value;
-      } else {
-        property['fill'] = property['color'];
-        property['color'] = null;
-      }
-    }
-
-    for (final page in noteData.getAssets('$kPagesArchiveDirectory/')) {
-      final data = noteData.getAsset('$kPagesArchiveDirectory/$page');
-      if (data == null) continue;
-      final pageData = json.decode(utf8.decode(data)) as Map<String, dynamic>;
-      final layers = pageData['layers'] as List?;
-      for (final layer in layers ?? []) {
-        final content = layer['content'] as List?;
-        for (final item in content ?? []) {
-          if ((const ['text', 'markdown'].contains(item['type']))) {
-            item['stylesheet'] = resolvePackAssetLocation(
-              item['stylesheet'],
-              kStylesArchiveDirectory,
-            );
-          } else if (item['type'] == 'pen') {
-            updatePenProperty(item['property']);
-          }
-        }
-      }
-      noteData = noteData.setAsset(
-        '$kPagesArchiveDirectory/$page',
-        utf8.encode(json.encode(pageData)),
-      );
-    }
-    final info = noteData.getAsset(kInfoArchiveFile);
-    if (info != null) {
-      final infoData = json.decode(utf8.decode(info)) as Map<String, dynamic>;
-      final tools = infoData['tools'] as List?;
-      for (final item in tools ?? []) {
-        if ((const ['text', 'markdown'].contains(item['type']))) {
-          item['stylesheet'] = resolvePackAssetLocation(
-            item['stylesheet'],
-            kStylesArchiveDirectory,
-          );
-        } else if (item['type'] == 'stamp') {
-          item['component'] = resolvePackAssetLocation(
-            item['component'],
-            kComponentsArchiveDirectory,
-          );
-        } else if (item['type'] == 'pen') {
-          updatePenProperty(item['property']);
-        }
-      }
-      noteData = noteData.setAsset(
-        kInfoArchiveFile,
-        utf8.encode(json.encode(infoData)),
-      );
-    }
-  }
-  if (version < 13) {
-    Map<String, dynamic> solidPaint(
-      dynamic color, [
-      int fallback = 0xFF000000,
-    ]) {
-      final value = color is int ? color : fallback;
-      return {'type': 'solid', 'color': value};
-    }
-
-    void updateShapeFill(Map? shape) {
-      if (shape == null) return;
-      if (!const ['circle', 'rectangle', 'triangle'].contains(shape['type'])) {
+  // Some v12 and v13 archives still contain pre-v12 references and spans
+  // on pages that were never edited. Repair these alongside paint migration.
+  if (version <= 13) {
+    final repair = _EntryMigration(noteData, version);
+    // Keep already migrated v13 entries byte-for-byte, including fields
+    // that the current models do not recognize.
+    void migrateJson(String path, void Function(Map<String, dynamic>) update) {
+      final data = noteData.getAsset(path);
+      if (data == null) return;
+      // A v13 repair is optional. Leave malformed entries untouched so
+      // getPage/getInfo report the specific error when the entry is read.
+      final Map<String, dynamic> json;
+      try {
+        json = jsonDecode(utf8.decode(data)) as Map<String, dynamic>;
+        repair.changed = version < 13;
+        update(json);
+      } on FormatException {
+        if (version < 13) rethrow;
+        return;
+      } on TypeError {
+        if (version < 13) rethrow;
         return;
       }
-      shape['fillPaint'] ??= solidPaint(shape['fillColor'], 0x00000000);
-    }
-
-    void updateProperty(
-      Map? property, {
-      bool hasFill = false,
-      bool hasShape = false,
-    }) {
-      if (property == null) return;
-      property['paint'] ??= solidPaint(property['color']);
-      if (hasFill) {
-        property['fillPaint'] ??= solidPaint(property['fill'], 0x00000000);
-      }
-      if (hasShape) {
-        updateShapeFill(property['shape'] as Map?);
+      if (repair.changed) {
+        noteData = noteData.setAsset(path, utf8.encode(jsonEncode(json)));
       }
     }
 
-    void updateElement(Map? item) {
-      if (item == null) return;
-      final property = item['property'] as Map?;
-      switch (item['type']) {
-        case 'pen':
-          updateProperty(property, hasFill: true);
-        case 'polygon':
-          updateProperty(property, hasFill: true);
-        case 'shape':
-          updateProperty(property, hasShape: true);
+    // Current archives may contain hundreds of untouched pages. Repair
+    // them on access, before either the editor or preview decodes the page.
+    if (version < 13) {
+      for (final page in jsonFiles(kPagesArchiveDirectory)) {
+        migrateJson('$kPagesArchiveDirectory/$page', repair.updatePage);
       }
     }
-
-    void updateTool(Map? item) {
-      if (item == null) return;
-      if (item['type'] == 'pathEraser') {
-        item['type'] = 'eraser';
-        item['mode'] = 'path';
-      }
-      final property = item['property'] as Map?;
-      switch (item['type']) {
-        case 'pen':
-          updateProperty(property, hasFill: true);
-        case 'polygon':
-          updateProperty(property, hasFill: true);
-        case 'shape':
-          updateProperty(property, hasShape: true);
-      }
-    }
-
-    for (final page in noteData.getAssets('$kPagesArchiveDirectory/')) {
-      final data = noteData.getAsset('$kPagesArchiveDirectory/$page');
-      if (data == null) continue;
-      final pageData = json.decode(utf8.decode(data)) as Map<String, dynamic>;
-      final layers = pageData['layers'] as List?;
-      for (final layer in layers ?? []) {
-        final content = (layer as Map?)?['content'] as List?;
-        for (final item in content ?? []) {
-          updateElement(item as Map?);
-        }
-      }
-      noteData = noteData.setAsset(
-        '$kPagesArchiveDirectory/$page',
-        utf8.encode(json.encode(pageData)),
-      );
-    }
-
-    final info = noteData.getAsset(kInfoArchiveFile);
-    if (info != null) {
-      final infoData = json.decode(utf8.decode(info)) as Map<String, dynamic>;
-      final tools = infoData['tools'] as List?;
-      for (final item in tools ?? []) {
-        updateTool(item as Map?);
-      }
-      noteData = noteData.setAsset(
-        kInfoArchiveFile,
-        utf8.encode(json.encode(infoData)),
-      );
-    }
-
-    for (final component in noteData.getAssets(
-      '$kComponentsArchiveDirectory/',
-    )) {
-      final data = noteData.getAsset('$kComponentsArchiveDirectory/$component');
-      if (data == null) continue;
-      final componentData =
-          json.decode(utf8.decode(data)) as Map<String, dynamic>;
-      final elements = componentData['elements'] as List?;
-      for (final item in elements ?? []) {
-        updateElement(item as Map?);
-      }
-      noteData = noteData.setAsset(
+    migrateJson(kInfoArchiveFile, (data) => repair.updateItems(data['tools']));
+    for (final component in jsonFiles(kComponentsArchiveDirectory)) {
+      migrateJson(
         '$kComponentsArchiveDirectory/$component',
-        utf8.encode(json.encode(componentData)),
+        (data) => repair.updateItems(data['elements']),
       );
     }
-
-    for (final toolbar in noteData.getAssets('$kToolbarsArchiveDirectory/')) {
-      final data = noteData.getAsset('$kToolbarsArchiveDirectory/$toolbar');
-      if (data == null) continue;
-      final toolbarData =
-          json.decode(utf8.decode(data)) as Map<String, dynamic>;
-      final tools = toolbarData['tools'] as List?;
-      for (final item in tools ?? []) {
-        updateTool(item as Map?);
-      }
-      noteData = noteData.setAsset(
+    for (final preset in jsonFiles(kToolPresetsArchiveDirectory)) {
+      migrateJson('$kToolPresetsArchiveDirectory/$preset', repair.updateItem);
+    }
+    for (final toolbar in jsonFiles(kToolbarsArchiveDirectory)) {
+      migrateJson(
         '$kToolbarsArchiveDirectory/$toolbar',
-        utf8.encode(json.encode(toolbarData)),
+        (data) => repair.updateItems(data['tools']),
       );
     }
   }
   return noteData;
+}
+
+bool repairLegacyPage(NoteData note, Map<String, dynamic> page) {
+  final migration = _EntryMigration(note, 13);
+  migration.updatePage(page);
+  return migration.changed;
+}
+
+class _EntryMigration {
+  final NoteData noteData;
+  final int version;
+  _EntryMigration(this.noteData, this.version);
+
+  final packs = <String, NoteData?>{};
+  var changed = false;
+  void resolvePackAsset(Map item, String key, String kind) {
+    final location = item[key];
+    if (location is! Map ||
+        location.containsKey('item') ||
+        !location.containsKey('pack')) {
+      return;
+    }
+    final pack = location['pack'] as String?;
+    final name = location['name'] as String?;
+    changed = true;
+    item[key] = null;
+    if (pack == null || pack.isEmpty || name == null || name.isEmpty) return;
+    final data = packs.putIfAbsent(pack, () => noteData.getBundledPack(pack));
+    final asset = data?.getAsset('$kind/$name.json');
+    if (asset == null) return;
+    item[key] = {'name': name, 'item': jsonDecode(utf8.decode(asset))};
+  }
+
+  Map<String, dynamic> solidPaint(dynamic color, [int fallback = 0xFF000000]) {
+    final value = color is int ? color : fallback;
+    return {'type': 'solid', 'color': value};
+  }
+
+  void updateShapeFill(Map? shape) {
+    if (shape == null) return;
+    if (!const ['circle', 'rectangle', 'triangle'].contains(shape['type'])) {
+      return;
+    }
+    shape['fillPaint'] ??= solidPaint(shape['fillColor'], 0x00000000);
+  }
+
+  void updateProperty(
+    Map? property, {
+    bool hasFill = false,
+    bool hasShape = false,
+  }) {
+    if (property == null) return;
+    if (version < 12 && hasFill && property['fill'] is bool) {
+      final filled = property['fill'] == true;
+      property['fill'] = filled
+          ? property['color'] ?? SRGBColor.black.value
+          : SRGBColor.transparent.value;
+      if (filled) property['color'] = SRGBColor.transparent.value;
+    }
+    // The old v12 migrator wrote null for the outline of filled strokes.
+    final noOutline =
+        hasFill &&
+        property.containsKey('color') &&
+        property['color'] == null &&
+        property['fill'] is int;
+    // A v13 page migrated but never edited still has both legacy fields
+    // and the black fallback generated from the null outline.
+    if (noOutline &&
+        (property['paint'] == null ||
+            (property['paint']?['type'] == 'solid' &&
+                property['paint']?['color'] == SRGBColor.black.value))) {
+      changed = true;
+      property['paint'] = solidPaint(SRGBColor.transparent.value);
+    }
+    if (version >= 13) return;
+    property['paint'] ??= solidPaint(property['color']);
+    if (hasFill) {
+      property['fillPaint'] ??= solidPaint(property['fill'], 0x00000000);
+    }
+    if (hasShape) {
+      updateShapeFill(property['shape'] as Map?);
+    }
+  }
+
+  void updateItem(Map? item) {
+    if (item == null) return;
+    // Earlier v6 conversions placed the entire original label inside
+    // the paragraph property instead of building a text area.
+    if (item['type'] == 'text' && item['area'] == null) {
+      final label = item['property']?['paragraph']?['span'];
+      if (label is Map && label['type'] == 'label') {
+        item.addAll(convertLegacyLabel(label));
+        item['collection'] ??= label['layer'];
+        changed = true;
+      }
+    }
+    switch (item['type']) {
+      case 'text':
+      case 'markdown':
+      case 'label':
+        resolvePackAsset(item, 'styleSheet', kStylesArchiveDirectory);
+        for (final span
+            in item['area']?['paragraph']?['textSpans'] ?? const []) {
+          if (span['type'] != null) continue;
+          changed = true;
+          span['type'] = 'text';
+        }
+      case 'stamp':
+        resolvePackAsset(item, 'component', kComponentsArchiveDirectory);
+      case 'pathEraser':
+        changed = true;
+        item['type'] = 'eraser';
+        item['mode'] = 'path';
+      case 'pen':
+      case 'polygon':
+        updateProperty(item['property'] as Map?, hasFill: true);
+      case 'shape':
+        updateProperty(item['property'] as Map?, hasShape: true);
+    }
+  }
+
+  void updateItems(dynamic items) {
+    for (final item in items as List? ?? const []) {
+      updateItem(item as Map?);
+    }
+  }
+
+  void updatePage(Map<String, dynamic> data) {
+    for (final layer in data['layers'] as List? ?? const []) {
+      updateItems(layer?['content']);
+    }
+  }
 }

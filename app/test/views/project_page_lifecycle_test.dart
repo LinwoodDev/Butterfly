@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
@@ -2506,6 +2507,42 @@ void main() {
     final note = (saved as FileSystemFile<NoteFile>).data!.load()!;
     expect(note.getPage(note.getPages(true).single)?.content, hasLength(1));
   });
+
+  for (final brokenPage in [true, false]) {
+    testWidgets(
+      'unreadable ${brokenPage ? "page" : "info"} never opens an empty editor',
+      (tester) async {
+        final system = fileSystem.buildDocumentSystem();
+        final note = DocumentDefaults.createDocument(name: 'Important');
+        final broken = brokenPage
+            ? note
+                  .setRawPage(
+                    utf8.encode('{"layers":42}'),
+                    note.getPages(true).single,
+                  )
+                  .$1
+            : note.setAsset(kInfoArchiveFile, utf8.encode('{"tools":42}'));
+        final original = broken.toFile();
+        await system.updateFile('/important.bfly', original);
+        await tester.pumpWidget(buildApp(readLocalFile: true));
+        router.go('/local/important.bfly');
+        await pumpUntil(
+          tester,
+          () => observer.lastDocumentBloc != null,
+          'invalid note lookup',
+        );
+        await tester.pumpAndSettle();
+        expect(observer.lastDocumentBloc!.state, isA<DocumentLoadFailure>());
+        expect(find.byType(PadAppBar), findsNothing);
+        await tester.tap(find.widgetWithText(ElevatedButton, 'Back'));
+        await tester.pumpAndSettle();
+        final stored = await system.getAsset(
+          '/important.bfly',
+        ) as FileSystemFile<NoteFile>;
+        expect(stored.data!.data, original.data);
+      },
+    );
+  }
 
   for (final path in ['missing.bfly', 'notes/Missing note.tbfly']) {
     testWidgets('missing note link $path does not open a new document', (
