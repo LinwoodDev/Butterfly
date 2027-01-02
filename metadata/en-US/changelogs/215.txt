@@ -1,3 +1,5 @@
+* Report clipboard errors and cancel pending pastes after changing pages or layers
+* Fix sorting filtered waypoints and resetting the origin in the navigator
 * Preserve image formats and stretched image dimensions in SVG exports
 * Keep embedded images and their displayed sizes in Xournal++ exports
 * Restore stroke and fill colors in older stamps and tool presets

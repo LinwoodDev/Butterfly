@@ -206,33 +206,33 @@ void main() {
     }
 
     await tester.pumpWidget(
-      wrapProviders(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
-            ...AppLocalizations.localizationsDelegates,
-            LeapLocalizations.delegate,
-          ],
-          supportedLocales: AppLocalizations.supportedLocales,
-          initialRoute: asDialog ? '/' : '/panel',
-          routes: {
-            '/panel': (_) => const Scaffold(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          ...AppLocalizations.localizationsDelegates,
+          LeapLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        initialRoute: asDialog ? '/' : '/panel',
+        routes: {
+          '/panel': (_) => wrapProviders(
+            const Scaffold(
               body: SizedBox(
                 width: 500,
                 child: DocumentNavigator(asDialog: false),
               ),
             ),
-          },
-          home: Scaffold(
-            body: Builder(
-              builder: (context) => ElevatedButton(
-                onPressed: () => showDialog<void>(
-                  context: context,
-                  builder: (_) =>
-                      wrapProviders(const DocumentNavigator(asDialog: true)),
-                ),
-                child: const Text('Open navigator'),
+          ),
+        },
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => ElevatedButton(
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) =>
+                    wrapProviders(const DocumentNavigator(asDialog: true)),
               ),
+              child: const Text('Open navigator'),
             ),
           ),
         ),
@@ -302,6 +302,55 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('reordering search results uses the document waypoint index', (
+    tester,
+  ) async {
+    const first = Waypoint('Spot A', Point(0, 0));
+    const other = Waypoint('Other', Point(10, 20));
+    const last = Waypoint('Spot B', Point(20, 40));
+    final harness = await pumpNavigator(
+      tester,
+      page: .waypoints,
+      asDialog: false,
+      waypoints: [Waypoint.defaultOrigin, first, other, last],
+    );
+    await tester.enterText(find.byType(SearchBar), 'Spot');
+    await tester.pumpAndSettle();
+    tester
+        .widget<ReorderableListView>(find.byType(ReorderableListView))
+        .onReorderItem!(0, 1);
+    await tester.pumpAndSettle();
+    expect(harness.bloc.state.page!.waypoints, [
+      Waypoint.defaultOrigin,
+      other,
+      last,
+      first,
+    ]);
+  });
+
+  testWidgets('resetting a custom origin updates the waypoint and camera', (
+    tester,
+  ) async {
+    final harness = await pumpNavigator(
+      tester,
+      page: .waypoints,
+      asDialog: true,
+      waypoints: const [Waypoint(null, Point(10, 20), 2)],
+    );
+    harness.editorController.transformCubit.move(const Offset(50, 50));
+    await tester.tap(find.byTooltip('Actions').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Reset'));
+    await tester.pumpAndSettle();
+    expect(
+      harness.bloc.state.page!.getOriginWaypoint(),
+      Waypoint.defaultOrigin,
+    );
+    expect(harness.editorController.transformCubit.state.position, Offset.zero);
   });
 
   testWidgets('a legacy waypoint collision never removes both destinations', (

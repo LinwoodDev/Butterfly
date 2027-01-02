@@ -298,7 +298,9 @@ class ImportResult {
     final state = service._getState();
     final context = service.context;
     final bloc = service.bloc;
-    if (state == null || bloc == null) return;
+    if (state == null || bloc == null || bloc.isClosed || !context.mounted) {
+      return;
+    }
 
     void commit(
       DocumentLoadSuccess state,
@@ -386,7 +388,7 @@ class ImportResult {
       // would switch away from the destination and discard the temporary tool.
       final handler = ImportHandler(tool, onPlace: commit);
       await handler.prepare(state, controller.transformCubit);
-      if (bloc.isClosed) {
+      if (!service._isCurrentTarget(state)) {
         handler.dispose(bloc);
         return;
       }
@@ -426,7 +428,10 @@ class ImportResult {
           renderer.dispose();
         }
       }
-      if (bloc.isClosed) return;
+      // A drop can explicitly target an offscreen page. Implicit imports
+      // belong to the page and layer active before renderer preparation.
+      if (bloc.isClosed || !context.mounted) return;
+      if (pageName == null && !service._isCurrentTarget(state)) return;
     }
     commit(state, placement, placedElements);
   }
@@ -671,6 +676,31 @@ class ImportService(
     );
   }
 
+  bool _isCurrentTarget(DocumentLoadSuccess target) {
+    if (!context.mounted || bloc?.isClosed != false) return false;
+    final current = _getState();
+    return current?.pageName == target.pageName &&
+        current?.currentLayer == target.currentLayer;
+  }
+
+  Future<void> pasteClipboard(
+    DocumentLoadSuccess target, {
+    Offset? position,
+    double viewportRotation = 0,
+  }) async {
+    if (!_isCurrentTarget(target)) return;
+    try {
+      final result = await importClipboard(target.data, position: position);
+      if (result == null || !_isCurrentTarget(target)) return;
+      await result.submit(
+        position: position,
+        viewportRotation: viewportRotation,
+      );
+    } catch (error, stackTrace) {
+      if (_isCurrentTarget(target)) await _showImportError(error, stackTrace);
+    }
+  }
+
   @useResult
   Future<ImportResult?> importClipboard(
     NoteData document, {
@@ -679,7 +709,9 @@ class ImportService(
   }) async {
     final clipboard = context.read<ClipboardManager>();
     final content = await clipboard.getContent(types: clipboardTypes);
-    if (content == null) return null;
+    if (content == null || !context.mounted || bloc?.isClosed == true) {
+      return null;
+    }
     return importContents(
       [(name: null, content: content)],
       document: document,

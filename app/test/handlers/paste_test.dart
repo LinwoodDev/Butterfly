@@ -19,6 +19,10 @@ import 'package:lw_sysapi/lw_sysapi.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../helpers/import.dart';
+
+class _Clipboard extends Mock implements ClipboardManager {}
+
 class _Context extends Mock implements EventContext {}
 
 class _Controller extends Mock implements EditorController {}
@@ -78,6 +82,39 @@ void main() {
       copied.transformPoint(copied.rect.bottomRight),
       offsetMoreOrLessEquals(const Offset(100, 50)),
     );
+  });
+
+  testWidgets('a failed clipboard read reports the paste error', (
+    tester,
+  ) async {
+    final bloc = await openImportEditor(
+      tester,
+      DocumentDefaults.createDocument(),
+    );
+    final state = bloc.state as DocumentLoadSuccess;
+    final clipboard = _Clipboard();
+    when(() => clipboard.getContent(types: any(named: 'types')))
+        .thenAnswer((_) async => throw StateError('Clipboard denied'));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: RepositoryProvider<ClipboardManager>.value(
+          value: clipboard,
+          child: const Scaffold(),
+        ),
+      ),
+    );
+    final service = ImportService(
+      tester.element(find.byType(Scaffold)),
+      bloc: bloc,
+    );
+    final paste = service.pasteClipboard(state);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Clipboard denied'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    await paste;
   });
 
   for (final rotation in [0.0, pi / 6]) {
@@ -193,6 +230,17 @@ void main() {
             ),
           );
         }
+
+        // The menu still belongs to the original page if navigation wins the race.
+        handler.onContextMenu(start, context);
+        await tester.pumpAndSettle();
+        final other = _State();
+        when(() => other.pageName).thenReturn('other');
+        when(() => other.currentLayer).thenReturn('other layer');
+        when(() => bloc.state).thenReturn(other);
+        await tester.tap(find.byTooltip('Paste'));
+        await tester.pumpAndSettle();
+        verifyNever(() => bloc.add(any()));
       },
     );
   }
