@@ -58,6 +58,21 @@ class _EditableListTileState extends State<EditableListTile> {
   }
 
   @override
+  void didUpdateWidget(EditableListTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.controller != null) return;
+    if (oldWidget.controller != null) {
+      _internalController ??= TextEditingController();
+      _internalController!.value = oldWidget.controller!.value;
+    }
+    if (!_isEditing &&
+        (oldWidget.controller != null ||
+            oldWidget.initialValue != widget.initialValue)) {
+      _controller.text = widget.initialValue ?? '';
+    }
+  }
+
+  @override
   void dispose() {
     super.dispose();
     _focusNode.dispose();

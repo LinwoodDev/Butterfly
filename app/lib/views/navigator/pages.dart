@@ -741,7 +741,7 @@ class _PageEntityListTile extends StatelessWidget {
                         : current.data.getPage(entity.path);
                     if (page == null) return;
                     bloc.add(
-                      PagesAdded([
+                      CopiedPages([
                         PageAddedDetails(
                           page: page,
                           name: NoteData.getPageNameFromRealName(entity.path),
@@ -750,7 +750,7 @@ class _PageEntityListTile extends StatelessWidget {
                                   index) +
                               1,
                         ),
-                      ]),
+                      ], invisibleLayers: current.invisibleLayers),
                     );
                   },
                   child: Text(AppLocalizations.of(context).duplicate),

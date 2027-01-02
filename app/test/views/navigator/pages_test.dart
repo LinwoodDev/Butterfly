@@ -652,7 +652,10 @@ void main() {
       final bloc = await pumpPages(
         tester,
         lastName: 'Books/One',
-        livePage: DocumentPage(layers: [DocumentLayer(id: 'edited')]),
+        livePage: const DocumentPage(
+          layers: [DocumentLayer(id: 'edited', name: 'Ink')],
+        ),
+        invisibleLayers: {'edited'},
       );
       await tester.tap(find.text('Books'));
       await tester.pump(kDoubleTapTimeout);
@@ -667,8 +670,16 @@ void main() {
       await tester.pumpAndSettle();
       final state = bloc.state as DocumentLoadSuccess;
       expect(state.data.getPages(), containsAll(['Books/One', 'Books/One 1']));
-      expect(state.page.layers.single.id, 'edited');
-      expect(state.data.getPage('Books/One 1')!.layers.single.id, 'edited');
+      final copied = state.page.layers.single;
+      expect(copied.name, 'Ink');
+      expect(copied.id, isNot('edited'));
+      expect(state.isLayerVisible(copied.id), isFalse);
+      bloc.add(LayerVisibilityChanged(copied.id!, true));
+      await tester.pumpAndSettle();
+      expect(
+        (bloc.state as DocumentLoadSuccess).isLayerVisible('edited'),
+        isFalse,
+      );
     },
   );
 

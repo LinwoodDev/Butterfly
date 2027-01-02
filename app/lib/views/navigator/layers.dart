@@ -41,7 +41,8 @@ class _LayersViewState extends State<LayersView> {
       buildWhen: (previous, current) =>
           previous is DocumentLoadSuccess &&
           current is DocumentLoadSuccess &&
-          (previous.currentLayer != current.currentLayer ||
+          (previous.pageName != current.pageName ||
+              previous.currentLayer != current.currentLayer ||
               previous.invisibleLayers != current.invisibleLayers ||
               previous.page.layers != current.page.layers ||
               previous.page.content != current.page.content),
@@ -55,6 +56,7 @@ class _LayersViewState extends State<LayersView> {
         final layers = _layers;
         final currentLayer = state.page.getLayer(currentIndex);
         return MultiSelectRegion<String>(
+          key: ValueKey(state.pageName),
           toolbarBuilder: (context, controller) => Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
             child: OverflowBar(
@@ -69,7 +71,7 @@ class _LayersViewState extends State<LayersView> {
                       context: context,
                       builder: (context) => const DeleteDialog(),
                     );
-                    if (result != true) return;
+                    if (result != true || !context.mounted) return;
                     final bloc = context.read<DocumentBloc>();
                     for (final id in controller.selectedIds) {
                       bloc.add(LayerRemoved(id, pageName: state.pageName));
@@ -169,7 +171,7 @@ class _LayersViewState extends State<LayersView> {
                       onTap: () {
                         if (controller.selectionMode) {
                           controller.toggle(id);
-                        } else {
+                        } else if (visible) {
                           context.read<DocumentBloc>().add(
                             CurrentLayerChanged(id),
                           );
@@ -293,7 +295,9 @@ class _LayersViewState extends State<LayersView> {
                                     context: context,
                                     builder: (context) => const DeleteDialog(),
                                   );
-                                  if (result != true) return;
+                                  if (result != true || !context.mounted) {
+                                    return;
+                                  }
                                   context.read<DocumentBloc>().add(
                                     LayerRemoved(id, pageName: state.pageName),
                                   );
@@ -366,6 +370,7 @@ class _LayerMergeDialogState extends State<_LayerMergeDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true,
       title: Text(AppLocalizations.of(context).merge),
       content: BlocBuilder<DocumentBloc, DocumentState>(
         builder: (context, state) {

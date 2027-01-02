@@ -13,10 +13,10 @@ import 'package:butterfly/helpers/rect.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lw_file_system/lw_file_system.dart';
 import 'package:material_leap/material_leap.dart';
-import 'package:replay_bloc/replay_bloc.dart';
 import 'package:synchronized/synchronized.dart';
 
 import '../cubits/settings.dart';
@@ -182,8 +182,96 @@ class _PageWithArea extends PageChanged {
   const _PageWithArea(super.pageName, this.areaName, [this.viewportSize]);
 }
 
-class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
-  final _elementEdits = Lock();
+// Assign IDs before broadcasting the event so each editor addresses the
+// same layers. Visibility is local, just like LayerVisibilityChanged.
+class CopiedPages extends PagesAdded {
+  final Set<String> hiddenCopies;
+
+  CopiedPages._(
+    super.pages,
+    this.hiddenCopies, {
+    super.targetPage,
+    super.exportPresets,
+  });
+
+  factory CopiedPages(
+    List<PageAddedDetails> pages, {
+    Set<String> invisibleLayers = const {},
+    String? targetPage,
+    List<ExportPreset> exportPresets = const [],
+  }) {
+    final hidden = <String>{};
+    DocumentLayer copy(DocumentLayer layer) {
+      final id = createUniqueId();
+      if (invisibleLayers.contains(layer.id)) hidden.add(id);
+      return layer.copyWith(id: id);
+    }
+
+    return CopiedPages._(
+      [
+        for (final details in pages)
+          details.copyWith(page: details.page?.mapLayers(copy)),
+      ],
+      hidden,
+      targetPage: targetPage,
+      exportPresets: exportPresets,
+    );
+  }
+}
+
+typedef _DocumentEdit = ({
+  DocumentLoadSuccess before,
+  DocumentLoadSuccess after,
+});
+
+mixin _DocumentHistory on BlocBase<DocumentState> {
+  final _undo = <_DocumentEdit>[];
+  final _redo = <_DocumentEdit>[];
+
+  // Automatic thumbnails and lifecycle updates publish snapshots without
+  // creating a document edit. Undo and redo must also publish synchronously.
+  void _publishSnapshot(DocumentState snapshot) => emit(snapshot);
+
+  bool _recordEdit(DocumentLoadSuccess before, DocumentLoadSuccess after) {
+    if (before.data == after.data &&
+        before.page == after.page &&
+        before.info == after.info &&
+        before.metadata == after.metadata) {
+      return false;
+    }
+    _undo.add((before: before, after: after));
+    _redo.clear();
+    return true;
+  }
+
+  bool get canUndo => state is DocumentLoadSuccess && _undo.isNotEmpty;
+  bool get canRedo => state is DocumentLoadSuccess && _redo.isNotEmpty;
+
+  void clearHistory() {
+    _undo.clear();
+    _redo.clear();
+  }
+
+  void undo() {
+    if (!canUndo) return;
+    final edit = _undo.removeLast();
+    _redo.add(edit);
+    _restoreEdit(edit.before, edit.after);
+  }
+
+  void redo() {
+    if (!canRedo) return;
+    final edit = _redo.removeLast();
+    _undo.add(edit);
+    _restoreEdit(edit.after, edit.before);
+  }
+
+  void _restoreEdit(DocumentLoadSuccess restored, DocumentLoadSuccess from);
+}
+
+class DocumentBloc extends Bloc<DocumentEvent, DocumentState>
+    with _DocumentHistory {
+  final _documentEdits = Lock();
   final _historyReloadRunner = CoalescedAsyncRunner(
     delay: const Duration(milliseconds: 50),
   );
@@ -200,7 +288,14 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       data: current.data.setPage(current.page, current.pageName).$1,
       page: page,
       pageName: pageName,
-      invisibleLayers: {},
+      currentLayer: page.drawingLayer(
+        current.invisibleLayers,
+        preferred: editorController
+            .editorSessionCubit
+            ?.state
+            .layers
+            .pageLayers[pageName],
+      ),
     );
   }
 
@@ -394,6 +489,20 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   }
 
   void _init() {
+    // All handlers publish whole document snapshots. An asynchronous import
+    // must finish before a rename, layer edit or other event reads that state.
+    void onEdit<E extends DocumentEvent>(
+      EventHandler<E, DocumentState> handler, {
+      EventTransformer<E>? transformer,
+    }) {
+      on<E>(
+        (event, emit) => _documentEdits.synchronized<void>(() {
+          if (!emit.isDone && !isClosed) return handler(event, emit);
+        }),
+        transformer: transformer,
+      );
+    }
+
     Future<void> addPages(PagesAdded event, Emitter<DocumentState> emit) async {
       final current = state;
       if (current is! DocumentLoadSuccess || event.pages.isEmpty) return;
@@ -459,6 +568,9 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           info: info,
           page: page,
           pageName: pageName,
+          invisibleLayers: event is CopiedPages
+              ? current.invisibleLayers.union(event.hiddenCopies)
+              : current.invisibleLayers,
           currentAreaName: getInitialArea(page),
         ),
         reset: true,
@@ -467,9 +579,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
 
     // A mixed import may have queued elements for the original page. Take
     // the document snapshot only once those edits have completed.
-    on<PagesAdded>(
-      (event, emit) => _elementEdits.synchronized(() => addPages(event, emit)),
-    );
+    onEdit<PagesAdded>(addPages);
     Future<void> changePage(
       PageChanged event,
       Emitter<DocumentState> emit,
@@ -545,12 +655,8 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       }
     }
 
-    on<PageChanged>(
-      (event, emit) =>
-          _elementEdits.synchronized(() => changePage(event, emit)),
-      transformer: restartable(),
-    );
-    on<PageReordered>((event, emit) {
+    onEdit<PageChanged>(changePage, transformer: restartable());
+    onEdit<PageReordered>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       final renamedPages = <String, String>{};
@@ -571,7 +677,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<PageRenamed>((event, emit) {
+    onEdit<PageRenamed>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       final oldId = current.data.resolvePageId(event.oldName);
@@ -591,7 +697,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<PageRemoved>((event, emit) {
+    onEdit<PageRemoved>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       final newData = current.data.removePage(event.page);
@@ -628,7 +734,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       editorController.editorSessionCubit?.removePage(event.page);
     });
-    on<ThumbnailCaptured>((event, emit) {
+    onEdit<ThumbnailCaptured>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       editorController.editorSessionCubit?.updateAutoThumbnail(false);
@@ -795,115 +901,76 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       Emitter<DocumentState> emit,
     ) async {
       final current = _getPageState(event.pageName);
-      if (current is! DocumentLoadSuccess) return;
+      if (current == null || embedding?.editable == false) return;
+      final selected = event.elements.toSet();
+      if (selected.isEmpty) return;
       final isOffscreen = current.pageName != state.pageName;
-      final temporaryRenderers = isOffscreen
+      final step =
+          event.arrangement == .forward || event.arrangement == .backward;
+      final temporary = isOffscreen && step
           ? await createPageRenderers(current)
           : null;
-      final renderers = List<Renderer<PadElement>>.from(
-        temporaryRenderers ?? editorController.rendererCubit.renderers,
-      );
+      final renderers = temporary ?? editorController.rendererCubit.renderers;
+      final byId = {
+        if (step)
+          for (final renderer in renderers)
+            (renderer.layer, renderer.id): renderer,
+      };
       try {
-        void insertElement(
-          List<PadElement> content,
-          PadElement element,
-          int index,
-        ) {
-          if (index >= 0) {
-            content.insert(index, element);
-          } else {
-            content.add(element);
-          }
-        }
-
-        void insertRenderer(Renderer<PadElement>? renderer, int index) {
-          if (renderer == null) return;
-          if (index >= 0) {
-            renderers.insert(index, renderer);
-          } else {
-            renderers.add(renderer);
-          }
-        }
-
-        if (event.arrangement == .front || event.arrangement == .back) {
-          final moveToFront = event.arrangement == .front;
-          final newPage = current.page.mapLayers((e) {
-            final content = List<PadElement>.from(e.content);
-            for (final id in event.elements) {
-              final index = content.indexWhere((element) => element.id == id);
-              if (index == -1) continue;
-              final element = content.removeAt(index);
-              var newRendererIndex = renderers.indexWhere(
-                (e) => e.element == element,
-              );
-              final renderer = newRendererIndex >= 0
-                  ? renderers.removeAt(newRendererIndex)
-                  : null;
-              final newIndex = moveToFront ? content.length : 0;
-              newRendererIndex = moveToFront ? renderers.length : 0;
-              insertElement(content, element, newIndex);
-              insertRenderer(renderer, newRendererIndex);
-            }
-            return e.copyWith(content: content);
-          });
-          return await _savePageState(
-            emit,
-            state: current.copyWith(page: newPage),
-            replacedElements: renderers,
-          );
-        }
-
-        final newPage = await current.page.mapLayersAsync((e) async {
-          final content = List<PadElement>.from(e.content);
-          for (final id in event.elements) {
-            final index = content.indexWhere((element) => element.id == id);
-            if (index == -1) continue;
-            final element = content.removeAt(index);
-            var newIndex = index;
-            var newRendererIndex = renderers.indexWhere(
-              (e) => e.element == element,
+        final page = await current.page.mapLayersAsync((layer) async {
+          final moving = layer.content
+              .where((e) => selected.contains(e.id))
+              .toList();
+          if (moving.isEmpty) return layer;
+          if (!step) {
+            final rest = layer.content.where((e) => !selected.contains(e.id));
+            return layer.copyWith(
+              content: event.arrangement == .front
+                  ? [...rest, ...moving]
+                  : [...moving, ...rest],
             );
-            final renderer = newRendererIndex >= 0
-                ? renderers.removeAt(newRendererIndex)
-                : null;
-            final rect = renderer?.rect;
-            if (rect != null) {
-              final hits = (await rayCastRect(
-                rect,
-                rotation: renderer!.rotation,
-                hitElementMode: HitElementMode.touchAnywhere,
-                renderers: temporaryRenderers,
-                docState: current,
-              )).map((e) => e.element).toList();
-              final hitIndex = hits.indexOf(renderer.element);
-              if (event.arrangement == .backward && hitIndex > 0) {
-                newIndex = content.indexOf(hits[hitIndex - 1]);
-              } else if (event.arrangement == .forward &&
-                  hitIndex >= 0 &&
-                  hitIndex < hits.length - 1) {
-                newIndex = content.indexOf(hits[hitIndex + 1]) + 1;
-              }
-              if (newIndex >= 0) {
-                final element = newIndex < content.length
-                    ? content[newIndex]
-                    : null;
-                newRendererIndex = element == null
-                    ? renderers.length
-                    : renderers.indexWhere((e) => e.element == element);
-              }
-            }
-            insertElement(content, element, newIndex);
-            insertRenderer(renderer, newRendererIndex);
           }
-          return e.copyWith(content: content);
+
+          // Move the leading edge first. A selected neighbor must never
+          // be overtaken, even when only part of the selection overlaps.
+          final forward = event.arrangement == .forward;
+          final direction = forward ? 1 : -1;
+          final content = layer.content.toList();
+          for (final element in forward ? moving.reversed : moving) {
+            final renderer = byId[(layer.id, element.id)];
+            final rect = renderer?.rect;
+            if (renderer == null || rect == null) continue;
+            final hits = await rayCastRect(
+              rect,
+              rotation: renderer.rotation,
+              renderers: temporary,
+              docState: current,
+            );
+            final index = content.indexOf(element);
+            for (
+              var i = index + direction;
+              i >= 0 && i < content.length;
+              i += direction
+            ) {
+              final next = content[i];
+              if (selected.contains(next.id)) break;
+              if (!hits.contains(byId[(layer.id, next.id)])) continue;
+              content.insert(i, content.removeAt(index));
+              break;
+            }
+          }
+          return layer.copyWith(content: content);
         });
-        return await _savePageState(
+        if (page == current.page) return;
+        await _savePageState(
           emit,
-          state: current.copyWith(page: newPage),
-          replacedElements: renderers,
+          state: current.copyWith(page: page),
+          replacedElements: isOffscreen
+              ? null
+              : orderRenderersByPage(page, renderers),
         );
       } finally {
-        for (final renderer in temporaryRenderers ?? <Renderer<PadElement>>[]) {
+        for (final renderer in temporary ?? <Renderer<PadElement>>[]) {
           renderer.dispose();
         }
       }
@@ -958,25 +1025,13 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
     }
 
-    on<ElementsCreated>(
-      (event, emit) =>
-          _elementEdits.synchronized(() => createElements(event, emit)),
-    );
+    onEdit<ElementsCreated>(createElements);
     // A move can immediately follow an arrangement. Finish reordering the
     // renderers before replacing any of them.
-    on<ElementsArranged>(
-      (event, emit) =>
-          _elementEdits.synchronized(() => arrangeElements(event, emit)),
-    );
-    on<ElementsChanged>(
-      (event, emit) =>
-          _elementEdits.synchronized(() => changeElements(event, emit)),
-    );
-    on<ElementsRemoved>(
-      (event, emit) =>
-          _elementEdits.synchronized(() => removeElements(event, emit)),
-    );
-    on<DocumentDescriptionChanged>((event, emit) {
+    onEdit<ElementsArranged>(arrangeElements);
+    onEdit<ElementsChanged>(changeElements);
+    onEdit<ElementsRemoved>(removeElements);
+    onEdit<DocumentDescriptionChanged>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -990,7 +1045,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<ToolCreated>((event, emit) {
+    onEdit<ToolCreated>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1004,7 +1059,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<ToolsChanged>((event, emit) async {
+    onEdit<ToolsChanged>((event, emit) async {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1086,7 +1141,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         editorController.toolCubit.changeSelection(selection);
       }
     });
-    on<ToolsRemoved>((event, emit) {
+    onEdit<ToolsRemoved>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1101,7 +1156,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       _saveState(emit, state: updated, updateIndex: true);
     });
-    on<ToolsReplaced>((event, emit) async {
+    onEdit<ToolsReplaced>((event, emit) async {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1117,7 +1172,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         updateIndex: true,
       );
     });
-    on<ToolReordered>((event, emit) {
+    onEdit<ToolReordered>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1151,7 +1206,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         state: current.copyWith(info: current.info.copyWith(tools: tools)),
       );
     });
-    on<DocumentBackgroundsChanged>((event, emit) {
+    onEdit<DocumentBackgroundsChanged>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       final isOffscreen = current.pageName != state.pageName;
@@ -1176,7 +1231,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       }
       _savePageState(emit, state: updated, backgrounds: backgrounds);
     });
-    on<WaypointCreated>((event, emit) {
+    onEdit<WaypointCreated>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1191,7 +1246,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<WaypointChanged>((event, emit) {
+    onEdit<WaypointChanged>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1215,7 +1270,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<WaypointRemoved>((event, emit) async {
+    onEdit<WaypointRemoved>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1233,7 +1288,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<WaypointReordered>((event, emit) {
+    onEdit<WaypointReordered>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1249,7 +1304,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       _savePageState(emit, state: current.copyWith(page: currentDocument));
     });
 
-    on<CollectionRenamed>((event, emit) {
+    onEdit<CollectionRenamed>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1276,7 +1331,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
     });
 
-    on<CollectionElementsRemoved>((event, emit) {
+    onEdit<CollectionElementsRemoved>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1298,9 +1353,10 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
     });
 
-    on<LayerOrderChanged>((event, emit) async {
+    onEdit<LayerOrderChanged>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
+      if (!(embedding?.editable ?? true)) return;
       final isOffscreen = current.pageName != state.pageName;
       final layers = List<DocumentLayer>.from(current.page.layers);
       final layer = layers.firstWhereOrNull((e) => e.id == event.id);
@@ -1320,9 +1376,9 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
         resetAllLayers: true,
       );
-    }, transformer: sequential());
+    });
 
-    on<LayerVisibilityChanged>((event, emit) {
+    onEdit<LayerVisibilityChanged>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       final invisibleLayers = Set<String>.from(current.invisibleLayers);
@@ -1331,15 +1387,22 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       } else {
         invisibleLayers.add(event.id);
       }
-      final newState = current.copyWith(invisibleLayers: invisibleLayers);
+      final newState = current.copyWith(
+        invisibleLayers: invisibleLayers,
+        currentLayer: current.page.drawingLayer(
+          invisibleLayers,
+          preferred: current.currentLayer,
+        ),
+      );
       emit(newState);
       editorController.editorSessionCubit?.updateLayer(
+        currentLayer: newState.currentLayer,
         invisibleLayers: invisibleLayers,
       );
       editorController.rendererCubit.unbake(editorController, newState);
     });
 
-    on<LayerCreated>((event, emit) async {
+    onEdit<LayerCreated>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1354,9 +1417,9 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           ),
         ),
       );
-    }, transformer: sequential());
+    });
 
-    on<LayerChanged>((event, emit) async {
+    onEdit<LayerChanged>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1376,7 +1439,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
     });
 
-    on<LayerRemoved>((event, emit) async {
+    onEdit<LayerRemoved>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1405,9 +1468,9 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
         reset: true,
       );
-    }, transformer: sequential());
+    });
 
-    on<LayersMerged>((event, emit) async {
+    onEdit<LayersMerged>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1440,7 +1503,10 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
             page: current.page.copyWith(layers: newLayers),
             currentLayer:
                 duplicatedIds[current.currentLayer] ??
-                duplicatedIds.values.last,
+                duplicatedIds.values.lastWhereOrNull(
+                  (id) => !invisibleLayers.contains(id),
+                ) ??
+                current.currentLayer,
             invisibleLayers: invisibleLayers,
           ),
           reset: true,
@@ -1448,51 +1514,43 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       }
       if (event.layers.length < 2) return;
       final mainLayer = event.layers.first;
-      final layerIndexes = {
-        for (final entry in layers.asMap().entries) entry.value.id: entry.key,
-      };
-      final mainLayerIndex = layerIndexes[mainLayer];
-      if (mainLayerIndex == null) return;
-      final mergedLayers =
-          event.layers.skip(1).where(layerIndexes.containsKey).toList()
-            ..sort((a, b) => layerIndexes[a]!.compareTo(layerIndexes[b]!));
-      final belowLayers = mergedLayers.where(
-        (element) => (layerIndexes[element] ?? -1) < mainLayerIndex,
-      );
-      final aboveLayers = mergedLayers.where(
-        (element) => (layerIndexes[element] ?? -1) > mainLayerIndex,
-      );
-      var layer = current.page.getLayer(mainLayer);
-      layer = layer.copyWith(
-        content: [
-          ...belowLayers.expand((e) => current.page.getLayer(e).content),
-          ...layer.content,
-          ...aboveLayers.expand((e) => current.page.getLayer(e).content),
-        ],
-      );
-      final newLayers = layers
-          .where((e) => !mergedLayers.contains(e.id))
-          .map((e) => e.id == mainLayer ? layer : e)
-          .toList();
+      final ids = event.layers.toSet();
+      final selected = layers.where((layer) => ids.contains(layer.id)).toList();
+      if (selected.length < 2 || !selected.any((l) => l.id == mainLayer)) {
+        return;
+      }
+      // Preserve paint order regardless of the order of selection.
+      final mergedLayers = selected.map((l) => l.id).nonNulls.toSet()
+        ..remove(mainLayer);
+      final newLayers = [
+        for (final layer in layers)
+          if (layer.id == mainLayer)
+            layer.copyWith(content: selected.expand((l) => l.content).toList())
+          else if (!mergedLayers.contains(layer.id))
+            layer,
+      ];
+      final page = current.page.copyWith(layers: newLayers);
       return _savePageState(
         emit,
         state: current.copyWith(
-          page: current.page.copyWith(layers: newLayers),
+          page: page,
           currentLayer: mergedLayers.contains(current.currentLayer)
-              ? mainLayer
+              ? page.drawingLayer(current.invisibleLayers, preferred: mainLayer)
               : current.currentLayer,
-          invisibleLayers: current.invisibleLayers.difference(
-            mergedLayers.toSet(),
-          ),
+          invisibleLayers: current.invisibleLayers.difference(mergedLayers),
         ),
         reset: true,
       );
-    }, transformer: sequential());
+    });
 
-    on<CurrentLayerChanged>((event, emit) async {
+    onEdit<CurrentLayerChanged>((event, emit) async {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
+      if (!current.isLayerVisible(event.name) ||
+          !current.page.layers.any((layer) => layer.id == event.name)) {
+        return;
+      }
       final newState = current.copyWith(currentLayer: event.name);
       emit(newState);
       editorController.editorSessionCubit?.updateLayer(
@@ -1504,9 +1562,9 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         reset: true,
         resetAllLayers: true,
       );
-    }, transformer: sequential());
+    });
 
-    on<CurrentCollectionChanged>((event, emit) {
+    onEdit<CurrentCollectionChanged>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1516,7 +1574,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
     });
 
-    on<ElementsCollectionChanged>((event, emit) {
+    onEdit<ElementsCollectionChanged>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1537,7 +1595,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         reset: true,
       );
     });
-    on<AreasCreated>((event, emit) async {
+    onEdit<AreasCreated>((event, emit) async {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       final areasByPage = groupBy<AreaPreset, String>(
@@ -1600,8 +1658,8 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         shouldRefresh: () => true,
         reset: shouldRepaint,
       );
-    }, transformer: sequential());
-    on<AreasDuplicated>((event, emit) async {
+    });
+    onEdit<AreasDuplicated>((event, emit) async {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1638,8 +1696,8 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         shouldRefresh: () => currentPageChanged,
         reset: currentPageChanged,
       );
-    }, transformer: sequential());
-    on<AreasRemoved>((event, emit) {
+    });
+    onEdit<AreasRemoved>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1685,7 +1743,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         reset: shouldRepaint,
       );
     });
-    on<AreaChanged>((event, emit) async {
+    onEdit<AreaChanged>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       final isOffscreen = current.pageName != state.pageName;
@@ -1791,7 +1849,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         }
       }
     });
-    on<AreaReordered>((event, emit) {
+    onEdit<AreaReordered>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1806,7 +1864,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final currentDocument = current.page.copyWith(areas: areas);
       _savePageState(emit, state: current.copyWith(page: currentDocument));
     });
-    on<ExportPresetCreated>((event, emit) {
+    onEdit<ExportPresetCreated>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (current.info.getExportPreset(event.name) != null) return;
@@ -1818,7 +1876,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       _saveState(emit, state: current.copyWith(info: currentInfo));
     });
-    on<ExportPresetUpdated>((event, emit) {
+    onEdit<ExportPresetUpdated>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       var currentInfo = current.info;
@@ -1831,7 +1889,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       currentInfo = currentInfo.copyWith(exportPresets: presets);
       _saveState(emit, state: current.copyWith(info: currentInfo));
     });
-    on<ExportPresetRemoved>((event, emit) {
+    onEdit<ExportPresetRemoved>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       var currentInfo = current.info;
@@ -1842,7 +1900,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       _saveState(emit, state: current.copyWith(info: currentInfo));
     });
-    on<CurrentAreaChanged>((event, emit) {
+    onEdit<CurrentAreaChanged>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (event.pageName != null && event.pageName != current.pageName) return;
@@ -1850,7 +1908,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       emit(current.copyWith(currentAreaName: event.name));
       delayedBake();
     });
-    on<PackAdded>((event, emit) {
+    onEdit<PackAdded>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1866,7 +1924,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         state: current.copyWith(data: current.data.setBundledPack(pack)),
       );
     });
-    on<PackUpdated>((event, emit) {
+    onEdit<PackUpdated>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1875,7 +1933,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         state: current.copyWith(data: current.data.setBundledPack(event.pack)),
       );
     });
-    on<PackRemoved>((event, emit) {
+    onEdit<PackRemoved>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1886,7 +1944,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<AnimationAdded>((event, emit) {
+    onEdit<AnimationAdded>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1897,7 +1955,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       _savePageState(emit, state: current.copyWith(page: currentDocument));
     });
-    on<AnimationUpdated>((event, emit) {
+    onEdit<AnimationUpdated>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1911,7 +1969,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       _savePageState(emit, state: current.copyWith(page: currentDocument));
     });
-    on<AnimationRemoved>((event, emit) {
+    onEdit<AnimationRemoved>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
@@ -1922,7 +1980,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       _savePageState(emit, state: current.copyWith(page: currentDocument));
     });
-    on<PresentationModeEntered>((event, emit) {
+    onEdit<PresentationModeEntered>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       final newState = DocumentPresentationState(
@@ -1938,19 +1996,19 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       emit(newState);
     });
-    on<PresentationModeExited>((event, emit) {
+    onEdit<PresentationModeExited>((event, emit) {
       final current = state;
       if (current is! DocumentPresentationState) return;
       emit(current.oldState);
       editorController.toolCubit.changeTool(editorController, this);
       setFullScreen(current.fullScreen);
     });
-    on<PresentationTick>((event, emit) {
+    onEdit<PresentationTick>((event, emit) {
       final current = state;
       if (current is! DocumentPresentationState) return;
       emit(current.copyWith(frame: event.tick));
     });
-    on<AssetUpdated>((event, emit) {
+    onEdit<AssetUpdated>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       var data = current.data;
@@ -1974,12 +2032,14 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         reset: updatedRenderers.isNotEmpty,
       );
     });
-    on<ElementsLayerConverted>((event, emit) {
+    onEdit<ElementsLayerConverted>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
+      if (!(embedding?.editable ?? true)) return;
       final elements = current.page.content
           .where((element) => event.elements.contains(element.id))
           .toList();
+      if (elements.isEmpty) return;
       final newLayer = DocumentLayer(
         id: createUniqueId(),
         name: event.name,
@@ -1995,9 +2055,10 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       newPage = newPage.copyWith(layers: [...newPage.layers, newLayer]);
       _savePageState(emit, state: current.copyWith(page: newPage), reset: true);
     });
-    on<ElementsLayerMoved>((event, emit) {
+    onEdit<ElementsLayerMoved>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
+      if (!(embedding?.editable ?? true)) return;
       final layers = current.page.layers;
       final target = layers.singleWhereOrNull(
         (layer) => layer.id == event.layerId,
@@ -2023,7 +2084,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       });
       _savePageState(emit, state: current.copyWith(page: newPage), reset: true);
     });
-    on<EncryptionChanged>((event, emit) {
+    onEdit<EncryptionChanged>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       var data = current.data;
@@ -2037,7 +2098,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
     });
-    on<DocumentRebuilt>((event, emit) {
+    onEdit<DocumentRebuilt>((event, emit) {
       var state = this.state;
       if (state is! DocumentLoadSuccess) return;
       final data = NoteData.fromData(event.data);
@@ -2074,16 +2135,6 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     });
   }
 
-  @override
-  void onTransition(
-    covariant Transition<ReplayEvent, DocumentState> transition,
-  ) {
-    if (transition.event is! DocumentEvent) {
-      networkingService?.testForInits(transition.nextState);
-    }
-    super.onTransition(transition);
-  }
-
   Future<void> _savePageState(
     Emitter<DocumentState> emit, {
     required DocumentLoadSuccess state,
@@ -2108,6 +2159,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           data: data,
           page: page,
           info: info,
+          invisibleLayers: state.invisibleLayers,
           currentAreaName:
               current.currentAreaName.isEmpty ||
                   page.areas.any((area) => area.name == current.currentAreaName)
@@ -2210,6 +2262,11 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     if (cameraPosition != null) {
       transformCubit.teleport(cameraPosition.toOffset(), cameraZoom);
     }
+    // A view change (navigation, selection, presentation frames) must
+    // neither consume an undo step nor invalidate an existing redo.
+    if (documentChanged && oldState != null && !emit.isDone) {
+      documentChanged = _recordEdit(oldState, state);
+    }
     emit(state);
     if (oldState != null && oldState.pageName != state.pageName) {
       networkingService?.onPageChanged();
@@ -2232,12 +2289,9 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   }
 
   @override
-  void onEvent(ReplayEvent event) {
+  void onEvent(DocumentEvent event) {
     super.onEvent(event);
-
-    if (event is DocumentEvent) {
-      networkingService?.onEvent(event);
-    }
+    networkingService?.onEvent(event);
   }
 
   Future<void> refresh({bool allowBake = true}) async {
@@ -2440,7 +2494,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         listEquals(current.data.getThumbnail(), bytes)) {
       return;
     }
-    emit(current.copyWith(data: current.data.setThumbnail(bytes)));
+    _publishSnapshot(current.copyWith(data: current.data.setThumbnail(bytes)));
     editorController.saveCubit.setSaveState(saved: SaveState.unsaved);
     await editorController.saveCubit.save(
       this,
@@ -2528,7 +2582,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     _editorController = null;
     _assetService = null;
     if (currentState is DocumentLoaded && !isClosed) {
-      emit(
+      _publishSnapshot(
         DocumentLoadInProgress(
           fileSystem: currentState.fileSystem,
           windowCubit: currentState.windowCubit,
@@ -2686,19 +2740,19 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   bool get canSendRedo =>
       networkingService?.state is ClientNetworkState || canRedo;
 
-  void sendUndo() => _afterElementEdits(() {
+  void sendUndo() => _afterDocumentEdits(() {
     if (canSendUndo && !(networkingService?.sendUndo() ?? false)) undo();
   });
 
-  void sendRedo() => _afterElementEdits(() {
+  void sendRedo() => _afterDocumentEdits(() {
     if (canSendRedo && !(networkingService?.sendRedo() ?? false)) redo();
   });
 
-  void _afterElementEdits(VoidCallback action) {
-    // Let the bloc deliver element events submitted in the current turn.
+  void _afterDocumentEdits(VoidCallback action) {
+    // Let the bloc deliver document events submitted in the current turn.
     Timer.run(
       () => unawaited(
-        _elementEdits.synchronized(() {
+        _documentEdits.synchronized(() {
           if (!isClosed) action();
         }),
       ),
@@ -2706,32 +2760,55 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   }
 
   @override
-  void undo() {
-    final previous = state;
-    super.undo();
-    _onHistoryRestored(previous);
-  }
-
-  @override
-  void redo() {
-    final previous = state;
-    super.redo();
-    _onHistoryRestored(previous);
-  }
-
-  void _onHistoryRestored(DocumentState previous) {
-    final controller = _editorController;
-    if (identical(previous, state) || controller == null) return;
-    final restored = state;
-    if (restored is DocumentLoadSuccess) {
-      controller.editorSessionCubit
-        ?..updatePage(restored.pageName)
-        ..updateLayer(
-          currentLayer: restored.currentLayer,
-          currentCollection: restored.currentCollection,
-          invisibleLayers: restored.invisibleLayers,
-        );
+  void _restoreEdit(DocumentLoadSuccess restored, DocumentLoadSuccess from) {
+    final current = state as DocumentLoadSuccess;
+    final controller = editorController;
+    // Visibility belongs to the session across all pages. Replay only the
+    // change in visibility caused by deleting, copying or merging layers.
+    final hidden = {...current.invisibleLayers}
+      ..removeAll(from.invisibleLayers.difference(restored.invisibleLayers))
+      ..addAll(restored.invisibleLayers.difference(from.invisibleLayers));
+    final layers = restored.page.layers.map((layer) => layer.id).toSet();
+    if (from.pageName == restored.pageName) {
+      hidden.removeAll(
+        from.page.layers
+            .map((layer) => layer.id)
+            .where((id) => !layers.contains(id)),
+      );
     }
+    final samePage = current.pageName == restored.pageName;
+    final layer =
+        samePage &&
+            from.currentLayer == restored.currentLayer &&
+            layers.contains(current.currentLayer)
+        ? current.currentLayer
+        : restored.currentLayer;
+    final area = current.currentAreaName;
+    restored = restored.copyWith(
+      invisibleLayers: hidden,
+      currentLayer: hidden.contains(layer)
+          ? restored.page.drawingLayer(hidden)
+          : layer,
+      currentCollection: from.currentCollection == restored.currentCollection
+          ? current.currentCollection
+          : restored.currentCollection,
+      currentAreaName:
+          samePage &&
+              from.currentAreaName == restored.currentAreaName &&
+              (area.isEmpty || restored.page.getAreaByName(area) != null)
+          ? area
+          : restored.currentAreaName,
+    );
+    _publishSnapshot(restored);
+    networkingService?.testForInits(restored);
+    if (!samePage) networkingService?.onPageChanged();
+    controller.editorSessionCubit
+      ?..updatePage(restored.pageName)
+      ..updateLayer(
+        currentLayer: restored.currentLayer,
+        currentCollection: restored.currentCollection,
+        invisibleLayers: restored.invisibleLayers,
+      );
     controller.toolCubit.state.handler.onDocumentRestored(this);
     _scheduleHistoryReload();
     controller.markDocumentChanged(this);

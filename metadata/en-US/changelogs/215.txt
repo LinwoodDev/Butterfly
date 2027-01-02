@@ -1,3 +1,6 @@
+* Keep undo and redo history when navigating, selecting layers or giving a presentation
+* Preserve page edits made during image imports and keep selections in layer order
+* Keep drawing on visible layers and separate layer visibility on copied and imported pages
 * Keep stars, recent files and offline pins in sync when moving or deleting documents
 * Keep backup history local and remove unavailable connections from favorites and settings
 * Report clipboard errors and cancel pending pastes after changing pages or layers

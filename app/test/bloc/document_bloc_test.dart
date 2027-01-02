@@ -468,6 +468,45 @@ void main() {
   });
 
   test(
+    'arranging a selection preserves its order and layer boundaries',
+    () async {
+      final shape = ShapeElement(
+        firstPosition: const Point(20, 20),
+        secondPosition: const Point(60, 60),
+      );
+      bloc.add(
+        ElementsCreated([
+          for (final id in ['a', 'b', 'c']) shape.copyWith(id: id),
+        ]),
+      );
+      await _settleBlocEvents();
+      bloc.add(const LayerCreated(id: 'top'));
+      await _settleBlocEvents();
+      bloc.add(ElementsCreated([shape.copyWith(id: 'd')], layer: 'top'));
+      await _settleBlocEvents();
+
+      Future<void> arrange(
+        Arrangement action,
+        List<String> ids,
+        String order,
+      ) async {
+        bloc.add(ElementsArranged(action, ids));
+        await _settleBlocEvents();
+        expect(bloc.state.page!.content.map((e) => e.id).join(), order);
+        expect(
+          editorController.rendererCubit.renderers.map((r) => r.id).join(),
+          order,
+        );
+      }
+
+      await arrange(.back, ['b', 'c'], 'bcad');
+      await arrange(.front, ['c', 'b'], 'abcd');
+      await arrange(.forward, ['c'], 'abcd');
+      await arrange(.backward, ['b', 'c'], 'bcad');
+    },
+  );
+
+  test(
     'issue #1424: bringing a moved element to front keeps its new position',
     () async {
       final back = ShapeElement(
@@ -1843,38 +1882,39 @@ void main() {
     expect(state.page.areas, isEmpty);
   });
 
+  Future<DocumentLoadSuccess> send(DocumentEvent event) async {
+    final change = bloc.stream.first;
+    bloc.add(event);
+    final state = await change;
+    await _settleBlocEvents();
+    return state as DocumentLoadSuccess;
+  }
+
   Future<void> drawTwoLayers() async {
     await bloc.load();
-    void draw(String id, double y) => bloc.add(
+    Future<DocumentLoadSuccess> draw(String id, double y) => send(
       ElementsCreated([
         PenElement(id: id, points: [PathPoint(10, y), PathPoint(90, y)]),
       ]),
     );
-    draw('bottom', 30);
-    await _settleBlocEvents();
-    bloc.add(const LayerCreated(id: 'top'));
-    await _settleBlocEvents();
-    bloc.add(const CurrentLayerChanged('top'));
-    await _settleBlocEvents();
-    draw('top-stroke', 70);
-    await _settleBlocEvents();
+    await draw('bottom', 30);
+    await send(const LayerCreated(id: 'top'));
+    await send(const CurrentLayerChanged('top'));
+    await draw('top-stroke', 70);
   }
 
   test(
-    'removing the active layer sends new strokes to a visible layer',
+    'hiding or removing the active layer keeps new strokes visible',
     () async {
       await drawTwoLayers();
-      bloc.add(const LayerVisibilityChanged('top', false));
-      await _settleBlocEvents();
-      bloc.add(const LayerCreated(id: 'active'));
-      await _settleBlocEvents();
-      bloc.add(const CurrentLayerChanged('active'));
-      await _settleBlocEvents();
-      bloc.add(const LayerRemoved('active'));
-      await _settleBlocEvents();
-      bloc.add(ElementsCreated([PenElement(id: 'new-stroke')]));
-      await _settleBlocEvents();
-      final state = bloc.state as DocumentLoadSuccess;
+      await send(const LayerVisibilityChanged('top', false));
+      expect(bloc.state.currentLayer, 'second-page-layer');
+      await send(const LayersMerged(['top'], true));
+      expect(bloc.state.currentLayer, 'second-page-layer');
+      await send(const LayerCreated(id: 'active'));
+      await send(const CurrentLayerChanged('active'));
+      await send(const LayerRemoved('active'));
+      final state = await send(ElementsCreated([PenElement(id: 'new-stroke')]));
       expect(state.currentLayer, 'second-page-layer');
       expect(state.getLayer().content.last.id, 'new-stroke');
       expect(state.isLayerVisible('top'), isFalse);
@@ -2173,13 +2213,30 @@ void main() {
     },
   );
 
-  Future<DocumentLoadSuccess> send(DocumentEvent event) async {
-    final change = bloc.stream.first;
-    bloc.add(event);
-    final state = await change;
-    await _settleBlocEvents();
-    return state as DocumentLoadSuccess;
-  }
+  test(
+    'navigation and layer selection keep redo until the next edit',
+    () async {
+      final other = bloc.state.data!.getPages(true).first;
+      await send(PageChanged(other));
+      expect(bloc.canUndo, isFalse);
+      await send(const LayerCreated(id: 'ink'));
+      await send(const CurrentLayerChanged('ink'));
+      await send(ElementsCreated([PenElement(id: 'stroke')]));
+      await send(const CurrentLayerChanged('first-page-layer'));
+      bloc.undo();
+      expect(bloc.state.page!.content, isEmpty);
+      await send(const LayerVisibilityChanged('ink', false));
+      await send(const LayerChanged('ink', name: ''));
+      expect(bloc.canRedo, isTrue);
+      bloc.redo();
+      expect(bloc.state.page!.content.single.id, 'stroke');
+      expect(bloc.state.currentLayer, 'first-page-layer');
+      expect((bloc.state as DocumentLoadSuccess).invisibleLayers, {'ink'});
+      bloc.undo();
+      await send(ElementsCreated([PenElement(id: 'replacement')]));
+      expect(bloc.canRedo, isFalse);
+    },
+  );
 
   // Drafts can emit intermediate states before the requested page is active.
   Future<DocumentLoadSuccess> switchPage(String name) async {
@@ -2269,6 +2326,11 @@ void main() {
     await send(const LayerVisibilityChanged('second-page-layer', false));
     final target = await send(PageChanged(first));
     expect(target.currentLayer, 'first-page-layer');
+    final copy = await send(LayersMerged(['second-page-layer'], true, second));
+    final duplicate = copy.data.getPage(second)!.layers.last.id!;
+    expect(duplicate, isNot('second-page-layer'));
+    expect(copy.isLayerVisible(duplicate), isFalse);
+    await send(LayerRemoved(duplicate, pageName: second));
     final edited = await send(ElementsCreated([PenElement(id: 'drawn')]));
     expect(edited.page.layers.single.content.single.id, 'drawn');
     final session = EditorSessionCubit.buildInitial(
@@ -2325,6 +2387,13 @@ void main() {
     await selectMiddle('a');
     await send(PageChanged(first));
     await selectMiddle('b');
+    final edited = await send(
+      ElementsCreated([PenElement(id: 'late')], pageName: second),
+    );
+    expect(
+      edited.data.getPage(second)!.getLayer('a').content.single.id,
+      'late',
+    );
     expect((await send(PageChanged(second))).currentLayer, 'a');
     expect((await send(PageChanged(first))).currentLayer, 'b');
     await send(const LayerVisibilityChanged('a', false));
@@ -2355,12 +2424,19 @@ void main() {
       bloc.add(const PresentationModeEntered(AnimationTrack(), false));
       final state = await change as DocumentPresentationState;
       expect(state.invisibleLayers, {'top'});
-      final frame = state.copyWith(frame: 1);
+      final tick = bloc.stream.first;
+      bloc.add(const PresentationTick(1));
+      final frame = await tick as DocumentPresentationState;
       expect(frame.invisibleLayers, {'top'});
       expect(state.info, edited.info);
       final saved = (await frame.saveData()).getInfo()!;
       expect(saved.tools.last.id, 'pending');
       expect(saved.exportPresets.last.name, 'Poster');
+      expect(bloc.canUndo, isFalse);
+      await send(const PresentationModeExited());
+      bloc.undo();
+      expect(bloc.state, isA<DocumentLoadSuccess>());
+      expect(bloc.state.info!.exportPresets, isEmpty);
     },
   );
 
@@ -2493,6 +2569,32 @@ void main() {
         '',
       ]);
       expect(preset.areas.first.quality, 2);
+    },
+  );
+
+  test(
+    'renaming a page during image import keeps both edits on disk',
+    () async {
+      final oldId = bloc.state.pageName!;
+      final edits = bloc.stream.cast<DocumentLoadSuccess>().take(2).toList();
+      bloc
+        ..add(
+          ElementsCreated([
+            ImageElement(
+              id: 'photo',
+              source: Uri.dataFromBytes(
+                img.encodePng(img.Image(width: 1, height: 1)),
+                mimeType: 'image/png',
+              ).toString(),
+              width: 1,
+              height: 1,
+            ),
+          ]),
+        )
+        ..add(PageRenamed(oldId, 'Updated'));
+      final saved = NoteData.fromData(await (await edits).last.saveBytes());
+      expect(saved.getPages(), ['Page 1', 'Updated']);
+      expect(saved.getPage('Updated')!.content.single.id, 'photo');
     },
   );
 

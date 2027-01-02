@@ -151,6 +151,7 @@ void main() {
 
     state = bloc.state as DocumentLoadSuccess;
     expect(state.page.getLayer('top').name, 'Renamed');
+    expect(find.text('Renamed'), findsOneWidget);
     expect(state.isLayerVisible('bottom'), isFalse);
     expect(state.page.layers.map((layer) => layer.id), [
       'top',

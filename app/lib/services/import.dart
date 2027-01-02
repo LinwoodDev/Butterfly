@@ -267,7 +267,7 @@ class ImportResult {
           layer.content,
           assets: importAssets,
         );
-        layers.add(layer.copyWith(content: imported));
+        layers.add(layer.copyWith(id: createUniqueId(), content: imported));
       }
       final (updated, id) = document.addPage(
         page.copyWith(layers: layers),
@@ -364,7 +364,7 @@ class ImportResult {
       }
       if (layout.pages.isNotEmpty) {
         bloc.add(
-          PagesAdded(
+          CopiedPages(
             [
               for (final (name, page) in layout.pages)
                 PageAddedDetails(page: page, name: name),
