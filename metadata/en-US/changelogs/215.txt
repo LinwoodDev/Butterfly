@@ -1,3 +1,6 @@
+* Preserve image formats and stretched image dimensions in SVG exports
+* Keep embedded images and their displayed sizes in Xournal++ exports
+* Restore stroke and fill colors in older stamps and tool presets
 * Re-export SVGs before sharing to exclude hidden parts of PDF pages
 * Stop backups on read errors and exclude previous backups
 * Sync all connections and report failed transfers

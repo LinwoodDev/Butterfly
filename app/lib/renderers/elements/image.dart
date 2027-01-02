@@ -17,43 +17,13 @@ class ImageRenderer extends Renderer<ImageElement> {
          ownsValue: ownsImage,
        );
 
-  Offset get _signedSize {
-    final constraints = element.constraints;
-    var width = element.width;
-    var height = element.height;
-    if (constraints is ScaledElementConstraints) {
-      width *= constraints.scaleX == 0 ? 1 : constraints.scaleX;
-      height *= constraints.scaleY == 0 ? 1 : constraints.scaleY;
-    } else if (constraints is FixedElementConstraints) {
-      width = constraints.width == 0 ? width : constraints.width;
-      height = constraints.height == 0 ? height : constraints.height;
-    } else if (constraints is DynamicElementConstraints) {
-      width = constraints.width;
-      height = constraints.height;
-      final ratio = constraints.aspectRatio;
-      if (ratio != 0) {
-        if (width == 0) width = height * ratio;
-        if (height == 0) height = width / ratio;
-      }
-      if (constraints.includeArea) {
-        final areaRect = area?.rect;
-        if (areaRect == null) {
-          width = element.width;
-          height = element.height;
-        } else {
-          final right = element.position.x + element.width;
-          final areaWidth = min(areaRect.right, right) - element.position.x;
-          width = areaWidth <= 0 ? element.width : areaWidth;
-          final bottom = element.position.y + element.height;
-          final areaHeight = min(areaRect.bottom, bottom) - element.position.y;
-          height = areaHeight <= 0 ? element.height : areaHeight;
-        }
-      }
-      if (width == 0) width = element.width;
-      if (height == 0) height = element.height;
-    }
-    return Offset(width, height);
-  }
+  Offset get _signedSize => element.constraints
+      .signedSize(
+        element.width,
+        element.height,
+        available: area == null ? null : area!.second - element.position,
+      )
+      .toOffset();
 
   @override
   bool onAssetUpdate(
@@ -119,10 +89,12 @@ class ImageRenderer extends Renderer<ImageElement> {
     final bounds = rect;
     if (!bounds.overlaps(viewportRect)) return;
     final signedSize = _signedSize;
+    final data = element.getUriData(document);
+    if (data == null) return;
     addSvgImage(
       xml,
       bounds,
-      element.getUriData(document, 'image/png').toString(),
+      data.toString(),
       flipX: signedSize.dx < 0,
       flipY: signedSize.dy < 0,
     );

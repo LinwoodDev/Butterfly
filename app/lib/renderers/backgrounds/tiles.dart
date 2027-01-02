@@ -16,3 +16,34 @@ void _drawTiles(Canvas canvas, ui.Image image, Size tile, Rect viewport) {
   canvas.drawRect(viewport, Paint()..shader = shader);
   shader.dispose();
 }
+
+void _addSvgTiles(XmlDocument xml, UriData? data, Size tile, Rect viewport) {
+  if (data == null || tile.isEmpty) return;
+  final svg = xml.getOrCreateElement('svg');
+  final id = 'background-${createUniqueId()}';
+  final dimensions = {'width': '${tile.width}', 'height': '${tile.height}'};
+  final pattern = svg
+      .getOrCreateElement('defs')
+      .createElement(
+        'pattern',
+        attributes: {'id': id, 'patternUnits': 'userSpaceOnUse', ...dimensions},
+      );
+  pattern.createElement(
+    'image',
+    attributes: {
+      'xlink:href': data.toString(),
+      'preserveAspectRatio': 'none',
+      ...dimensions,
+    },
+  );
+  svg.createElement(
+    'rect',
+    attributes: {
+      'x': '${viewport.left}',
+      'y': '${viewport.top}',
+      'width': '${viewport.width}',
+      'height': '${viewport.height}',
+      'fill': 'url(#$id)',
+    },
+  );
+}

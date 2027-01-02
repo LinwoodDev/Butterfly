@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/helpers/element.dart';
+import 'package:butterfly/models/export_format.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
@@ -16,28 +17,26 @@ class ExportService(final BuildContext context, [final DocumentBloc? bloc]) {
   NoteData? _getDocument() => _getState()?.data;
   EditorController? get editorController => bloc?.editorController;
 
-  bool isExportable(PadElement element) => getExportInfo(element) != null;
-
-  (String, String, String)? getExportInfo(PadElement element) =>
-      switch (element) {
-        ImageElement _ => ('image/png', 'png', ''),
-        SvgElement _ => ('image/svg', 'svg', ''),
-        MarkdownElement _ => ('text/markdown', 'md', ''),
-        _ => null,
-      };
+  bool isExportable(PadElement element) =>
+      element is ImageElement ||
+      element is SvgElement ||
+      element is MarkdownElement;
 
   Future<void> export(PadElement element) async {
-    final info = getExportInfo(element);
-    if (info == null) return;
     final data = await getData(element);
     if (data == null) return;
-    final (mimeType, fileExtension, uniformTypeIdentifier) = info;
+    final format = switch (element) {
+      ImageElement() => ExportFormat.fromImage(data),
+      SvgElement() => ExportFormat.svg,
+      _ => null,
+    };
     return exportFile(
       context: context,
       bytes: data,
-      fileExtension: fileExtension,
-      mimeType: mimeType,
-      uniformTypeIdentifier: uniformTypeIdentifier,
+      fileExtension: format?.name ?? 'md',
+      mimeType: format?.mimeType ?? 'text/markdown',
+      uniformTypeIdentifier:
+          format?.uniformTypeIdentifier ?? 'public.plain-text',
       fileName: 'output',
       label: AppLocalizations.of(context).export,
     );

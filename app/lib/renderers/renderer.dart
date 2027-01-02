@@ -12,6 +12,7 @@ import 'package:butterfly/helpers/markdown/latex.dart';
 import 'package:butterfly/helpers/rect.dart';
 import 'package:butterfly/helpers/point.dart';
 import 'package:butterfly/helpers/svg.dart';
+import 'package:butterfly/models/export_format.dart';
 import 'package:butterfly/visualizer/element.dart';
 import 'package:butterfly/visualizer/text.dart';
 import 'package:butterfly/widgets/context_menu.dart';
@@ -206,15 +207,10 @@ class ElementPaintRenderer {
         base64: true,
       );
     } else {
-      final mimeType = switch (img.findDecoderForData(data)?.format) {
-        img.ImageFormat.jpg => 'image/jpeg',
-        img.ImageFormat.gif => 'image/gif',
-        img.ImageFormat.webp => 'image/webp',
-        img.ImageFormat.bmp => 'image/bmp',
-        img.ImageFormat.ico => 'image/x-icon',
-        _ => 'image/png',
-      };
-      imageData = UriData.fromBytes(data, mimeType: mimeType);
+      imageData = UriData.fromBytes(
+        data,
+        mimeType: ExportFormat.fromImage(data).mimeType,
+      );
     }
 
     final width = '${tile.width * scale}';

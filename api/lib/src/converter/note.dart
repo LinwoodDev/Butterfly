@@ -231,12 +231,21 @@ class _EntryMigration {
     return {'type': 'solid', 'color': value};
   }
 
+  void migratePaint(Map data, String source, String target, int fallback) {
+    if (data[target] != null) return;
+    // Older migrations skipped stamp elements and presets. On current
+    // documents only repair entries that still carry a legacy color.
+    if (version >= 13 && data[source] is! int) return;
+    data[target] = solidPaint(data[source], fallback);
+    changed = true;
+  }
+
   void updateShapeFill(Map? shape) {
     if (shape == null) return;
     if (!const ['circle', 'rectangle', 'triangle'].contains(shape['type'])) {
       return;
     }
-    shape['fillPaint'] ??= solidPaint(shape['fillColor'], 0x00000000);
+    migratePaint(shape, 'fillColor', 'fillPaint', 0x00000000);
   }
 
   void updateProperty(
@@ -267,10 +276,9 @@ class _EntryMigration {
       changed = true;
       property['paint'] = solidPaint(SRGBColor.transparent.value);
     }
-    if (version >= 13) return;
-    property['paint'] ??= solidPaint(property['color']);
+    migratePaint(property, 'color', 'paint', 0xFF000000);
     if (hasFill) {
-      property['fillPaint'] ??= solidPaint(property['fill'], 0x00000000);
+      migratePaint(property, 'fill', 'fillPaint', 0x00000000);
     }
     if (hasShape) {
       updateShapeFill(property['shape'] as Map?);
@@ -302,6 +310,7 @@ class _EntryMigration {
         }
       case 'stamp':
         resolvePackAsset(item, 'component', kComponentsArchiveDirectory);
+        updateItems(item['component']?['item']?['elements']);
       case 'pathEraser':
         changed = true;
         item['type'] = 'eraser';

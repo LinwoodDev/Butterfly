@@ -7,6 +7,7 @@ import 'package:butterfly/api/image.dart';
 import 'package:butterfly/api/save.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/helpers/pdf.dart';
+import 'package:butterfly/models/export_format.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/foundation.dart';
@@ -14,24 +15,7 @@ import 'package:image/image.dart' as img;
 import 'package:pdfrx/pdfrx.dart';
 import 'package:synchronized/synchronized.dart';
 
-enum ExportFormat {
-  png('image/png', 'public.png'),
-  jpg('image/jpeg', 'public.jpeg'),
-  webp('image/webp', 'org.webmproject.webp'),
-  svg('image/svg+xml', 'public.svg-image'),
-  pdf('application/pdf', 'com.adobe.pdf'),
-  tiff('image/tiff', 'public.tiff'),
-  gif('image/gif', 'com.compuserve.gif'),
-  bmp('image/bmp', 'com.microsoft.bmp'),
-  tga('image/x-tga', 'com.truevision.tga-image'),
-  ico('image/vnd.microsoft.icon', 'com.microsoft.ico'),
-  cur('image/x-icon', 'com.microsoft.cur'),
-  pvr('image/x-pvr', 'public.data');
-
-  const ExportFormat(this.mimeType, this.uniformTypeIdentifier);
-  final String mimeType, uniformTypeIdentifier;
-  String get label => this == webp ? 'WebP' : name.toUpperCase();
-}
+export 'package:butterfly/models/export_format.dart';
 
 enum PngExportCompression {
   automatic(null),

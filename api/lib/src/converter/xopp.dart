@@ -410,47 +410,57 @@ void _exportLabel(
   );
 }
 
-Uint8List? _assetData(NoteData document, SourcedElement element) =>
-    document.getAsset(Uri.parse(element.source).path);
-
 void _exportImage(
   XmlBuilder builder,
   NoteData document,
-  ImageElement element,
-  Point<double> offset,
+  PadElement element,
+  DocumentPage page,
+  Area? area,
 ) {
-  final imageData = _assetData(document, element);
-  if (imageData == null) return;
-  final attributes = _preservedAttributes(element)
-    ..['left'] = (element.position.x - offset.x).toString()
-    ..['top'] = (element.position.y - offset.y).toString()
-    ..['right'] = (element.position.x - offset.x + element.width).toString()
-    ..['bottom'] = (element.position.y - offset.y + element.height).toString();
-  builder.element(
-    'image',
-    attributes: attributes,
-    nest: () => builder.text(base64Encode(imageData)),
-  );
-}
+  final (position, width, height, constraints, source) = switch (element) {
+    ImageElement e => (e.position, e.width, e.height, e.constraints, e.source),
+    PdfElement e => (e.position, e.width, e.height, e.constraints, e.source),
+    _ => throw ArgumentError.value(element),
+  };
+  bool overlaps(Area target, Point<double> size) {
+    final bounds = Rectangle.fromPoints(position, position + size);
+    return bounds.left < target.second.x &&
+        bounds.right > target.position.x &&
+        bounds.top < target.second.y &&
+        bounds.bottom > target.position.y;
+  }
 
-void _exportTexImage(
-  XmlBuilder builder,
-  NoteData document,
-  PdfElement element,
-  Point<double> offset,
-) {
-  final pdfData = _assetData(document, element);
-  if (pdfData == null) return;
+  var size = constraints.signedSize(width, height);
+  if (constraints is DynamicElementConstraints && constraints.includeArea) {
+    final owner = page.areas.where((a) => overlaps(a, size)).firstOrNull;
+    if (owner != null) {
+      size = constraints.signedSize(
+        width,
+        height,
+        available: owner.second - position,
+      );
+    }
+  }
+  if (area != null && !overlaps(area, size)) return;
+  final offset = area?.position ?? const Point<double>(0, 0);
+  final uri = Uri.tryParse(source);
+  if (uri == null) return;
+  final bytes = uri.hasScheme && !uri.isScheme('file')
+      ? uri.data?.contentAsBytes()
+      : document.getAsset(uri.path);
+  if (bytes == null) return;
+  final origin = position - offset;
   final attributes = _preservedAttributes(element)
-    ..['left'] = (element.position.x - offset.x).toString()
-    ..['top'] = (element.position.y - offset.y).toString()
-    ..['right'] = (element.position.x - offset.x + element.width).toString()
-    ..['bottom'] = (element.position.y - offset.y + element.height).toString()
-    ..putIfAbsent('text', () => '');
+    ..['left'] = origin.x.toString()
+    ..['top'] = origin.y.toString()
+    ..['right'] = (origin.x + size.x).toString()
+    ..['bottom'] = (origin.y + size.y).toString();
+  final tex = element is PdfElement;
+  if (tex) attributes.putIfAbsent('text', () => '');
   builder.element(
-    'teximage',
+    tex ? 'teximage' : 'image',
     attributes: attributes,
-    nest: () => builder.text(base64Encode(pdfData)),
+    nest: () => builder.text(base64Encode(bytes)),
   );
 }
 
@@ -511,12 +521,6 @@ bool _isInArea(PadElement element, Area? area) {
           position.x <= right &&
           position.y >= top &&
           position.y <= bottom,
-    ImageElement(:final position, :final width, :final height) ||
-    PdfElement(
-      :final position,
-      :final width,
-      :final height,
-    ) => overlaps(position.x, position.y, width, height),
     _ => false,
   };
 }
@@ -566,19 +570,24 @@ String _buildXoppXml(NoteData document) {
                   'layer',
                   attributes: attributes,
                   nest: () {
-                    for (final element in layer.content.where(
-                      (element) => _isInArea(element, pageArea),
-                    )) {
+                    for (final element in layer.content) {
                       switch (element) {
+                        case ImageElement():
+                        case PdfElement()
+                            when element.extra[_xoppTypeKey] == 'teximage':
+                          _exportImage(
+                            builder,
+                            document,
+                            element,
+                            page,
+                            pageArea,
+                          );
                         case PenElement e:
+                          if (!_isInArea(element, pageArea)) continue;
                           _exportStroke(builder, e, pageOffset);
                         case LabelElement e:
+                          if (!_isInArea(element, pageArea)) continue;
                           _exportLabel(builder, e, pageOffset);
-                        case ImageElement e:
-                          _exportImage(builder, document, e, pageOffset);
-                        case PdfElement e
-                            when e.extra[_xoppTypeKey] == 'teximage':
-                          _exportTexImage(builder, document, e, pageOffset);
                         default:
                           break;
                       }

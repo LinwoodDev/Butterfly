@@ -21,7 +21,6 @@ void addSvgImage(
   String href, {
   required bool flipX,
   required bool flipY,
-  bool preserveAspectRatio = true,
 }) {
   final transform = flipX || flipY
       ? 'translate(${flipX ? bounds.left + bounds.right : 0} '
@@ -38,7 +37,7 @@ void addSvgImage(
           'width': '${bounds.width}px',
           'height': '${bounds.height}px',
           'xlink:href': href,
-          if (!preserveAspectRatio) 'preserveAspectRatio': 'none',
+          'preserveAspectRatio': 'none',
           'transform': ?transform,
         },
       );

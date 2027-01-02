@@ -42,10 +42,12 @@ void main() {
   Future<XmlElement> export(
     PadElement element, {
     List<PadElement> others = const [],
+    List<Background> backgrounds = const [],
     NoteData? data,
   }) async {
     final document = data ?? NoteData(Archive());
     final page = DocumentPage(
+      backgrounds: backgrounds,
       layers: [
         DocumentLayer(id: 'layer', content: [element, ...others]),
       ],
@@ -60,6 +62,9 @@ void main() {
     );
     final renderer = RendererCubit(MockSettingsCubit());
     addTearDown(() async {
+      for (final item in viewport.backgrounds) {
+        item.dispose();
+      }
       for (final item in viewport.unbakedElements) {
         item.dispose();
       }
@@ -421,6 +426,29 @@ void main() {
     final ellipse = svg.findAllElements('ellipse').single;
     expect(ellipse.getAttribute('rx'), '15.0');
     expect(ellipse.getAttribute('ry'), '10.0');
+  });
+
+  test('SVG preserves JPEGs and independent background scales', () async {
+    final jpeg = img.encodeJpg(img.Image(width: 8, height: 6));
+    final (note, path) = NoteData(Archive()).importImage(jpeg, 'jpg');
+    final svg = await export(
+      ImageElement(width: 8, height: 12, source: path),
+      data: note,
+      backgrounds: [
+        Background.image(source: path, width: 8, height: 6, scaleX: 2),
+      ],
+    );
+    final images = svg.findAllElements('image');
+    expect(images, hasLength(2));
+    for (final image in images) {
+      final data = Uri.parse(image.getAttribute('xlink:href')!).data!;
+      expect(data.mimeType, 'image/jpeg');
+      expect(data.contentAsBytes(), jpeg);
+      expect(image.getAttribute('preserveAspectRatio'), 'none');
+    }
+    final tile = svg.findAllElements('pattern').single.getElement('image')!;
+    expect(double.parse(tile.getAttribute('width')!), 16);
+    expect(double.parse(tile.getAttribute('height')!), 6);
   });
 
   test('SVG export preserves gradients in embedded SVG images', () async {

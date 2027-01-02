@@ -38,50 +38,12 @@ class ImageBackgroundRenderer extends Renderer<ImageBackground> {
     DocumentPage page,
     Rect viewportRect,
     SvgRenderContext export,
-  ) {
-    final height = element.height;
-    final width = element.width;
-    final patternHeight = height * element.scaleY;
-    final patternWidth = width * element.scaleX;
-    if (patternWidth <= 0 || patternHeight <= 0) return;
-    final id = createUniqueId();
-    // Add pattern
-    final pattern = xml
-        .getOrCreateElement('svg')
-        .getOrCreateElement('defs')
-        .createElement(
-          'pattern',
-          attributes: {
-            'id': 'image-background-$id',
-            'viewBox': '0,0,$width,$height',
-            'width': '$patternWidth',
-            'height': '$patternHeight',
-            'patternUnits': 'userSpaceOnUse',
-          },
-        );
-    final data = getUriDataFromSource(
-      document,
-      element.source,
-      'image/png',
-    ).toString();
-    pattern.createElement(
-      'image',
-      attributes: {'xlink:href': data, 'width': '$width', 'height': '$height'},
-    );
-    // Add patern to svg
-    xml
-        .getOrCreateElement('svg')
-        .createElement(
-          'rect',
-          attributes: {
-            'x': viewportRect.left.toString(),
-            'y': viewportRect.top.toString(),
-            'width': viewportRect.width.toString(),
-            'height': viewportRect.height.toString(),
-            'fill': 'url(#image-background-$id)',
-          },
-        );
-  }
+  ) => _addSvgTiles(
+    xml,
+    element.getUriData(document),
+    Size(element.width * element.scaleX, element.height * element.scaleY),
+    viewportRect,
+  );
 
   @override
   Future<void> setup(

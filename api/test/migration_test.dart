@@ -277,21 +277,35 @@ void main() {
       expect(result.getToolbar('Custom')!.tools.single, tool);
     });
 
-    test('v12 pack migrates preset paints like toolbar paints', () {
-      final pack = NoteData(Archive())
-          .setMetadata(
-            const FileMetadata(type: NoteFileType.pack, fileVersion: 12),
-          )
-          .setAsset(
-            '$kToolPresetsArchiveDirectory/Blue.json',
-            utf8.encode('{"type":"pen","property":{"color":4278190335}}'),
-          );
-      final opened = NoteData.fromData(pack.exportAsBytes());
-      expect(
-        (opened.getToolPreset('Blue') as PenTool).property.paint,
-        ElementPaint.solid(color: SRGBColor(0xff0000ff)),
-      );
-    });
+    for (final version in [12, 13]) {
+      test('v$version restores paints in presets and embedded stamps', () {
+        const pen =
+            '{"type":"pen","property":{"color":4278190335,"fill":4294901760}}';
+        final pack = NoteData(Archive())
+            .setMetadata(
+              FileMetadata(type: NoteFileType.pack, fileVersion: version),
+            )
+            .setAsset(
+              '$kToolPresetsArchiveDirectory/Blue.json',
+              utf8.encode(pen),
+            )
+            .setAsset(
+              '$kToolbarsArchiveDirectory/Custom.json',
+              utf8.encode(
+                '{"tools":[{"type":"stamp","component":{"name":"Dot","item":{"elements":[$pen]}}}]}',
+              ),
+            );
+        final opened = NoteData.fromData(pack.exportAsBytes());
+        final stamp = opened.getToolbar('Custom')!.tools.single as StampTool;
+        final stroke = stamp.component!.item.elements.single as PenElement;
+        expect(stroke.property.paint.previewColor.value, 0xff0000ff);
+        expect(stroke.property.fillPaint.previewColor.value, 0xffff0000);
+        expect(
+          (opened.getToolPreset('Blue') as PenTool).property,
+          stroke.property,
+        );
+      });
+    }
 
     test(
       'a note written by Butterfly 2.3.4 survives editing and resaving',

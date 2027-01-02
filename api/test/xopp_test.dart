@@ -92,8 +92,9 @@ void main() {
       if (element == image) {
         return image.copyWith(
           position: const Point(20, 30),
-          width: 40,
-          height: 50,
+          width: 80,
+          height: 25,
+          constraints: const ScaledElementConstraints(scaleX: 0.5, scaleY: 2),
         );
       }
       return element;
@@ -215,6 +216,13 @@ void main() {
       layers: [
         layer.copyWith(
           content: [
+            ImageElement(
+              source: 'data:image/png;base64,iVBORw0KGgo=',
+              position: const Point(80, 10),
+              width: 200,
+              height: 100,
+              constraints: const FixedElementConstraints(5, 10),
+            ),
             stroke.copyWith(
               points: const [PathPoint(10, 20), PathPoint(30, 40)],
             ),
@@ -233,6 +241,11 @@ void main() {
     expect(pages, hasLength(2));
     expect(pages[0].getAttribute('width'), '100.0');
     expect(pages[1].getAttribute('width'), '300.0');
+    expect(
+      pages.first.findAllElements('image').single.innerText.trim(),
+      'iVBORw0KGgo=',
+    );
+    expect(pages.last.findAllElements('image'), isEmpty);
     expect(
       pages[0].findAllElements('stroke').single.innerText.trim(),
       '10.0 20.0 30.0 40.0',

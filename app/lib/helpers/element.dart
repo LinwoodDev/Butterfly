@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:ui';
 
+import 'package:butterfly/models/export_format.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/foundation.dart';
 
@@ -70,22 +71,17 @@ Uint8List? _getDataFromSource((NoteData, String) message) =>
 Future<Uint8List?> computeDataFromSource(NoteData document, String source) =>
     compute(_getDataFromSource, (document, source));
 
-UriData? getUriDataFromSource(
-  NoteData document,
-  String source,
-  String mimeType,
-) {
-  final data = getDataFromSource(document, source);
-  if (data == null) {
-    return null;
-  }
-  return UriData.fromBytes(data, mimeType: mimeType);
-}
-
 extension ImageElementDataExtension on SourcedElement {
   Uint8List? getData(NoteData document) => getDataFromSource(document, source);
-  UriData? getUriData(NoteData document, String mimeType) =>
-      getUriDataFromSource(document, source, mimeType);
+
+  UriData? getUriData(NoteData document) {
+    final data = getData(document);
+    if (data == null) return null;
+    final format = this is SvgElement || this is SvgBackground
+        ? ExportFormat.svg
+        : ExportFormat.fromImage(data);
+    return UriData.fromBytes(data, mimeType: format.mimeType);
+  }
 }
 
 extension DocumentPageDataExtension on DocumentPage {

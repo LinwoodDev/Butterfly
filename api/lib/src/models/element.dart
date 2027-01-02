@@ -56,6 +56,44 @@ sealed class ElementConstraints with _$ElementConstraints {
       _$ElementConstraintsFromJson(json);
 }
 
+extension ElementDimensions on ElementConstraints? {
+  /// Signed display size. A negative dimension mirrors the corresponding axis.
+  Point<double> signedSize(
+    double width,
+    double height, {
+    Point<double>? available,
+  }) {
+    switch (this) {
+      case ScaledElementConstraints(:final scaleX, :final scaleY):
+        return Point(
+          width * (scaleX == 0 ? 1 : scaleX),
+          height * (scaleY == 0 ? 1 : scaleY),
+        );
+      case FixedElementConstraints fixed:
+        return Point(
+          fixed.width == 0 ? width : fixed.width,
+          fixed.height == 0 ? height : fixed.height,
+        );
+      case DynamicElementConstraints size:
+        if (size.includeArea) {
+          if (available == null) return Point(width, height);
+          return Point(
+            available.x > 0 ? min(width, available.x) : width,
+            available.y > 0 ? min(height, available.y) : height,
+          );
+        }
+        var w = size.width, h = size.height;
+        if (size.aspectRatio != 0) {
+          if (w == 0) w = h * size.aspectRatio;
+          if (h == 0) h = w / size.aspectRatio;
+        }
+        return Point(w == 0 ? width : w, h == 0 ? height : h);
+      case null:
+        return Point(width, height);
+    }
+  }
+}
+
 abstract class PathElement {
   List<PathPoint> get points;
   PathProperty get property;
