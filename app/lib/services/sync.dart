@@ -761,6 +761,25 @@ class SyncService(
     }
   }
 
+  /// Unpin one document subtree, or all documents when [path] is omitted.
+  Future<void> removeDocumentCache(String identifier, [String? path]) async {
+    final before = settingsCubit.getRemote(identifier);
+    if (before is! RemoteStorage) return;
+    if (path == null) {
+      await settingsCubit.clearCaches(identifier);
+    } else {
+      await settingsCubit.removeCache(identifier, path);
+    }
+    // Use the new pins so independent subfolders remain available offline.
+    final storage = settingsCubit.getRemote(identifier);
+    if (storage is! RemoteStorage ||
+        documentConnectionKey(storage) != documentConnectionKey(before)) {
+      return;
+    }
+    final system = fileSystem.buildDocumentSystem(storage).remoteSystem;
+    await system?.deleteCachedContent(path ?? '/');
+  }
+
   void _loadSettings(ButterflySettings settings) {
     if (kIsWeb) return;
 

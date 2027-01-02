@@ -1915,7 +1915,9 @@ class SettingsCubit(SharedPreferences prefs)
       state.copyWith(
         connections: List<ExternalStorage>.from(state.connections).map((e) {
           if (e.identifier == identifier && e is RemoteStorage) {
-            return e.copyWith(pinnedPaths: const {});
+            return e.copyWith(
+              pinnedPaths: {...e.pinnedPaths}..remove('documents'),
+            );
           }
           return e;
         }).toList(),

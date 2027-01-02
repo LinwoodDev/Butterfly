@@ -111,12 +111,7 @@ class FileSyncStatusButton extends StatelessWidget {
     bool cached,
   ) async {
     if (cached) {
-      final sync = syncService.getSync(remote.identifier);
-      await sync?.documentSystem.remoteSystem?.deleteCachedContent(
-        location.path,
-      );
-      await sync?.refreshFiles();
-      await settingsCubit.removeCache(remote.identifier, location.path);
+      await syncService.removeDocumentCache(remote.identifier, location.path);
       return;
     }
     await settingsCubit.addCache(remote.identifier, location.path);

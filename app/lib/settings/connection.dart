@@ -1,6 +1,7 @@
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/dialogs/password.dart';
+import 'package:butterfly/services/sync.dart';
 import 'package:butterfly/theme.dart';
 import 'package:butterfly/visualizer/connection.dart';
 import 'package:butterfly/widgets/connection_icon_field.dart';
@@ -228,7 +229,7 @@ class _GeneralConnectionSettingsView extends StatelessWidget {
                             onChanged: (value) {
                               if (storage == null) return;
                               if (isRootCached) {
-                                context.read<SettingsCubit>().removeCache(
+                                context.read<SyncService>().removeDocumentCache(
                                   identifier,
                                   '/',
                                 );
@@ -308,7 +309,9 @@ class _GeneralConnectionSettingsView extends StatelessWidget {
                           textDirection: .ltr,
                         ),
                         onTap: () {
-                          context.read<SettingsCubit>().clearCaches(identifier);
+                          context.read<SyncService>().removeDocumentCache(
+                            identifier,
+                          );
                         },
                       ),
                     ],
@@ -369,6 +372,7 @@ Future<void> _reauthenticateConnection(
   await passwordStorage.write(storage, password);
   if (!context.mounted) return;
   messenger.showSnackBar(SnackBar(content: Text(localizations.saved)));
+  await context.read<SyncService>().syncRemote(storage.identifier);
 }
 
 Future<void> _setDocumentEncryptionPassword(
@@ -426,7 +430,7 @@ class _CachesConnectionSettingsView extends StatelessWidget {
                       return Dismissible(
                         key: Key(current),
                         onDismissed: (_) {
-                          context.read<SettingsCubit>().removeCache(
+                          context.read<SyncService>().removeDocumentCache(
                             storage.identifier,
                             current,
                           );

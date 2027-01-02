@@ -254,6 +254,41 @@ void main() {
       },
     );
 
+    test(
+      'unpinning and clearing remove the corresponding cache data',
+      () async {
+        final original = ConnectivityPlatform.instance;
+        ConnectivityPlatform.instance = _Connectivity();
+        addTearDown(() => ConnectivityPlatform.instance = original);
+        when(() => server.deleteCachedContent(any())).thenAnswer((_) async {});
+        await settings.resetSettings(
+          (state, _) => state.copyWith(
+            connections: [
+              first.copyWith.pinnedPaths.put('packs', ['/']),
+              second,
+            ],
+          ),
+        );
+        await settings.addCache(first.identifier, '/A');
+        await settings.addCache(first.identifier, '/B');
+        final service = SyncService(_Context(), fileSystem);
+        addTearDown(service.dispose);
+        List<String> pins() =>
+            (settings.getRemote(first.identifier) as RemoteStorage)
+                .getPinnedPaths(variant: 'documents');
+        await service.removeDocumentCache(first.identifier, '/A');
+        expect(pins(), ['/B']);
+        await service.removeDocumentCache(first.identifier);
+        expect(pins(), isEmpty);
+        final current = settings.getRemote(first.identifier) as RemoteStorage;
+        expect(current.pinnedPaths['packs'], ['/']);
+        verifyInOrder([
+          () => server.deleteCachedContent('/A'),
+          () => server.deleteCachedContent('/'),
+        ]);
+      },
+    );
+
     test('a partial failure keeps the last successful sync time', () async {
       final sync = RemoteSync(fileSystem, first);
       addTearDown(sync.dispose);
