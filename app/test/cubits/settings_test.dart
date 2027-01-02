@@ -206,7 +206,7 @@ void main() {
   });
 
   test(
-    'removing the default connection resets and persists the default',
+    'removing a connection clears only its template favorites and default',
     () async {
       FlutterSecureStorage.setMockInitialValues({});
       const defaultDirectory = '/default';
@@ -219,7 +219,13 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final cubit = SettingsCubit(prefs);
       addTearDown(cubit.close);
+      const device = FavoriteLocation(remote: '', path: 'Math');
+      await cubit.toggleFavoriteTemplate(device);
+      await cubit.toggleFavoriteTemplate(
+        device.copyWith(remote: local.identifier),
+      );
       await cubit.deleteRemote(local.identifier);
+      expect(cubit.state.favoriteTemplates, [device]);
       expect(cubit.state.connections, isEmpty);
       expect(cubit.state.defaultRemote, isEmpty);
       expect(cubit.state.documentPath, defaultDirectory);
@@ -496,6 +502,38 @@ void main() {
       },
     );
 
+    test(
+      'import ignores unavailable connections and foreign backup history',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          'connections': [const LocalStorage(name: 'Here').toJson()],
+          'backup_remote': 'Here',
+          'last_backup': '2026-01-01T00:00:00Z',
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final cubit = SettingsCubit(prefs);
+        addTearDown(cubit.close);
+        await cubit.importSettings(
+          '{"backupRemote":"Here","lastBackup":"2027-01-01T00:00:00Z",'
+          '"defaultRemote":"Away","backupIntervalMinutes":0,'
+          '"favoriteTemplates":[{"path":"Math","remote":"Away"},{"path":"Core"}]}',
+        );
+        expect(cubit.state.lastBackup, DateTime.utc(2026));
+        expect(cubit.state.defaultRemote, isEmpty);
+        expect(cubit.state.favoriteTemplates, [
+          const FavoriteLocation(path: 'Core'),
+        ]);
+        expect(cubit.state.backupIntervalMinutes, 60);
+        await cubit.importSettings(
+          '{"backupRemote":"Away","automaticBackup":true}',
+        );
+        final restored = ButterflySettings.fromPrefs(prefs);
+        expect(restored.backupRemote, isEmpty);
+        expect(restored.automaticBackup, isFalse);
+        expect(restored.lastBackup, isNull);
+      },
+    );
+
     test('a legacy import keeps local documents accessible', () async {
       SharedPreferences.setMockInitialValues({'document_path': '/current'});
       final prefs = await SharedPreferences.getInstance();
@@ -603,19 +641,57 @@ void main() {
       },
     );
 
-    test('updates recent history when a file moves', () async {
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      final cubit = SettingsCubit(prefs);
-
-      await cubit.addRecentHistory(const AssetLocation(path: '/old.bfly'));
-      await cubit.moveAssetReferences(
-        const AssetLocation(path: '/old.bfly'),
-        const AssetLocation(path: '/new.bfly'),
-      );
-
-      expect(cubit.state.history, [const AssetLocation(path: '/new.bfly')]);
-    });
+    test(
+      'stars and history follow transfers and only document pins change',
+      () async {
+        const local = LocalStorage(name: 'Local');
+        const cloud = DavRemoteStorage(
+          name: 'Cloud',
+          username: 'test',
+          url: 'https://example.com',
+          pinnedPaths: {
+            'documents': ['/new', '/elsewhere'],
+            'packs': ['/new'],
+          },
+        );
+        SharedPreferences.setMockInitialValues({
+          'connections': [local.toJson(), cloud.toJson()],
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final cubit = SettingsCubit(prefs);
+        addTearDown(cubit.close);
+        const note = AssetLocation(remote: 'Local', path: '/note.bfly');
+        const folder = AssetLocation(remote: 'Cloud', path: '/new');
+        final renamed = note.copyWith(path: '/renamed.bfly');
+        await cubit.addRecentHistory(note);
+        await cubit.toggleStarred(note);
+        await cubit.moveAssetReferences(note, renamed);
+        expect(cubit.state.isStarred(renamed), isTrue);
+        await cubit.moveAssetReferences(
+          renamed,
+          folder.copyWith(path: '/new/note.bfly'),
+        );
+        final moved = folder.copyWith(path: '/moved');
+        await cubit.moveAssetReferences(folder, moved, directory: true);
+        expect(cubit.state.isStarred(renamed), isFalse);
+        final movedNote = moved.copyWith(path: '/moved/note.bfly');
+        expect(cubit.state.history, [movedNote]);
+        expect(cubit.state.isStarred(movedNote), isTrue);
+        expect(
+          (cubit.getRemote('Cloud') as RemoteStorage).pinnedPaths['documents'],
+          ['/moved', '/elsewhere'],
+        );
+        await cubit.removeAssetReferences(moved);
+        final restored = ButterflySettings.fromPrefs(
+          prefs,
+        ).getRemote('Cloud') as RemoteStorage;
+        expect(restored.starred[''] ?? [], isEmpty);
+        expect(restored.pinnedPaths, {
+          'documents': ['/elsewhere'],
+          'packs': ['/new'],
+        });
+      },
+    );
 
     test('does not emit or save when no asset references move', () async {
       SharedPreferences.setMockInitialValues({});

@@ -1,3 +1,5 @@
+* Keep stars, recent files and offline pins in sync when moving or deleting documents
+* Keep backup history local and remove unavailable connections from favorites and settings
 * Report clipboard errors and cancel pending pastes after changing pages or layers
 * Fix sorting filtered waypoints and resetting the origin in the navigator
 * Preserve image formats and stretched image dimensions in SVG exports

@@ -31,12 +31,6 @@ const kMaxTouchRotationDeadzone = 45.0;
 const kDefaultZoomStep = 0.1;
 const kDefaultBackupIntervalMinutes = 24 * 60;
 
-int _readBackupIntervalMinutes(SharedPreferences prefs) {
-  final minutes =
-      prefs.getInt('backup_interval_minutes') ?? kDefaultBackupIntervalMinutes;
-  return minutes < 60 ? 60 : minutes;
-}
-
 String _normalizeCachePath(String path) {
   if (path.endsWith('/')) {
     path = path.substring(0, path.length - 1);
@@ -67,22 +61,6 @@ bool _isSameHistoryLocation(AssetLocation a, AssetLocation b) =>
     a.remote == b.remote &&
     a.absolute == b.absolute &&
     _normalizeHistoryPath(a.path) == _normalizeHistoryPath(b.path);
-
-String? _moveReferencedPath(
-  String path,
-  String from,
-  String to, {
-  required bool directory,
-}) {
-  path = _normalizeHistoryPath(path);
-  from = _normalizeHistoryPath(from);
-  to = _normalizeHistoryPath(to);
-  if (path == from) return to;
-  if (directory && path.startsWith('$from/')) {
-    return '$to${path.substring(from.length)}';
-  }
-  return null;
-}
 
 List<AssetLocation> _normalizeRecentHistory(Iterable<AssetLocation> locations) {
   final history = <AssetLocation>[];
@@ -954,7 +932,9 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
       ),
       automaticBackup: prefs.getBool('automatic_backup') ?? false,
       backupRemote: prefs.getString('backup_remote') ?? '',
-      backupIntervalMinutes: _readBackupIntervalMinutes(prefs),
+      backupIntervalMinutes:
+          prefs.getInt('backup_interval_minutes') ??
+          kDefaultBackupIntervalMinutes,
       lastBackup: DateTime.tryParse(prefs.getString('last_backup') ?? ''),
       inputConfiguration: InputConfiguration.fromJson(
         _decodeJsonMapOrEmpty(prefs.getString('input_configuration')),
@@ -1119,6 +1099,27 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
               .nonNulls
               .toList() ??
           [],
+    )._validateConnections();
+  }
+
+  ButterflySettings _validateConnections() {
+    final ids = getRemoteIdentifiers().toSet();
+    final hasBackup = backupRemote.isNotEmpty && ids.contains(backupRemote);
+    return copyWith(
+      defaultRemote: ids.contains(defaultRemote) ? defaultRemote : '',
+      backupRemote: hasBackup ? backupRemote : '',
+      automaticBackup: hasBackup && automaticBackup,
+      lastBackup: hasBackup ? lastBackup : null,
+      backupIntervalMinutes: backupIntervalMinutes < 60
+          ? 60
+          : backupIntervalMinutes,
+      favoriteTemplates: [
+        for (final entry in favoriteTemplates)
+          if (entry.remote == null ||
+              entry.remote == '' ||
+              ids.contains(entry.remote))
+            entry,
+      ],
     );
   }
 
@@ -1588,134 +1589,100 @@ class SettingsCubit(SharedPreferences prefs)
     return save();
   }
 
-  Future<void> removeAssetReferences(AssetLocation location) async {
-    final deleted = _normalizeCachePath(location.path);
-    bool keep(String path) {
-      final normalized = _normalizeHistoryPath(path);
-      return normalized != deleted && !normalized.startsWith('$deleted/');
-    }
-
-    final history = state.history
-        .where(
-          (entry) =>
-              entry.remote != location.remote ||
-              entry.absolute != location.absolute ||
-              keep(entry.path),
-        )
-        .toList();
-    final starred = location.isLocal && !location.absolute
-        ? state.starred.where(keep).toList()
-        : state.starred;
-    final connections = location.isLocal
-        ? state.connections
-        : state.connections.map((connection) {
-            if (connection.identifier != location.remote) return connection;
-            return connection.copyWith(
-              starred: connection.starred.map(
-                (key, paths) => MapEntry(key, paths.where(keep).toList()),
-              ),
-            );
-          }).toList();
-    emit(
-      state.copyWith(
-        history: history,
-        starred: starred,
-        connections: connections,
-      ),
-    );
-    return save();
-  }
+  Future<void> removeAssetReferences(AssetLocation location) =>
+      _updateAssetReferences(location, null, directory: true);
 
   Future<void> moveAssetReferences(
     AssetLocation from,
     AssetLocation to, {
     bool directory = false,
+  }) => _updateAssetReferences(from, to, directory: directory);
+
+  Future<void> _updateAssetReferences(
+    AssetLocation from,
+    AssetLocation? to, {
+    required bool directory,
   }) async {
-    from = _normalizeHistoryLocation(from);
-    to = _normalizeHistoryLocation(to);
-    var changed = false;
-    final history = state.history.map((location) {
-      if (location.remote != from.remote ||
-          location.absolute != from.absolute) {
-        return location;
+    final source = from.absolute ? from.path : _normalizeCachePath(from.path);
+    final target = to == null ? null : _normalizeHistoryLocation(to);
+    String? suffix(String path) {
+      final normalized = from.absolute ? path : _normalizeHistoryPath(path);
+      if (normalized == source) return '';
+      return directory && normalized.startsWith('$source/')
+          ? normalized.substring(source.length)
+          : null;
+    }
+
+    final history = <AssetLocation>[];
+    for (final entry in state.history) {
+      final tail =
+          entry.remote == from.remote && entry.absolute == from.absolute
+          ? suffix(entry.path)
+          : null;
+      if (tail == null) {
+        history.add(entry);
+      } else if (target != null) {
+        history.add(target.copyWith(path: target.path + tail));
       }
-      final path = _moveReferencedPath(
-        location.path,
-        from.path,
-        to.path,
-        directory: directory,
-      );
-      if (path == null) return location;
-      changed = true;
-      return to.copyWith(path: path);
+    }
+
+    // Stars and offline pins belong to a storage as well as a path.
+    Map<String, List<String>> updatePaths(
+      List<String>? paths,
+      List<String>? destination,
+    ) {
+      if (from.absolute || paths == null) return const {};
+      final remaining = <String>{};
+      final transferred = <String>{};
+      for (final path in paths) {
+        final tail = suffix(path);
+        if (tail == null) {
+          remaining.add(path);
+        } else if (target != null && !target.absolute) {
+          final output = target.remote == from.remote ? remaining : transferred;
+          output.add(target.path + tail);
+        }
+      }
+      return {
+        from.remote: remaining.toList(),
+        if (target != null && transferred.isNotEmpty)
+          target.remote: {...?destination, ...transferred}.toList(),
+      };
+    }
+
+    List<String>? stars(AssetLocation? location) => location == null
+        ? null
+        : location.isLocal
+        ? state.starred
+        : state.getRemote(location.remote)?.starred[''];
+    List<String>? pins(AssetLocation? location) {
+      if (location == null) return null;
+      final storage = state.getRemote(location.remote);
+      return storage is RemoteStorage ? storage.pinnedPaths['documents'] : null;
+    }
+
+    final starred = updatePaths(stars(from), stars(target));
+    final pinned = updatePaths(pins(from), pins(target));
+    final connections = state.connections.map((storage) {
+      final id = storage.identifier;
+      if (starred[id] case final paths?) {
+        storage = storage.copyWith(starred: {...storage.starred, '': paths});
+      }
+      if (storage is RemoteStorage && pinned[id] != null) {
+        return storage.copyWith(
+          pinnedPaths: {...storage.pinnedPaths, 'documents': pinned[id]!},
+        );
+      }
+      return storage;
     }).toList();
-    final starred = from.remote.isEmpty && !from.absolute
-        ? state.starred.map((path) {
-            final moved = _moveReferencedPath(
-              path,
-              from.path,
-              to.path,
-              directory: directory,
-            );
-            if (moved == null) return path;
-            changed = true;
-            return moved;
-          }).toList()
-        : state.starred;
-    final connections = from.remote.isEmpty
-        ? state.connections
-        : state.connections.map((connection) {
-            if (connection.identifier != from.remote) return connection;
-            if (connection is! RemoteStorage) return connection;
-            var connectionChanged = false;
-            final connectionStarred = connection.starred.map((key, paths) {
-              return MapEntry(
-                key,
-                paths.map((path) {
-                  final moved = _moveReferencedPath(
-                    path,
-                    from.path,
-                    to.path,
-                    directory: directory,
-                  );
-                  if (moved == null) return path;
-                  connectionChanged = true;
-                  return moved;
-                }).toList(),
-              );
-            });
-            final pinnedPaths = connection.pinnedPaths.map((key, paths) {
-              return MapEntry(
-                key,
-                paths.map((path) {
-                  final moved = _moveReferencedPath(
-                    path,
-                    from.path,
-                    to.path,
-                    directory: directory,
-                  );
-                  if (moved == null) return path;
-                  connectionChanged = true;
-                  return moved;
-                }).toList(),
-              );
-            });
-            if (!connectionChanged) return connection;
-            changed = true;
-            return connection.copyWith(
-              starred: connectionStarred,
-              pinnedPaths: pinnedPaths,
-            );
-          }).toList();
-    if (!changed) return;
-    emit(
-      state.copyWith(
-        history: _normalizeRecentHistory(history),
-        starred: starred,
-        connections: connections,
-      ),
+    final updated = state.copyWith(
+      history: _normalizeRecentHistory(history),
+      starred: starred[''] ?? state.starred,
+      connections: connections,
     );
-    return save();
+    if (updated == state) return;
+    emit(updated);
+    await save();
   }
 
   Future<void> resetRecentHistory() {
@@ -1800,24 +1767,16 @@ class SettingsCubit(SharedPreferences prefs)
       await connectionEncryptionPasswordStorage.delete(remote);
     }
     emit(
-      state.copyWith(
-        connections: state.connections
-            .where((r) => r.identifier != identifier)
-            .toList(),
-        history: state.history
-            .where((entry) => entry.remote != identifier)
-            .toList(),
-        defaultRemote: state.defaultRemote == identifier
-            ? ''
-            : state.defaultRemote,
-        automaticBackup: state.backupRemote == identifier
-            ? false
-            : state.automaticBackup,
-        backupRemote: state.backupRemote == identifier
-            ? ''
-            : state.backupRemote,
-        lastBackup: state.backupRemote == identifier ? null : state.lastBackup,
-      ),
+      state
+          .copyWith(
+            connections: state.connections
+                .where((r) => r.identifier != identifier)
+                .toList(),
+            history: state.history
+                .where((entry) => entry.remote != identifier)
+                .toList(),
+          )
+          ._validateConnections(),
     );
     return save();
   }
@@ -1998,7 +1957,7 @@ class SettingsCubit(SharedPreferences prefs)
           state.copyWith(
             connections: List<ExternalStorage>.from(state.connections).map((e) {
               if (e.identifier == remote.identifier) {
-                return e.copyWith(starred: {'': starred});
+                return e.copyWith(starred: {...e.starred, '': starred});
               }
               return e;
             }).toList(),
@@ -2243,11 +2202,17 @@ class SettingsCubit(SharedPreferences prefs)
         );
       }
       emit(
-        settings.copyWith(
-          history: state.history,
-          connections: state.connections,
-          documentPath: state.documentPath,
-        ),
+        settings
+            .copyWith(
+              history: state.history,
+              connections: state.connections,
+              documentPath: state.documentPath,
+              lastVersion: state.lastVersion,
+              lastBackup: settings.backupRemote == state.backupRemote
+                  ? state.lastBackup
+                  : null,
+            )
+            ._validateConnections(),
       );
     } catch (e) {
       throw FormatException('Invalid settings file: $e');
@@ -2257,7 +2222,10 @@ class SettingsCubit(SharedPreferences prefs)
 
   Future<String> exportSettings() async {
     await keybinder.ready;
-    final settings = state.toJson()..remove('documentPath');
+    final settings = state.toJson()
+      ..remove('documentPath')
+      ..remove('lastVersion')
+      ..remove('lastBackup');
     settings['shortcuts'] = keybinder.exportBindings();
     return json.encode(settings);
   }
