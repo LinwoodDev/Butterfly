@@ -81,7 +81,8 @@ class _AddDialogState extends State<AddDialog> {
     }
 
     final fileSystem = context.read<ButterflyFileSystem>();
-    final packs = await fileSystem.getCoreAndUserPacks();
+    final storage = context.read<SettingsCubit>().state.getDefaultRemote();
+    final packs = await fileSystem.getCoreAndUserPacks(storage);
     for (final pack in packs) {
       addPack(pack.$2, pack.$1);
     }

@@ -93,19 +93,61 @@ void main() {
       );
       await fileSystem.updatePack(
         location,
-        pack.setToolPreset('eraser', EraserTool(strokeWidth: 48)),
+        (existing) =>
+            existing.setToolPreset('eraser', EraserTool(strokeWidth: 48)),
       );
       expect(
         await fileSystem.getToolPreset(location),
         EraserTool(strokeWidth: 48),
       );
-      await fileSystem.updatePack(location, pack.removeToolPreset('eraser'));
+      await fileSystem.updatePack(
+        location,
+        (existing) => existing.removeToolPreset('eraser'),
+      );
       expect(await fileSystem.getToolPreset(location), isNull);
       await system.deleteFile(location.namespace);
       fileSystem.invalidateToolPresets();
       expect(await fileSystem.getToolPreset(location), isNull);
     },
   );
+
+  test(
+    'Core presets keep migrated keys in both the picker and tool lookup',
+    () async {
+      final system = fileSystem.buildDefaultPackSystem();
+      await system.initialize();
+      final tool = PenTool(
+        name: 'My old pen',
+        property: const PenProperty(strokeWidth: 42),
+      );
+      await system.createFile(
+        kCorePackFileName,
+        NoteData(Archive()).setToolPreset('core-3', tool),
+      );
+      const location = PackAssetLocation(kCorePackFileName, 'pen');
+      expect(await fileSystem.getToolPreset(location), tool);
+      final core = (await fileSystem.getCoreAndUserPacks()).first.$2;
+      expect(core.getToolPreset('pen'), tool);
+      expect(core.getToolPreset('core-3'), isNull);
+      expect(core.getToolPreset('eraser-path'), isA<EraserTool>());
+    },
+  );
+
+  test('simultaneous edits keep both presets in one pack', () async {
+    final system = fileSystem.buildDefaultPackSystem();
+    await system.initialize();
+    const namespace = 'Studio.bfly';
+    await system.createFile(namespace, NoteData(Archive()));
+    await Future.wait([
+      for (final name in ['One', 'Two'])
+        fileSystem.updatePack(
+          PackAssetLocation(namespace, name),
+          (pack) => pack.setToolPreset(name, PenTool(name: name)),
+        ),
+    ]);
+    final stored = await system.getFile(namespace);
+    expect(stored!.getToolPresets(), unorderedEquals(['One', 'Two']));
+  });
 
   test('core preset overrides are respected with inherited defaults', () async {
     final system = fileSystem.buildDefaultPackSystem();
@@ -117,7 +159,7 @@ void main() {
       NoteData(Archive()).setToolPreset(location.key, tool),
     );
     expect(await fileSystem.getToolPreset(location), tool);
-    await fileSystem.updatePack(location, NoteData(Archive()));
+    await fileSystem.updatePack(location, (_) => NoteData(Archive()));
     expect(await fileSystem.getToolPreset(location), isA<EraserTool>());
   });
 

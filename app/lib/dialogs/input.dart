@@ -88,11 +88,13 @@ class _InputMappingOptionsState extends State<InputMappingOptions> {
 
   Future<void> _selectPreset() async {
     final fileSystem = context.read<ButterflyFileSystem>();
+    final storage = context.read<SettingsCubit?>()?.state.getDefaultRemote();
     final result = await showDialog<PackItem>(
       context: context,
       builder: (context) => RepositoryProvider.value(
         value: fileSystem,
         child: SelectPackAssetDialog(
+          storage: storage,
           selected: _preset,
           getItems: (pack) => pack.getNamedToolPresets(),
         ),

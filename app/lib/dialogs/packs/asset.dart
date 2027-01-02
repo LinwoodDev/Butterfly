@@ -18,8 +18,14 @@ import 'pack.dart';
 class AssetDialog extends StatefulWidget {
   final PackAssetLocation? value;
   final String initialName;
+  final PackFileSystem packSystem;
 
-  const AssetDialog({super.key, this.value, this.initialName = ''});
+  const AssetDialog({
+    super.key,
+    required this.packSystem,
+    this.value,
+    this.initialName = '',
+  });
 
   @override
   State<AssetDialog> createState() => _AssetDialogState();
@@ -36,7 +42,7 @@ class _AssetDialogState extends State<AssetDialog> {
   void initState() {
     super.initState();
     _fileSystem = context.read<ButterflyFileSystem>();
-    _packSystem = _fileSystem.buildDefaultPackSystem();
+    _packSystem = widget.packSystem;
     _packsFuture = _getPacks();
     _pack = widget.value?.namespace;
     _name = widget.value?.key ?? widget.initialName;
@@ -155,9 +161,8 @@ Future<void> addToPack(
   List<Renderer<PadElement>> selection,
   Rect rect,
 ) async {
-  final packSystem = context
-      .read<ButterflyFileSystem>()
-      .buildDefaultPackSystem();
+  final fileSystem = context.read<ButterflyFileSystem>();
+  final packSystem = fileSystem.buildDefaultPackSystem();
   final result = await showDialog<PackAssetLocation>(
     context: context,
     builder: (context) => MultiBlocProvider(
@@ -165,15 +170,17 @@ Future<void> addToPack(
         BlocProvider.value(value: settingsCubit),
         BlocProvider.value(value: bloc),
       ],
-      child: const AssetDialog(),
+      child: AssetDialog(packSystem: packSystem),
     ),
   );
   if (result == null || bloc.isClosed) return;
-  var pack = await packSystem.getFile(result.namespace);
-  if (pack == null || bloc.isClosed) return;
   final component = await buildPackComponent(bloc, state, selection, rect);
-  pack = pack.setComponent(result.key, component);
-  await packSystem.updateFile(result.namespace, pack);
+  if (bloc.isClosed) return;
+  await fileSystem.updatePack(
+    result,
+    (pack) => pack.setComponent(result.key, component),
+    system: packSystem,
+  );
 }
 
 Future<ButterflyComponent> buildPackComponent(

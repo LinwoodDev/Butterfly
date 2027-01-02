@@ -1,7 +1,8 @@
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly_api/butterfly_api.dart';
-import 'package:collection/collection.dart';
+import 'package:butterfly/api/palette.dart';
+import 'package:butterfly/cubits/settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
@@ -35,9 +36,7 @@ class ColorPalettePickerDialog extends StatefulWidget {
 }
 
 class _ColorPalettePickerDialogState extends State<ColorPalettePickerDialog> {
-  late final ButterflyFileSystem _fileSystem;
-  late final PackFileSystem _packSystem;
-  NoteData? _pack;
+  late final PaletteStore _palettes;
   PackItem<ColorPalette>? _selected;
   ColorPalette? _palette;
 
@@ -45,60 +44,48 @@ class _ColorPalettePickerDialogState extends State<ColorPalettePickerDialog> {
   void initState() {
     super.initState();
     _palette = widget.palette;
-    _fileSystem = context.read<ButterflyFileSystem>();
-    _packSystem = _fileSystem.buildDefaultPackSystem();
     if (_palette == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _loadPalette();
-      });
+      _palettes = PaletteStore(
+        context.read<ButterflyFileSystem>(),
+        context.read<SettingsCubit>().state,
+      );
+      _loadPalette();
     }
   }
 
   Future<void> _loadPalette() async {
-    final packs = await _fileSystem.getCoreAndUserPacks();
-    PackItem<ColorPalette>? selected = _selected;
-    NoteData? pack;
-    ColorPalette? palette;
-    if (selected != null) {
-      pack = packs
-          .firstWhereOrNull((pack) => pack.$1 == selected?.namespace)
-          ?.$2;
-      palette = pack?.getPalette(selected.key);
-    } else {
-      for (final (namespace, sourcePack) in packs) {
-        final firstPalette = sourcePack.getNamedPalettes().firstOrNull;
-        if (firstPalette != null) {
-          selected = firstPalette.toPack(sourcePack, namespace);
-          pack = sourcePack;
-          palette = firstPalette.item;
-          break;
-        }
-      }
+    final selected = await _palettes.load();
+    if (mounted && selected != null && _selected == null) {
+      _selectPalette(selected);
     }
-    if (pack == null || palette == null) return;
+  }
+
+  void _selectPalette(PackItem<ColorPalette> selected) {
     setState(() {
-      _pack = pack;
-      _palette = palette;
       _selected = selected;
+      _palette = selected.item;
     });
   }
 
-  Future<void> _changePalette(ColorPalette palette, [String? name]) async {
-    setState(() {
-      _palette = palette;
-    });
-    if (widget.onChanged != null) {
-      widget.onChanged!(palette, name);
-    } else {
-      final location = _selected;
-      if (location == null) return;
-      var pack = _pack;
-      if (name != null) {
-        pack = pack?.removePalette(location.key);
-      }
-      pack = pack?.setPalette(name ?? location.key, palette);
-      if (pack == null) return;
-      await _packSystem.updateFile(location.namespace, pack);
+  Future<void> _changePalette(PaletteEdit edit) async {
+    final selected = _selected;
+    if (selected == null || widget.onChanged != null) {
+      final palette = edit(_palette!);
+      if (palette == null) return;
+      setState(() => _palette = palette);
+      widget.onChanged?.call(palette, null);
+      return;
+    }
+    var updated = await _palettes.save(selected, edit);
+    if (!mounted || selected != _selected) return;
+    if (updated == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).conflict)),
+      );
+      updated = await _palettes.load(selected.location);
+    }
+    if (mounted && _selected == selected && updated != null) {
+      _selectPalette(updated);
     }
   }
 
@@ -151,10 +138,7 @@ class _ColorPalettePickerDialogState extends State<ColorPalettePickerDialog> {
                 );
                 if (value != null) {
                   _changePalette(
-                    _palette!.copyWith(
-                      colors: List.from(_palette!.colors)
-                        ..[index] = value.toSRGB(),
-                    ),
+                    changePaletteColor(index, color, value.toSRGB()),
                   );
                 }
               },
@@ -170,11 +154,7 @@ class _ColorPalettePickerDialogState extends State<ColorPalettePickerDialog> {
                 if (result != true) return;
                 if (context.mounted) {
                   Navigator.of(context).pop();
-                  await _changePalette(
-                    _palette!.copyWith(
-                      colors: List.from(_palette!.colors)..removeAt(index),
-                    ),
-                  );
+                  await _changePalette(changePaletteColor(index, color, null));
                 }
               },
             ),
@@ -253,6 +233,8 @@ class _ColorPalettePickerDialogState extends State<ColorPalettePickerDialog> {
                                                   BlocProvider.value(
                                                     value: widget.bloc!,
                                                     child: SelectPackAssetDialog(
+                                                      storage:
+                                                          _palettes.storage,
                                                       selectedItem: _selected
                                                           ?.toNamed(),
                                                       getItems: (pack) => pack
@@ -261,10 +243,7 @@ class _ColorPalettePickerDialogState extends State<ColorPalettePickerDialog> {
                                                   ),
                                             );
                                         if (result == null) return;
-                                        setState(() {
-                                          _selected = result;
-                                          _loadPalette();
-                                        });
+                                        _selectPalette(result);
                                       },
                                       tooltip: AppLocalizations.of(context)
                                           .select,
@@ -284,7 +263,10 @@ class _ColorPalettePickerDialogState extends State<ColorPalettePickerDialog> {
                                           filled: true,
                                         ),
                                         onChanged: (value) {
-                                          _changePalette(_palette!, value);
+                                          widget.onChanged?.call(
+                                            _palette!,
+                                            value,
+                                          );
                                         },
                                       ),
                                     ),
@@ -365,11 +347,7 @@ class _ColorPalettePickerDialogState extends State<ColorPalettePickerDialog> {
                                       );
                                   if (value == null) return;
                                   _changePalette(
-                                    _palette!.copyWith(
-                                      colors: List<SRGBColor>.from(
-                                        _palette!.colors,
-                                      )..add(value.toSRGB()),
-                                    ),
+                                    pinPaletteColor(value.toSRGB()),
                                   );
                                 },
                               ),

@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:collection/collection.dart';
+import 'package:butterfly/api/palette.dart';
 
 import '../../bloc/document_bloc.dart';
 
@@ -40,33 +40,16 @@ class ColorToolbarView extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class _ColorToolbarViewState extends State<ColorToolbarView> {
-  late final ButterflyFileSystem _fileSystem;
+  late final PaletteStore _palettes;
   final ScrollController _scrollController = .new();
   Future<PackItem<ColorPalette>?>? _colorPalette;
 
   @override
   void initState() {
     super.initState();
-    _fileSystem = context.read<ButterflyFileSystem>();
-    _colorPalette = _loadPalette();
-  }
-
-  Future<PackItem<ColorPalette>?> _loadPalette() async {
     final settings = context.read<SettingsCubit>().state;
-    final location = settings.selectedPalette;
-    if (location != null) {
-      final packs = await _fileSystem.getCoreAndUserPacks();
-      final pack = packs
-          .firstWhereOrNull((pack) => pack.$1 == location.namespace)
-          ?.$2;
-      final palette = pack?.getNamedPalettes().firstWhereOrNull(
-        (e) => e.name == location.key,
-      );
-      if (pack != null && palette != null) {
-        return palette.toPack(pack, location.namespace);
-      }
-    }
-    return _fileSystem.findDefaultPalette();
+    _palettes = PaletteStore(context.read<ButterflyFileSystem>(), settings);
+    _colorPalette = _palettes.load(settings.selectedPalette);
   }
 
   @override
@@ -81,13 +64,19 @@ class _ColorToolbarViewState extends State<ColorToolbarView> {
 
   Future<void> _updatePalette(
     PackItem<ColorPalette> selected,
-    ColorPalette palette,
+    PaletteEdit edit,
   ) async {
-    var location = selected.location;
-    var newPack = selected.pack.setPalette(selected.key, palette);
-    await _fileSystem.updatePack(location, newPack);
+    final updated = await _palettes.save(selected, edit);
+    if (!mounted) return;
+    if (updated == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).conflict)),
+      );
+    }
     setState(() {
-      _colorPalette = Future.value(PackItem(location, newPack, palette));
+      _colorPalette = updated == null
+          ? _palettes.load(selected.location)
+          : Future.value(updated);
     });
   }
 
@@ -136,12 +125,7 @@ class _ColorToolbarViewState extends State<ColorToolbarView> {
       return;
     }
     if (selected != null) {
-      _updatePalette(
-        selected,
-        selected.item.copyWith(
-          colors: List<SRGBColor>.from(selected.item.colors)..add(srgb),
-        ),
-      );
+      _updatePalette(selected, pinPaletteColor(srgb));
     }
   }
 
@@ -166,22 +150,14 @@ class _ColorToolbarViewState extends State<ColorToolbarView> {
           ),
         );
     if (response == null) return;
-    if (response.action == .delete) {
-      _updatePalette(
-        palette,
-        palette.item.copyWith(
-          colors: List<SRGBColor>.from(palette.item.colors)..removeAt(index),
-        ),
-      );
-    } else {
-      _updatePalette(
-        palette,
-        palette.item.copyWith(
-          colors: List<SRGBColor>.from(palette.item.colors)
-            ..[index] = response.toSRGB(),
-        ),
-      );
-    }
+    _updatePalette(
+      palette,
+      changePaletteColor(
+        index,
+        value,
+        response.action == .delete ? null : response.toSRGB(),
+      ),
+    );
     widget.onChanged(response.toSRGB());
   }
 
@@ -269,6 +245,7 @@ class _ColorToolbarViewState extends State<ColorToolbarView> {
                       final result = await showDialog<PackItem<ColorPalette>>(
                         context: context,
                         builder: (context) => SelectPackAssetDialog(
+                          storage: _palettes.storage,
                           selected: selected?.location,
                           getItems: (pack) => pack.getNamedPalettes(),
                         ),

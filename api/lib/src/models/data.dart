@@ -774,7 +774,8 @@ final class NoteData extends NoteDisplay<NoteData> {
       final json = jsonDecode(content) as Map<String, dynamic>;
       return ColorPalette.fromJson(json);
     } catch (e) {
-      return parent?.getPalette(paletteName);
+      // A damaged override must not look like an editable inherited palette.
+      return null;
     }
   }
 

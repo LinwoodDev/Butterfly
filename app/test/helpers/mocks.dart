@@ -225,15 +225,30 @@ class MockButterflyFileSystem implements ButterflyFileSystem {
   void notifyDocumentClosed() => _documentClosed.add(null);
 
   @override
-  Future<void> updatePack(PackAssetLocation location, NoteData newPack) async {
-    final system = buildPackSystem();
+  Future<NoteData?> updatePack(
+    PackAssetLocation location,
+    NoteData? Function(NoteData existing) edit, {
+    PackFileSystem? system,
+  }) async {
+    system ??= buildDefaultPackSystem();
     await system.initialize();
     final existing = await system.getFile(location.namespace);
+    final current = location.namespace == kCorePackFileName
+        ? NoteData(
+            existing?.archive ?? Archive(),
+            parent: await DocumentDefaults.getCorePack(),
+          )
+        : existing;
+    if (current == null) return null;
+    final updated = edit(current);
+    if (updated == null) return null;
     if (existing == null) {
-      await system.createFile(location.namespace, newPack);
-      return;
+      await system.createFile(location.namespace, updated);
+    } else {
+      await system.updateFile(location.namespace, updated);
     }
-    await system.updateFile(location.namespace, newPack);
+    invalidateToolPresets();
+    return updated;
   }
 }
 

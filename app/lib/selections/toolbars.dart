@@ -146,19 +146,25 @@ class _ToolbarsViewState extends State<ToolbarsView> {
                                 BlocProvider.value(value: settingsCubit),
                                 BlocProvider.value(value: bloc),
                               ],
-                              child: const AssetDialog(),
+                              child: AssetDialog(packSystem: _packSystem),
                             ),
                           );
-                          if (result == null) return;
-                          var pack = await _packSystem.getFile(
-                            result.namespace,
+                          if (result == null ||
+                              !context.mounted ||
+                              bloc.isClosed) {
+                            return;
+                          }
+                          final tools = bloc.state.info?.tools;
+                          if (tools == null) return;
+                          await context.read<ButterflyFileSystem>().updatePack(
+                            result,
+                            (pack) => pack.setToolbar(
+                              result.key,
+                              Toolbar(tools: tools),
+                            ),
+                            system: _packSystem,
                           );
-                          if (pack == null) return;
-                          final toolbar = Toolbar(
-                            tools: bloc.state.info?.tools ?? [],
-                          );
-                          pack = pack.setToolbar(result.key, toolbar);
-                          await _packSystem.updateFile(result.namespace, pack);
+                          if (!mounted) return;
                           await _reloadToolbars();
                         },
                       );

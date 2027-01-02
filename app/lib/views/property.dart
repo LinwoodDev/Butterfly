@@ -161,14 +161,18 @@ class _PropertyCardState extends State<_PropertyCard> {
       context: context,
       builder: (context) => BlocProvider.value(
         value: bloc,
-        child: AssetDialog(initialName: tool.getDisplay(context)),
+        child: AssetDialog(
+          packSystem: packSystem,
+          initialName: tool.getDisplay(context),
+        ),
       ),
     );
     if (result == null) return;
-    var pack = await packSystem.getFile(result.namespace);
-    if (pack == null) return;
-    pack = pack.setToolPreset(result.key, tool.copyWith(id: null));
-    await fileSystem.updatePack(result, pack);
+    await fileSystem.updatePack(
+      result,
+      (pack) => pack.setToolPreset(result.key, tool.copyWith(id: null)),
+      system: packSystem,
+    );
   }
 
   @override

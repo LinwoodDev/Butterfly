@@ -1,16 +1,19 @@
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lw_file_system/lw_file_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 
 class SelectPackAssetDialog extends StatefulWidget {
+  final ExternalStorage? storage;
   final PackAssetLocation? selected;
   final NamedItem? selectedItem;
   final Iterable<NamedItem> Function(NoteData) getItems;
 
   const SelectPackAssetDialog({
     super.key,
+    this.storage,
     this.selected,
     this.selectedItem,
     required this.getItems,
@@ -32,7 +35,7 @@ class _SelectPackAssetDialogState extends State<SelectPackAssetDialog> {
   }
 
   Future<List<(String, NoteData)>> _getPacks() =>
-      _fileSystem.getCoreAndUserPacks();
+      _fileSystem.getCoreAndUserPacks(widget.storage);
 
   List<PackItem> _getAssets(List<(String, NoteData)> packs) => packs.nonNulls
       .expand(

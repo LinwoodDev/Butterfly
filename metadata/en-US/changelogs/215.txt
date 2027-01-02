@@ -6,6 +6,7 @@ Changes since 2.6.6-rc.0:
 * Fix Nextcloud sync for filenames with special characters ([#1440](https://github.com/LinwoodDev/Butterfly/issues/1440))
 * Sync WebDAV document states separately to avoid duplicate downloads ([#1439](https://github.com/LinwoodDev/Butterfly/issues/1439))
 * Keep document states, offline files and passwords with the right connection
+* Keep pinned colors and pack edits on the selected connection ([#1445](https://github.com/LinwoodDev/Butterfly/issues/1445))
 * Fix saving constrained shapes and tables with a fixed width or height ([#1446](https://github.com/LinwoodDev/Butterfly/issues/1446))
 * Keep images and PDFs still used on other pages
 * Remember the active layer on each page

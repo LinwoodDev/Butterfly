@@ -208,12 +208,21 @@ void main() {
     'stylus settings select a preset and switch back to a normal mapping',
     (tester) async {
       final cubit = await openInputs(tester, 'stylus');
+      const connection = LocalStorage(name: 'Studio', paths: {'': '/studio'});
+      await cubit.addRemote(connection, password: '');
+      await cubit.setDefaultRemote(connection.identifier);
       await tester.ensureVisible(find.text('Inverted Stylus'));
       await tester.tap(find.text('Inverted Stylus'));
       await tester.pumpAndSettle();
       expect(find.byType(InputMappingOptions), findsOneWidget);
       await tester.tap(find.byTooltip('Select asset'));
       await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SelectPackAssetDialog>(find.byType(SelectPackAssetDialog))
+            .storage,
+        connection,
+      );
       final assetTile = tester.widget<ListTile>(
         find.ancestor(of: find.text('soft'), matching: find.byType(ListTile)),
       );

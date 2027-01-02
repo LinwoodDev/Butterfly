@@ -15,6 +15,7 @@ import 'package:idb_shim/idb.dart';
 import 'package:lw_file_system/lw_file_system.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:synchronized/synchronized.dart';
 
 import 'connection_encryption.dart';
 
@@ -185,6 +186,7 @@ class ButterflyFileSystem {
 
   final _documentCache = <ExternalStorage?, DocumentFileSystem>{};
   final _templateCache = <ExternalStorage?, TemplateFileSystem>{};
+  final _packEditLocks = Expando<Lock>();
   final _packCache = <ExternalStorage?, PackFileSystem>{};
   final _toolPresetCache =
       <PackFileSystem, Map<PackAssetLocation, FutureOr<Tool?>>>{};
@@ -557,19 +559,20 @@ class ButterflyFileSystem {
     return null;
   }
 
+  NoteData _userCorePack(NoteData? pack, NoteData core) {
+    if (pack == null) {
+      final empty = NoteData(Archive(), parent: core);
+      final metadata = core.getMetadata();
+      return metadata == null ? empty : empty.setMetadata(metadata);
+    }
+    final migrated = DocumentDefaults.migrateCoreToolPresets(pack);
+    return NoteData(migrated.archive, state: migrated.state, parent: core);
+  }
+
   Future<List<(String, NoteData)>> getCoreAndUserPacks([
     ExternalStorage? storage,
   ]) async {
     final corePack = await DocumentDefaults.getCorePack();
-    NoteData createUserCorePack() {
-      var pack = NoteData(Archive(), parent: corePack);
-      final metadata = corePack.getMetadata();
-      if (metadata != null) {
-        pack = pack.setMetadata(metadata);
-      }
-      return pack;
-    }
-
     final system = buildPackSystem(storage);
     await system.initialize();
     final files = await system.getFiles();
@@ -579,19 +582,13 @@ class ButterflyFileSystem {
       final pack = file.data!;
       final item = (file.pathWithoutLeadingSlash, pack);
       if (item.$1 == kCorePackFileName) {
-        userCorePack = (
-          item.$1,
-          NoteData(
-            DocumentDefaults.migrateCoreToolPresets(pack).archive,
-            parent: corePack,
-          ),
-        );
+        userCorePack = (item.$1, _userCorePack(pack, corePack));
       } else {
         packs.add(item);
       }
     }
     return [
-      userCorePack ?? (kCorePackFileName, createUserCorePack()),
+      userCorePack ?? (kCorePackFileName, _userCorePack(null, corePack)),
       ...packs,
     ];
   }
@@ -604,16 +601,31 @@ class ButterflyFileSystem {
     ExternalStorage? storage,
   ]) => findPack((pack) => pack.getNamedPalettes().firstOrNull, storage);
 
-  Future<void> updatePack(PackAssetLocation location, NoteData newPack) async {
-    final system = buildDefaultPackSystem();
-    await system.initialize();
-    final existing = await system.getFile(location.namespace);
-    if (existing == null) {
-      await system.createFile(location.namespace, newPack);
-    } else {
-      await system.updateFile(location.namespace, newPack);
-    }
-    invalidateToolPresets();
+  Future<NoteData?> updatePack(
+    PackAssetLocation location,
+    NoteData? Function(NoteData existing) edit, {
+    PackFileSystem? system,
+  }) {
+    // A pin, preset and component can all change the same archive.
+    final store = system ?? buildDefaultPackSystem();
+    final lock = _packEditLocks[store] ??= Lock();
+    return lock.synchronized(() async {
+      await store.initialize();
+      final existing = await store.getFile(location.namespace);
+      final current = location.namespace == kCorePackFileName
+          ? _userCorePack(existing, await DocumentDefaults.getCorePack())
+          : existing;
+      if (current == null) return null;
+      final updated = edit(current);
+      if (updated == null) return null;
+      if (existing == null) {
+        await store.createFile(location.namespace, updated);
+      } else {
+        await store.updateFile(location.namespace, updated);
+      }
+      invalidateToolPresets();
+      return updated;
+    });
   }
 
   /// Returns loaded presets synchronously and shares pending loads.
@@ -656,12 +668,7 @@ class ButterflyFileSystem {
     await system.initialize();
     var pack = await system.getFile(location.namespace);
     if (location.namespace == kCorePackFileName) {
-      pack = NoteData(
-        pack == null
-            ? Archive()
-            : DocumentDefaults.migrateCoreToolPresets(pack).archive,
-        parent: await DocumentDefaults.getCorePack(),
-      );
+      pack = _userCorePack(pack, await DocumentDefaults.getCorePack());
     }
     return (
       pack?.getToolPreset(location.key),
