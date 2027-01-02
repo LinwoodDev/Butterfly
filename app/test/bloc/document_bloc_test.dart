@@ -2261,15 +2261,24 @@ void main() {
   });
 
   test(
-    'the presentation and subsequent frames respect layer visibility',
+    'presentation frames keep pending tools, presets and layer visibility',
     () async {
       await drawTwoLayers();
       await send(const LayerVisibilityChanged('top', false));
+      await send(ToolCreated(RulerTool(id: 'pending')));
+      final edited = await send(
+        ExportPresetCreated('Poster', [const AreaPreset(name: 'A')]),
+      );
       final change = bloc.stream.first;
       bloc.add(const PresentationModeEntered(AnimationTrack(), false));
       final state = await change as DocumentPresentationState;
       expect(state.invisibleLayers, {'top'});
-      expect(state.copyWith(frame: 1).invisibleLayers, {'top'});
+      final frame = state.copyWith(frame: 1);
+      expect(frame.invisibleLayers, {'top'});
+      expect(state.info, edited.info);
+      final saved = (await frame.saveData()).getInfo()!;
+      expect(saved.tools.last.id, 'pending');
+      expect(saved.exportPresets.last.name, 'Poster');
     },
   );
 

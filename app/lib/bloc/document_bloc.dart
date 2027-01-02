@@ -1906,13 +1906,6 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         current,
         event.track,
         event.fullScreen,
-        assetService: current.assetService,
-        pageName: current.pageName,
-        page: current.page,
-        metadata: current.metadata,
-        fileSystem: current.fileSystem,
-        windowCubit: current.windowCubit,
-        absolute: current.absolute,
       );
       editorController.toolCubit.updateHandler(
         this,
