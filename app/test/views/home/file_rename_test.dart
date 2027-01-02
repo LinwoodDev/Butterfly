@@ -1,8 +1,16 @@
+import 'package:butterfly/bloc/document_bloc.dart';
+import 'package:butterfly/cubits/editor_controller.dart';
+import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/models/defaults.dart';
+import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/views/files/entity.dart';
 import 'package:butterfly_api/butterfly_api.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lw_file_system/lw_file_system.dart';
+import 'package:material_leap/material_leap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -23,21 +31,25 @@ void main() {
   Future<void> startRenaming(
     WidgetTester tester,
     FileSystemEntity<NoteFile> entity, {
+    DocumentBloc? editor,
     bool grid = false,
     VoidCallback? onTap,
   }) async {
     await tester.pumpWidget(
       buildFileSystemTestApp(
         fileSystem: fileSystem,
-        child: Center(
-          child: FileEntityItem(
-            entity: entity,
-            gridView: grid,
-            isMobile: false,
-            onTap: onTap ?? () {},
-            onReload: () => fail('Renaming must not reload the file view'),
-            onChanged: (_) {},
-            onSelected: (_) {},
+        child: RepositoryProvider<DocumentBloc?>.value(
+          value: editor,
+          child: Center(
+            child: FileEntityItem(
+              entity: entity,
+              gridView: grid,
+              isMobile: false,
+              onTap: onTap ?? () {},
+              onReload: () => fail('Renaming must not reload the file view'),
+              onChanged: (_) {},
+              onSelected: (_) {},
+            ),
           ),
         ),
       ),
@@ -59,6 +71,118 @@ void main() {
     }
     await tester.pumpAndSettle();
   }
+
+  DocumentBloc openDocument(NoteData data, AssetLocation location) {
+    when(() => settingsCubit.addRecentHistory(any())).thenAnswer((_) async {});
+    final controller = EditorController(
+      settingsCubit,
+      TransformCubit(1),
+      CameraViewport.unbaked(),
+    );
+    final window = WindowCubit(fullScreen: false);
+    final bloc = DocumentBloc(fileSystem, controller, window, data, location);
+    addTearDown(window.close);
+    addTearDown(controller.close);
+    addTearDown(bloc.close);
+    return bloc;
+  }
+
+  for (final crossStorage in [false, true]) {
+    testWidgets(
+      'drop ${crossStorage ? "rejects a note from another connection" : "redirects saves for the open note"}',
+      (tester) async {
+        final system = fileSystem.buildDocumentSystem();
+        final data = DocumentDefaults.createDocument(name: 'Original');
+        final note = await system.createFile('/Original.bfly', data.toFile());
+        final folder = await system.createDirectory('/notes');
+        final bloc = openDocument(data, note.location);
+        final source = crossStorage
+            ? FileSystemFile<NoteFile>(note.location.copyWith(remote: 'Other'))
+            : note;
+        await tester.pumpWidget(
+          buildFileSystemTestApp(
+            fileSystem: fileSystem,
+            child: RepositoryProvider<DocumentBloc>.value(
+              value: bloc,
+              child: Column(
+                children: [
+                  for (final asset in [source, folder])
+                    FileEntityItem(
+                      entity: asset,
+                      isMobile: false,
+                      onTap: () {},
+                      onReload: () {},
+                      onChanged: (_) {},
+                      onSelected: (_) {},
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final items = find.byType(FileEntityItem);
+        final gesture = await tester.startGesture(
+          tester.getCenter(items.first),
+          kind: PointerDeviceKind.mouse,
+        );
+        await tester.pump(const Duration(seconds: 1));
+        await gesture.moveTo(tester.getCenter(items.last));
+        await tester.pump();
+        await gesture.up();
+        await tester.pumpAndSettle();
+        final path = crossStorage ? note.path : '/notes/Original.bfly';
+        expect(bloc.editorController.saveCubit.state.location.path, path);
+        expect(await system.hasAsset(note.path), crossStorage);
+        expect(await system.hasAsset('/notes/Original.bfly'), !crossStorage);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.linux),
+    );
+  }
+
+  for (final directory in [false, true]) {
+    testWidgets(
+      'renaming the open ${directory ? "folder" : "note"} redirects subsequent saves',
+      (tester) async {
+        final system = fileSystem.buildDocumentSystem();
+        final data = DocumentDefaults.createDocument(name: 'Original');
+        final note = await system.createFile(
+          '/notes/Original.bfly',
+          data.toFile(),
+        );
+        final source = directory ? (await system.getAsset('/notes'))! : note;
+        final bloc = openDocument(data, note.location);
+        await startRenaming(tester, source, editor: bloc);
+        await tester.enterText(find.byType(TextField), 'Renamed');
+        await saveRename(tester);
+        final path = directory
+            ? '/Renamed/Original.bfly'
+            : '/notes/Renamed.bfly';
+        expect(bloc.editorController.saveCubit.state.location.path, path);
+        await tester.runAsync(
+          () => bloc.save(name: 'After rename', force: true),
+        );
+        expect(await system.hasAsset(note.path), isFalse);
+        final moved = await system.getAsset(path) as FileSystemFile<NoteFile>;
+        expect(moved.data!.load()!.name, 'After rename');
+      },
+    );
+  }
+
+  testWidgets('renaming a disconnected entry leaves its local namesake alone', (
+    tester,
+  ) async {
+    final system = fileSystem.buildDocumentSystem();
+    final local = await createTestNote(system, '/notes/original.bfly');
+    final stale = FileSystemFile<NoteFile>(
+      local.location.copyWith(remote: 'Removed'),
+    );
+    await startRenaming(tester, stale);
+    await tester.enterText(find.byType(TextField), 'Renamed');
+    await saveRename(tester);
+    expect(await system.hasAsset(local.path), isTrue);
+    expect(await system.hasAsset('/notes/Renamed.bfly'), isFalse);
+  });
 
   testWidgets('opening a note discards an unfinished rename', (tester) async {
     final system = fileSystem.buildDocumentSystem();

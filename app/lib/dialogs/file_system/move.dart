@@ -1,3 +1,4 @@
+import 'package:butterfly/api/document_move.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/settings.dart';
@@ -17,13 +18,33 @@ class FileSystemAssetMoveDialog extends StatefulWidget {
   final List<AssetLocation> assets;
   final DocumentFileSystem fileSystem;
   final DocumentBloc? openDocument;
+  final bool changePath;
   const FileSystemAssetMoveDialog({
     super.key,
     this.moveMode,
     this.openDocument,
+    this.changePath = false,
     required this.assets,
     required this.fileSystem,
   });
+
+  static Future<List<AssetLocation>?> show(
+    BuildContext context, {
+    required List<AssetLocation> assets,
+    required DocumentFileSystem fileSystem,
+    bool changePath = false,
+  }) {
+    final editor = context.read<DocumentBloc?>();
+    return showDialog<List<AssetLocation>>(
+      context: context,
+      builder: (_) => FileSystemAssetMoveDialog(
+        openDocument: editor,
+        changePath: changePath,
+        assets: assets,
+        fileSystem: fileSystem,
+      ),
+    );
+  }
 
   @override
   State<FileSystemAssetMoveDialog> createState() =>
@@ -33,6 +54,7 @@ class FileSystemAssetMoveDialog extends StatefulWidget {
 class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
   final TextEditingController _nameController = .new();
   Future<FileSystemEntity<NoteFile>?>? _singleAsset;
+  late final ButterflySettings _initialSettings;
   late String selectedPath;
   late String selectedRemote;
   bool _moving = false;
@@ -45,6 +67,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
   @override
   void initState() {
     super.initState();
+    _initialSettings = context.read<SettingsCubit>().state;
     selectedPath = _sourceParent;
     selectedRemote = widget.assets.first.remote;
     if (widget.assets.length == 1) {
@@ -82,24 +105,77 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
     readData: false,
   );
 
+  Future<void> _checkPendingChanges(
+    DocumentFileSystem system,
+    String path,
+  ) async {
+    final remote = system.remoteSystem;
+    if (remote == null) return;
+    final operations = await remote.operationsStream.first;
+    final normalized = system.normalizePath(path);
+    if (operations.any((op) => op.touches(normalized))) {
+      throw StateError(
+        'Sync pending changes to "$path" before transferring it',
+      );
+    }
+  }
+
+  // Two connections can point at overlapping directories. Deleting the
+  // original after copying into one of its descendants would delete both.
+  Future<void> _checkDirectoryTarget(
+    ExternalStorage? source,
+    DocumentFileSystem sourceSystem,
+    String sourcePath,
+    ExternalStorage? destination,
+    DocumentFileSystem destinationSystem,
+    String targetPath,
+  ) async {
+    final parent = universalPathContext.dirname(
+      destinationSystem.normalizePath(targetPath),
+    );
+    final String from, into;
+    if (source is RemoteStorage && destination is RemoteStorage) {
+      if (source.username != destination.username) return;
+      final a = source.buildVariantUri(
+        variant: 'documents',
+        path: sourceSystem.normalizePath(sourcePath).split('/'),
+      )!;
+      final b = destination.buildVariantUri(
+        variant: 'documents',
+        path: parent.split('/'),
+      )!;
+      if (a.replace(path: '') != b.replace(path: '')) return;
+      from = a.path;
+      into = b.path;
+    } else if (source is! RemoteStorage && destination is! RemoteStorage) {
+      from = await sourceSystem.fileSystem.getAbsolutePath(sourcePath);
+      into = await destinationSystem.fileSystem.getAbsolutePath(parent);
+    } else {
+      return;
+    }
+    if (universalPathContext.equals(from, into) ||
+        universalPathContext.isWithin(from, into)) {
+      throw StateError('Cannot copy a directory into itself');
+    }
+  }
+
   Future<(String, NoteFile?)> _copyAsset(
     DocumentFileSystem sourceFileSystem,
     DocumentFileSystem destinationFileSystem,
     FileSystemEntity<NoteFile> asset,
     String newPath,
+    String? openPath,
   ) async {
-    if (asset is FileSystemFile<NoteFile>) {
-      var data = asset.data;
-      if (data == null) {
-        final source = await sourceFileSystem.getAsset(
-          asset.path,
-          listLevel: noListLevel,
-          readData: true,
-        );
-        if (source is FileSystemFile<NoteFile>) {
-          data = source.data;
-        }
-      }
+    // A cached directory may only contain a subset of the server's files.
+    // Read every level and each file from the source before deleting anything.
+    final source = await sourceFileSystem.readAsset(
+      asset.path,
+      readData: asset is FileSystemFile<NoteFile>,
+      forceRemote: true,
+    );
+    if (source is FileSystemFile<NoteFile> &&
+        asset is FileSystemFile<NoteFile>) {
+      final data = source.data;
       if (data == null) throw StateError('Cannot read ${asset.path}');
       // A queued upload can still fail after the local source is deleted.
       final file = await destinationFileSystem.createFile(
@@ -107,33 +183,37 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
         data,
         forceSync: true,
       );
-      return (file.path, identical(file.data, data) ? null : file.data);
-    } else if (asset is FileSystemDirectory<NoteFile>) {
-      newPath = await destinationFileSystem.findAvailableName(newPath);
-      final remote = destinationFileSystem.remoteSystem;
-      if (remote == null) {
-        await destinationFileSystem.createDirectory(newPath);
-      } else {
-        await remote.createDirectory(newPath, forceSync: true);
-      }
-      final source = await sourceFileSystem.getAsset(
-        asset.path,
-        listLevel: noListLevel,
-        readData: false,
+      return (
+        file.path,
+        sourceFileSystem.normalizePath(asset.path) == openPath &&
+                !identical(file.data, data)
+            ? file.data
+            : null,
       );
-      if (source is! FileSystemDirectory<NoteFile>) {
-        throw StateError('Cannot read ${asset.path}');
-      }
-      for (final child in source.assets) {
-        await _copyAsset(
-          sourceFileSystem,
-          destinationFileSystem,
-          child,
-          '$newPath/${child.fileName}',
-        );
-      }
     }
-    return (newPath, null);
+    if (source is! FileSystemDirectory<NoteFile> ||
+        asset is! FileSystemDirectory<NoteFile>) {
+      throw StateError('Cannot read ${asset.path}');
+    }
+    newPath = await destinationFileSystem.findAvailableName(newPath);
+    final remote = destinationFileSystem.remoteSystem;
+    if (remote == null) {
+      await destinationFileSystem.createDirectory(newPath);
+    } else {
+      await remote.createDirectory(newPath, forceSync: true);
+    }
+    NoteFile? converted;
+    for (final child in source.assets) {
+      final result = await _copyAsset(
+        sourceFileSystem,
+        destinationFileSystem,
+        child,
+        '$newPath/${child.fileName}',
+        openPath,
+      );
+      converted ??= result.$2;
+    }
+    return (newPath, converted);
   }
 
   Future<void> _move(bool duplicate) async {
@@ -143,18 +223,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
       _error = null;
     });
     try {
-      final bloc = widget.openDocument;
-      if (bloc == null) {
-        await _transfer(duplicate);
-      } else {
-        await bloc.editorController.saveCubit.changePath(
-          bloc,
-          widget.assets.single,
-          () => _transfer(duplicate),
-          duplicate: duplicate,
-          destination: context.read<SettingsCubit>().getRemote(selectedRemote),
-        );
-      }
+      await _transfer(duplicate);
     } catch (error) {
       if (mounted) setState(() => _error = error.toString());
     } finally {
@@ -162,30 +231,40 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
     }
   }
 
-  Future<(AssetLocation, NoteFile?)?> _transfer(bool duplicate) async {
+  Future<void> _transfer(bool duplicate) async {
     final navigator = Navigator.of(context);
     final newLocations = <AssetLocation>[];
-    NoteFile? converted;
     final settingsCubit = context.read<SettingsCubit>();
     final remote = selectedRemote;
     final directory = selectedPath;
-    final destination = settingsCubit.getRemote(remote);
-    if (remote.isNotEmpty && destination == null) {
-      throw StateError('Storage connection "$remote" is unavailable');
+    ExternalStorage? checkConnection(String id) {
+      if (id.isEmpty) return null;
+      final storage = settingsCubit.getRemote(id);
+      if (storage == null) {
+        throw StateError('Storage connection "$id" is unavailable');
+      }
+      if (documentConnectionKey(storage) !=
+          documentConnectionKey(_initialSettings.getRemote(id))) {
+        throw StateError('Storage connection "$id" changed during transfer');
+      }
+      return storage;
     }
+
+    final destination = checkConnection(remote);
     final destinationFileSystem = _buildDocumentSystem(remote);
     final name = _singleAsset == null ? null : _nameController.text;
     if (name != null && (name.trim().isEmpty || name == '.' || name == '..')) {
-      return null;
+      return;
     }
     for (final asset in widget.assets) {
+      checkConnection(asset.remote);
       final sameStorage = asset.remote == remote;
       final sourceFileSystem = asset.remote == widget.assets.first.remote
           ? widget.fileSystem
           : _buildDocumentSystem(asset.remote);
       final source =
           await (_singleAsset ?? _readAsset(sourceFileSystem, asset));
-      if (!mounted) return null;
+      if (!mounted) return;
       if (source == null) continue;
 
       final isDirectory = source is FileSystemDirectory<NoteFile>;
@@ -201,47 +280,67 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
         continue;
       }
 
-      if (sameStorage) {
-        if (duplicate && isDirectory) {
-          newPath = await sourceFileSystem.findAvailableName(newPath);
-        }
-        final transferred = duplicate
-            ? await sourceFileSystem.duplicateAsset(asset.path, newPath)
-            : await sourceFileSystem.moveAsset(asset.path, newPath);
-        if (transferred == null) continue;
-        newPath = transferred.path;
-      } else {
-        (newPath, converted) = await _copyAsset(
-          sourceFileSystem,
-          destinationFileSystem,
-          source,
-          newPath,
-        );
-        // The account can be removed or replaced while the upload is running.
-        // Keep the source if the uploaded copy is no longer reachable here.
-        if (documentConnectionKey(settingsCubit.getRemote(remote)) !=
-            documentConnectionKey(destination)) {
-          throw StateError(
-            'Storage connection "$remote" changed during transfer',
-          );
-        }
-        if (!duplicate) await sourceFileSystem.deleteAsset(asset.path);
+      final editor = widget.openDocument;
+      if (widget.changePath &&
+          editor?.editorController.saveCubit.state.location != asset) {
+        throw StateError('The open document has changed');
       }
+      final location = await transferDocumentAsset(
+        settings: settingsCubit,
+        editor: duplicate && !widget.changePath ? null : editor,
+        source: asset,
+        directory: isDirectory,
+        destination: destination,
+        duplicate: duplicate,
+        transfer: (openPath) async {
+          final origin = checkConnection(asset.remote);
+          checkConnection(remote);
+          NoteFile? converted;
+          if (sameStorage) {
+            if (duplicate && isDirectory) {
+              newPath = await sourceFileSystem.findAvailableName(newPath);
+            }
+            final transferred = duplicate
+                ? await sourceFileSystem.duplicateAsset(asset.path, newPath)
+                : await sourceFileSystem.moveAsset(asset.path, newPath);
+            if (transferred == null) return null;
+            newPath = transferred.path;
+          } else {
+            if (isDirectory) {
+              await _checkDirectoryTarget(
+                origin,
+                sourceFileSystem,
+                asset.path,
+                destination,
+                destinationFileSystem,
+                newPath,
+              );
+            }
+            await _checkPendingChanges(sourceFileSystem, asset.path);
+            (newPath, converted) = await _copyAsset(
+              sourceFileSystem,
+              destinationFileSystem,
+              source,
+              newPath,
+              openPath,
+            );
+            // A connection or the upload queue can change during the copy.
+            await _checkPendingChanges(sourceFileSystem, asset.path);
+            checkConnection(asset.remote);
+            checkConnection(remote);
+            if (!duplicate) {
+              await sourceFileSystem.deleteAsset(asset.path);
+            }
+          }
 
-      final location = AssetLocation(path: newPath, remote: remote);
-      if (!duplicate) {
-        await settingsCubit.moveAssetReferences(
-          asset,
-          location,
-          directory: isDirectory,
-        );
-      }
-      newLocations.add(location);
+          return (AssetLocation(path: newPath, remote: remote), converted);
+        },
+      );
+      if (location != null) newLocations.add(location);
     }
     if (mounted) {
       navigator.pop(newLocations.isEmpty ? null : newLocations);
     }
-    return newLocations.length == 1 ? (newLocations.single, converted) : null;
   }
 
   @override
@@ -323,19 +422,28 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
           if (_singleAsset != null)
             FutureBuilder(
               future: _singleAsset,
-              builder: (context, snapshot) => snapshot.hasData
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: 16),
-                      child: TextField(
-                        decoration: InputDecoration(
-                          filled: true,
-                          hintText: LeapLocalizations.of(context).name,
-                        ),
-                        autofocus: true,
-                        controller: _nameController,
-                      ),
-                    )
-                  : const SizedBox.shrink(),
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return Text(
+                    snapshot.error.toString(),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  );
+                }
+                if (!snapshot.hasData) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: TextField(
+                    decoration: InputDecoration(
+                      filled: true,
+                      hintText: LeapLocalizations.of(context).name,
+                    ),
+                    autofocus: true,
+                    controller: _nameController,
+                  ),
+                );
+              },
             ),
         ],
       ),

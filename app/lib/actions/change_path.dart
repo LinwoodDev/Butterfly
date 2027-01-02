@@ -56,13 +56,11 @@ class ChangePathAction extends Action<ChangePathIntent> {
     var asset = await fileSystem.getAsset(location.path);
     if (asset == null) return;
     if (context.mounted) {
-      await showDialog<List<AssetLocation>>(
-        context: context,
-        builder: (context) => FileSystemAssetMoveDialog(
-          assets: [location],
-          fileSystem: fileSystem,
-          openDocument: bloc,
-        ),
+      await FileSystemAssetMoveDialog.show(
+        context,
+        assets: [location],
+        fileSystem: fileSystem,
+        changePath: true,
       );
     }
   }

@@ -386,13 +386,10 @@ class FileEntityListTile extends StatelessWidget {
                             ),
                             IconButton(
                               onPressed: () =>
-                                  showDialog(
-                                    context: context,
-                                    builder: (context) =>
-                                        FileSystemAssetMoveDialog(
-                                          assets: [entity.location],
-                                          fileSystem: documentSystem,
-                                        ),
+                                  FileSystemAssetMoveDialog.show(
+                                    context,
+                                    assets: [entity.location],
+                                    fileSystem: documentSystem,
                                   ).then((value) {
                                     if (value != null) onReload();
                                   }),

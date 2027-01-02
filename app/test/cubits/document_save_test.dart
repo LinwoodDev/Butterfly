@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:butterfly/api/document_move.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
@@ -414,7 +415,11 @@ void main() {
       '/B.bfly',
       DocumentDefaults.createDocument(name: 'Important note B').toFile(),
     );
-    await renameDocumentAsset(documentSystem, settings, source, 'B');
+    await moveDocumentAsset(
+      settings,
+      source,
+      () => documentSystem.renameAssetWithName(source, 'B'),
+    );
     final target =
         await documentSystem.getAsset('/B.bfly') as FileSystemFile<NoteFile>;
     expect(target.data!.load()!.name, 'Important note B');

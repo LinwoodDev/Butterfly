@@ -1,8 +1,10 @@
 import 'dart:typed_data';
 
+import 'package:butterfly/api/document_move.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/reveal.dart';
 import 'package:butterfly/api/save.dart';
+import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/dialogs/file_system/move.dart';
 import 'package:butterfly/services/logger.dart';
@@ -243,11 +245,11 @@ class _FileEntityItemState extends State<FileEntityItem>
       final onChanged = widget.onChanged;
       FileSystemEntity<NoteFile>? renamed;
       try {
-        renamed = await renameDocumentAsset(
-          documentSystem,
+        renamed = await moveDocumentAsset(
           fileSystem.settingsCubit,
           entity,
-          name,
+          () => documentSystem.renameAssetWithName(entity, name),
+          editor: context.read<DocumentBloc?>(),
         );
       } catch (error, stackTrace) {
         talker.error('Could not rename file or folder', error, stackTrace);
@@ -267,8 +269,8 @@ class _FileEntityItemState extends State<FileEntityItem>
       if (!identical(renamed, entity)) onChanged(renamed);
     }
 
-    final draggable = LongPressDraggable<String>(
-      data: widget.entity.path,
+    final draggable = LongPressDraggable<DocumentDrag>(
+      data: DocumentDrag(widget.entity.location, remote),
       feedback: Material(
         elevation: 5,
         child: SizedBox(
@@ -337,29 +339,21 @@ class _FileEntityItemState extends State<FileEntityItem>
       ),
     );
     if (widget.entity is FileSystemDirectory) {
-      return DragTarget<String>(
+      return DragTarget<DocumentDrag>(
         builder: (context, candidateData, rejectedData) {
           return draggable;
         },
         onWillAcceptWithDetails: (data) {
-          return data.data != widget.entity.location.path;
+          return data.data.canDropInto(remote, widget.entity.path);
         },
         onAcceptWithDetails: (data) async {
-          final source = await documentSystem.getAsset(data.data);
-          final destination =
-              '${widget.entity.location.path}/${data.data.split('/').last}';
-          await documentSystem.moveAsset(data.data, destination);
-          await fileSystem.settingsCubit.moveAssetReferences(
-            AssetLocation(
-              path: data.data,
-              remote: documentSystem.storage?.identifier ?? '',
-            ),
-            AssetLocation(
-              path: destination,
-              remote: documentSystem.storage?.identifier ?? '',
-            ),
-            directory: source is FileSystemDirectory<NoteFile>,
+          await dropDocumentAsset(
+            context,
+            documentSystem,
+            data.data,
+            widget.entity.path,
           );
+          if (!mounted) return;
           widget.onReload();
         },
       );
@@ -492,12 +486,10 @@ class ContextFileRegion extends StatelessWidget {
           ),
         MenuItemButton(
           onPressed: () =>
-              showDialog(
-                context: context,
-                builder: (context) => FileSystemAssetMoveDialog(
-                  assets: [entity.location],
-                  fileSystem: documentSystem,
-                ),
+              FileSystemAssetMoveDialog.show(
+                context,
+                assets: [entity.location],
+                fileSystem: documentSystem,
               ).then((value) {
                 if (value != null) onReload();
               }),
@@ -543,5 +535,56 @@ class ContextFileRegion extends StatelessWidget {
       ],
       builder: builder,
     );
+  }
+}
+
+class DocumentDrag {
+  final AssetLocation location;
+  final String? _connection;
+
+  DocumentDrag(this.location, ExternalStorage? storage)
+    : _connection = documentConnectionKey(storage);
+
+  bool canDropInto(ExternalStorage? storage, String parent) {
+    if (location.remote != (storage?.identifier ?? '') ||
+        _connection != documentConnectionKey(storage)) {
+      return false;
+    }
+    final path = location.normalize().path;
+    final target = universalPathContext.canonicalize(parent);
+    return target != path &&
+        target != universalPathContext.dirname(path) &&
+        !universalPathContext.isWithin(path, target);
+  }
+}
+
+Future<void> dropDocumentAsset(
+  BuildContext context,
+  DocumentFileSystem system,
+  DocumentDrag drag,
+  String parent,
+) async {
+  final settings = context.read<SettingsCubit>();
+  final editor = context.read<DocumentBloc?>();
+  try {
+    final path = drag.location.path;
+    final source = await system.readAsset(path, readData: false);
+    if (source == null ||
+        source.location.normalize() != drag.location.normalize() ||
+        !drag.canDropInto(settings.getRemote(drag.location.remote), parent)) {
+      return;
+    }
+    final destination = system.normalizePath('$parent/${source.fileName}');
+    await moveDocumentAsset(
+      settings,
+      source,
+      () => system.moveAsset(path, destination),
+      editor: editor,
+    );
+  } catch (error, stackTrace) {
+    talker.error('Could not move file or folder', error, stackTrace);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(error.toString())));
   }
 }

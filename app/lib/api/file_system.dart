@@ -104,22 +104,6 @@ bool _isStateChange(SyncOperation op) =>
       .move => false,
     };
 
-Future<FileSystemEntity<NoteFile>?> renameDocumentAsset(
-  DocumentFileSystem fileSystem,
-  SettingsCubit settingsCubit,
-  FileSystemEntity<NoteFile> asset,
-  String name,
-) async {
-  final renamed = await fileSystem.renameAssetWithName(asset, name);
-  if (renamed == null || identical(renamed, asset)) return renamed;
-  await settingsCubit.moveAssetReferences(
-    asset.location,
-    renamed.location,
-    directory: asset is FileSystemDirectory<NoteFile>,
-  );
-  return renamed;
-}
-
 const kCorePackFileName = 'Core.bfly';
 
 PackAssetLocation normalizeToolPresetLocation(PackAssetLocation location) =>

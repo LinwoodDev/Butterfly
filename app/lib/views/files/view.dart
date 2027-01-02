@@ -944,7 +944,7 @@ class FilesViewState extends State<FilesView> {
                           child: const PhosphorIcon(PhosphorIconsLight.plus),
                         ),
                   ),
-                  DragTarget<String>(
+                  DragTarget<DocumentDrag>(
                     builder: (context, candidateData, rejectedData) =>
                         IconButton(
                           onPressed: _locationController.text.isEmpty
@@ -956,23 +956,16 @@ class FilesViewState extends State<FilesView> {
                           icon: const PhosphorIcon(PhosphorIconsLight.arrowUp),
                           tooltip: AppLocalizations.of(context).goUp,
                         ),
-                    onWillAcceptWithDetails: (data) => true,
+                    onWillAcceptWithDetails: (data) =>
+                        data.data.canDropInto(_remote, parent),
                     onAcceptWithDetails: (data) async {
-                      final source = await _documentSystem.getAsset(data.data);
-                      final destination =
-                          '$parent/${data.data.split('/').last}';
-                      await _documentSystem.moveAsset(data.data, destination);
-                      await _settingsCubit.moveAssetReferences(
-                        AssetLocation(
-                          path: data.data,
-                          remote: _documentSystem.storage?.identifier ?? '',
-                        ),
-                        AssetLocation(
-                          path: destination,
-                          remote: _documentSystem.storage?.identifier ?? '',
-                        ),
-                        directory: source is FileSystemDirectory<NoteFile>,
+                      await dropDocumentAsset(
+                        context,
+                        _documentSystem,
+                        data.data,
+                        parent,
                       );
+                      if (!mounted) return;
                       reloadFileSystem();
                     },
                   ),
@@ -1056,21 +1049,17 @@ class FilesViewState extends State<FilesView> {
                             ),
                             tooltip: AppLocalizations.of(context).move,
                             onPressed: () =>
-                                showDialog(
-                                  context: context,
-                                  builder: (context) =>
-                                      FileSystemAssetMoveDialog(
-                                        assets: _selectedFiles
-                                            .map(
-                                              (e) => AssetLocation(
-                                                path: e,
-                                                remote:
-                                                    _remote?.identifier ?? '',
-                                              ),
-                                            )
-                                            .toList(),
-                                        fileSystem: _documentSystem,
-                                      ),
+                                FileSystemAssetMoveDialog.show(
+                                  context,
+                                  assets: _selectedFiles
+                                      .map(
+                                        (e) => AssetLocation(
+                                          path: e,
+                                          remote: _remote?.identifier ?? '',
+                                        ),
+                                      )
+                                      .toList(),
+                                  fileSystem: _documentSystem,
                                 ).then((value) {
                                   if (value == null) return;
                                   reloadFileSystem();

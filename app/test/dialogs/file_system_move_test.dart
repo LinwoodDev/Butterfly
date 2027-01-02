@@ -12,6 +12,8 @@ import 'package:mocktail/mocktail.dart';
 import '../helpers/file_system.dart';
 import '../helpers/mocks.dart';
 
+class _Remote extends Mock implements RemoteFileSystem {}
+
 class _MoveTestDocuments extends DocumentFileSystem {
   _MoveTestDocuments([DirectoryFileSystem? backend])
     : super.raw(
@@ -22,6 +24,8 @@ class _MoveTestDocuments extends DocumentFileSystem {
       );
 
   late String rootChild;
+  @override
+  RemoteFileSystem? remoteSystem;
 
   @override
   Future<FileSystemEntity<NoteFile>?> readAsset(
@@ -41,6 +45,23 @@ class _MoveTestDocuments extends DocumentFileSystem {
 
 class _CloudStorage extends MockFileSystem {
   late final upload = Completer<void>();
+  final server = MockFileSystem();
+  bool offline = false;
+  String? failReadAt;
+
+  @override
+  Future<RawFileSystemEntity?> readAsset(
+    String path, {
+    bool readData = true,
+    bool forceRemote = false,
+  }) async {
+    if (!forceRemote) {
+      final cached = await super.readAsset(path, readData: readData);
+      if (cached != null || !offline) return cached;
+    }
+    if (offline || path == failReadAt) throw const NetworkException('Offline');
+    return server.readAsset(path, readData: readData);
+  }
 
   @override
   Future<void> updateFile(
@@ -92,7 +113,9 @@ void main() {
                 context: context,
                 builder: (_) => FileSystemAssetMoveDialog(
                   assets: assets,
-                  fileSystem: fileSystem.buildDocumentSystem(),
+                  fileSystem: fileSystem.buildDocumentSystem(
+                    fileSystem.settingsCubit.getRemote(assets.first.remote),
+                  ),
                 ),
               );
             },
@@ -126,6 +149,180 @@ void main() {
     expect(find.text('cloudFolder'), findsOneWidget);
     await tester.tap(find.text('Move'));
     await tester.pump();
+  }
+
+  Future<void> moveFromCloud(
+    WidgetTester tester,
+    String path, {
+    List<SyncOperation> pending = const [],
+    VoidCallback? beforeMove,
+  }) async {
+    const remote = DavRemoteStorage(
+      name: 'Cloud',
+      username: 'test',
+      url: 'https://example.org',
+    );
+    final settings = configureFileSystemSettings(fileSystem);
+    final state = settings.state.copyWith(connections: [remote]);
+    when(() => settings.state).thenReturn(state);
+    when(() => settings.getRemote(remote.identifier)).thenReturn(remote);
+    final queue = _Remote();
+    when(() => queue.operationsStream).thenAnswer((_) => Stream.value(pending));
+    fileSystem.remoteDocuments.remoteSystem = queue;
+    fileSystem.documents.rootChild = '/local';
+    fileSystem.cloud.addFile('/course/note.bfly', Uint8List.fromList([1]));
+    await openMoveDialog(tester, [AssetLocation(path: path, remote: 'Cloud')]);
+    await tester.tap(find.byType(DropdownMenu<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Local').last);
+    await tester.pumpAndSettle();
+    beforeMove?.call();
+    await tester.tap(find.text('Move'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('replacing the source before a move preserves both accounts', (
+    tester,
+  ) async {
+    fileSystem.cloud.server.addFile(
+      '/course/note.bfly',
+      Uint8List.fromList([2]),
+    );
+    await moveFromCloud(
+      tester,
+      '/course/note.bfly',
+      beforeMove: () {
+        final settings = fileSystem.settingsCubit;
+        final source = settings.getRemote('Cloud')! as DavRemoteStorage;
+        when(() => settings.getRemote('Cloud'))
+            .thenReturn(source.copyWith(username: 'replacement'));
+      },
+    );
+    expect(result, isNull);
+    expect(await fileSystem.cloud.hasAsset('/course/note.bfly'), isTrue);
+    expect(await fileSystem.documents.hasAsset('/note.bfly'), isFalse);
+    expect(find.textContaining('changed during transfer'), findsOneWidget);
+  });
+
+  testWidgets('an unavailable uncached source shows its read error', (
+    tester,
+  ) async {
+    fileSystem.cloud.offline = true;
+    await moveFromCloud(tester, '/uncached.bfly');
+    expect(find.textContaining('Offline'), findsOneWidget);
+    expect(result, isNull);
+  });
+
+  testWidgets('offline folder move cannot delete a partially cached source', (
+    tester,
+  ) async {
+    fileSystem.cloud.offline = true;
+    await moveFromCloud(tester, '/course');
+    expect(find.textContaining('Offline'), findsOneWidget);
+    expect(await fileSystem.cloud.hasAsset('/course/note.bfly'), isTrue);
+    expect(await fileSystem.documents.hasAsset('/course'), isFalse);
+    expect(result, isNull);
+  });
+
+  testWidgets('a failed child download leaves the source directory intact', (
+    tester,
+  ) async {
+    fileSystem.cloud.server.addFile(
+      '/course/note.bfly',
+      Uint8List.fromList([2]),
+    );
+    fileSystem.cloud.failReadAt = '/course/note.bfly';
+    await moveFromCloud(tester, '/course');
+    expect(find.textContaining('Offline'), findsOneWidget);
+    expect(await fileSystem.cloud.hasAsset('/course/note.bfly'), isTrue);
+    expect(result, isNull);
+  });
+
+  testWidgets('a second connection cannot move a folder inside itself', (
+    tester,
+  ) async {
+    const source = DavRemoteStorage(
+      name: 'Cloud',
+      username: 'test',
+      url: 'https://example.org',
+      paths: {'documents': 'notes'},
+    );
+    final target = source.copyWith(
+      name: 'Nested',
+      paths: {'documents': 'notes/course/archive'},
+    );
+    final settings = configureFileSystemSettings(fileSystem);
+    final state = settings.state.copyWith(connections: [source, target]);
+    when(() => settings.state).thenReturn(state);
+    when(() => settings.getRemote(source.identifier)).thenReturn(source);
+    when(() => settings.getRemote(target.identifier)).thenReturn(target);
+    fileSystem.cloud.addFile('/course/note.bfly', Uint8List.fromList([1]));
+    await openMoveDialog(tester, [
+      const AssetLocation(path: '/course', remote: 'Cloud'),
+    ]);
+    await tester.tap(find.byType(DropdownMenu<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nested').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Move'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Cannot copy a directory into itself'),
+      findsOneWidget,
+    );
+    expect(await fileSystem.cloud.hasAsset('/course/note.bfly'), isTrue);
+    expect(result, isNull);
+  });
+
+  testWidgets(
+    'a single remote note uses the server version despite a stale cache',
+    (tester) async {
+      fileSystem.cloud.server.addFile(
+        '/course/note.bfly',
+        Uint8List.fromList([2]),
+      );
+      await moveFromCloud(
+        tester,
+        '/course/note.bfly',
+        pending: [SyncOperation(.update, '/other/note.bfly')],
+      );
+      expect(result?.single.path, '/note.bfly');
+      expect(await fileSystem.documents.loadAbsolute('/note.bfly'), [2]);
+      expect(await fileSystem.cloud.hasAsset('/course/note.bfly'), isFalse);
+    },
+  );
+
+  testWidgets('moving a remote folder reads all current server versions', (
+    tester,
+  ) async {
+    fileSystem.cloud.server
+      ..addFile('/course/note.bfly', Uint8List.fromList([2]))
+      ..addFile('/course/nested/other.bfly', Uint8List.fromList([3]));
+    await moveFromCloud(tester, '/course');
+    expect(result?.single.path, '/course');
+    expect(await fileSystem.documents.loadAbsolute('/course/note.bfly'), [2]);
+    expect(
+      await fileSystem.documents.loadAbsolute('/course/nested/other.bfly'),
+      [3],
+    );
+    expect(await fileSystem.cloud.hasAsset('/course'), isFalse);
+  });
+
+  for (final path in ['/course', '/course/note.bfly']) {
+    testWidgets('pending upload prevents moving $path', (tester) async {
+      fileSystem.cloud.server.addFile(
+        '/course/note.bfly',
+        Uint8List.fromList([2]),
+      );
+      await moveFromCloud(
+        tester,
+        path,
+        pending: [SyncOperation(.update, '/course/note.bfly')],
+      );
+      expect(find.textContaining('Sync pending changes'), findsOneWidget);
+      expect(await fileSystem.cloud.loadAbsolute('/course/note.bfly'), [1]);
+      expect(result, isNull);
+    });
   }
 
   testWidgets('a rejected upload keeps the original and reports the error', (
