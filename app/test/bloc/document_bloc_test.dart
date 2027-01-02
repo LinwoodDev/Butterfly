@@ -2181,6 +2181,13 @@ void main() {
     return state as DocumentLoadSuccess;
   }
 
+  // Drafts can emit intermediate states before the requested page is active.
+  Future<DocumentLoadSuccess> switchPage(String name) async {
+    final switched = bloc.stream.firstWhere((s) => s.pageName == name);
+    bloc.add(PageChanged(name));
+    return await switched as DocumentLoadSuccess;
+  }
+
   test(
     'page changes retain strokes queued during background encoding',
     () async {
@@ -2188,8 +2195,7 @@ void main() {
         ElementsCreated(List.generate(100, (i) => PenElement(id: 'old-$i'))),
       );
       final target = original.data.getPages(true).first;
-      final switched = bloc.stream.firstWhere((s) => s.pageName == target);
-      bloc.add(PageChanged(target));
+      final switched = switchPage(target);
       bloc.add(
         ElementsCreated(
           [PenElement(id: 'late')],
@@ -2198,17 +2204,13 @@ void main() {
         ),
       );
       await switched;
-      final restored = bloc.stream.firstWhere(
-        (s) => s.pageName == original.pageName,
-      );
-      bloc.add(PageChanged(original.pageName));
-      final result = await restored as DocumentLoadSuccess;
+      final result = await switchPage(original.pageName);
       expect(result.page.content.map((e) => e.id), contains('late'));
       await _settleBlocEvents();
     },
   );
 
-  test('deleting a page discards its unfinished polygon', () async {
+  (PolygonHandler, EventContext) startPolygon() {
     final context = _ToolEventContext();
     when(() => context.getDocumentBloc()).thenReturn(bloc);
     when(() => context.getCameraTransform())
@@ -2216,6 +2218,11 @@ void main() {
     when(() => context.refreshForegrounds()).thenAnswer((_) async {});
     final handler = PolygonHandler(PolygonTool());
     editorController.toolCubit.replace(ToolRuntimeState(handler: handler));
+    return (handler, context);
+  }
+
+  test('deleting a page discards its unfinished polygon', () async {
+    final (handler, context) = startPolygon();
     handler.addPoint(context, const Offset(10, 10));
     await send(PageRemoved(bloc.state.pageName!));
     expect(handler.rendererStates, isEmpty);
@@ -2229,13 +2236,7 @@ void main() {
       'page changes finish a polygon on its original page and layer (edit: $edit)',
       () async {
         final original = bloc.state as DocumentLoadSuccess;
-        final context = _ToolEventContext();
-        when(() => context.getDocumentBloc()).thenReturn(bloc);
-        when(() => context.getCameraTransform())
-            .thenReturn(const CameraTransform());
-        when(() => context.refreshForegrounds()).thenAnswer((_) async {});
-        final handler = PolygonHandler(PolygonTool());
-        editorController.toolCubit.replace(ToolRuntimeState(handler: handler));
+        final (handler, context) = startPolygon();
         if (edit) {
           final polygon = PolygonElement(
             id: 'existing',
@@ -2252,12 +2253,7 @@ void main() {
         expect(switched.page.content, isEmpty);
         expect(handler.rendererStates, isEmpty);
         handler.dispose(bloc);
-        // Saving the draft can also emit a state while the target is active.
-        final restored = bloc.stream.firstWhere(
-          (s) => s.pageName == original.pageName,
-        );
-        bloc.add(PageChanged(original.pageName));
-        final result = await restored as DocumentLoadSuccess;
+        final result = await switchPage(original.pageName);
         final layer = result.page.layers.single;
         expect(layer.id, original.currentLayer);
         final polygon = layer.content.single as PolygonElement;
