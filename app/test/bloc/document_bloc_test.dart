@@ -2181,6 +2181,92 @@ void main() {
     return state as DocumentLoadSuccess;
   }
 
+  test(
+    'page changes retain strokes queued during background encoding',
+    () async {
+      final original = await send(
+        ElementsCreated(List.generate(100, (i) => PenElement(id: 'old-$i'))),
+      );
+      final target = original.data.getPages(true).first;
+      final switched = bloc.stream.firstWhere((s) => s.pageName == target);
+      bloc.add(PageChanged(target));
+      bloc.add(
+        ElementsCreated(
+          [PenElement(id: 'late')],
+          pageName: original.pageName,
+          layer: original.currentLayer,
+        ),
+      );
+      await switched;
+      final restored = bloc.stream.firstWhere(
+        (s) => s.pageName == original.pageName,
+      );
+      bloc.add(PageChanged(original.pageName));
+      final result = await restored as DocumentLoadSuccess;
+      expect(result.page.content.map((e) => e.id), contains('late'));
+      await _settleBlocEvents();
+    },
+  );
+
+  test('deleting a page discards its unfinished polygon', () async {
+    final context = _ToolEventContext();
+    when(() => context.getDocumentBloc()).thenReturn(bloc);
+    when(() => context.getCameraTransform())
+        .thenReturn(const CameraTransform());
+    when(() => context.refreshForegrounds()).thenAnswer((_) async {});
+    final handler = PolygonHandler(PolygonTool());
+    editorController.toolCubit.replace(ToolRuntimeState(handler: handler));
+    handler.addPoint(context, const Offset(10, 10));
+    await send(PageRemoved(bloc.state.pageName!));
+    expect(handler.rendererStates, isEmpty);
+    handler.dispose(bloc);
+    await _settleBlocEvents();
+    expect(bloc.state.page!.content, isEmpty);
+  });
+
+  for (final edit in [false, true]) {
+    test(
+      'page changes finish a polygon on its original page and layer (edit: $edit)',
+      () async {
+        final original = bloc.state as DocumentLoadSuccess;
+        final context = _ToolEventContext();
+        when(() => context.getDocumentBloc()).thenReturn(bloc);
+        when(() => context.getCameraTransform())
+            .thenReturn(const CameraTransform());
+        when(() => context.refreshForegrounds()).thenAnswer((_) async {});
+        final handler = PolygonHandler(PolygonTool());
+        editorController.toolCubit.replace(ToolRuntimeState(handler: handler));
+        if (edit) {
+          final polygon = PolygonElement(
+            id: 'existing',
+            points: const [PolygonPoint(10, 10), PolygonPoint(30, 20)],
+          );
+          await send(ElementsCreated([polygon]));
+          handler.editElement(polygon, original.pageName);
+        } else {
+          handler.addPoint(context, const Offset(10, 10));
+        }
+        handler.addPoint(context, const Offset(50, 50));
+        final target = original.data.getPages(true).first;
+        final switched = await send(PageChanged(target));
+        expect(switched.page.content, isEmpty);
+        expect(handler.rendererStates, isEmpty);
+        handler.dispose(bloc);
+        // Saving the draft can also emit a state while the target is active.
+        final restored = bloc.stream.firstWhere(
+          (s) => s.pageName == original.pageName,
+        );
+        bloc.add(PageChanged(original.pageName));
+        final result = await restored as DocumentLoadSuccess;
+        final layer = result.page.layers.single;
+        expect(layer.id, original.currentLayer);
+        final polygon = layer.content.single as PolygonElement;
+        expect(polygon.points, hasLength(edit ? 3 : 2));
+        await _settleBlocEvents();
+      },
+    );
+  }
+
   test('page changes and session restore keep other layers hidden', () async {
     final second = bloc.state.pageName!;
     final first = bloc.state.data!.getPages(true).first;

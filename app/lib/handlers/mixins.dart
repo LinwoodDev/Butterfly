@@ -104,6 +104,7 @@ abstract class PastingHandler<T> extends Handler<T> {
   Future<void>? _prepareFuture;
   bool _aspectRatio = false, _center = false;
   String _currentCollection = '';
+  String? _creationPage, _creationLayer;
 
   bool _startedDrawing = false;
   bool get startedDrawing => _startedDrawing;
@@ -217,22 +218,25 @@ abstract class PastingHandler<T> extends Handler<T> {
     final globalPos = _getGlobalPosition(localPosition, context);
     if (!context.getDocumentBloc().isInBounds(globalPos)) return;
     if (first) {
+      final state = context.getState();
+      _creationPage = state?.pageName;
+      _creationLayer = state?.currentLayer;
+      _currentCollection = state?.currentCollection ?? '';
       _creationRotation = context.getCameraTransform().rotation;
       _firstPos = globalPos.rotate(Offset.zero, _creationRotation);
     }
     if (!first && _firstPos == null) return;
+    if (!first && _creationPage != context.getState()?.pageName) return;
     _secondPos = globalPos.rotate(Offset.zero, _creationRotation);
     _hoverPos = null;
     _aspectRatio = context.isShiftPressed;
     _center = context.isAltPressed ^ drawFromCenter;
-    _currentCollection = context.getState()?.currentCollection ?? '';
-
     context.refreshForegrounds();
   }
 
   @override
   void onPointerHover(PointerHoverEvent event, EventContext context) {
-    if (!showHoverPreview) return;
+    if (!showHoverPreview || _firstPos != null) return;
     _creationRotation = context.getCameraTransform().rotation;
     _hoverPos = _getGlobalPosition(
       event.localPosition,
@@ -248,8 +252,8 @@ abstract class PastingHandler<T> extends Handler<T> {
   Future<void> onTapUp(TapUpDetails details, EventContext context) async {
     _firstPos = null;
     _secondPos = null;
-    await _preparePaste(context);
     _updateElement(details.localPosition, context, true);
+    await _preparePaste(context);
     _createElements(context.getDocumentBloc(), context);
   }
 
@@ -274,16 +278,21 @@ abstract class PastingHandler<T> extends Handler<T> {
     _createElements(context.getDocumentBloc(), context);
   }
 
+  @override
+  void onPageLeaving(DocumentBloc bloc, String? pageName) {
+    if (_creationPage == bloc.state.pageName) {
+      _creationPage = pageName;
+      if (pageName == null) _firstPos = _secondPos = null;
+    }
+    _hoverPos = null;
+  }
+
   void _createElements(DocumentBloc bloc, EventContext context) {
     final elements = getTransformed(bloc.editorController);
     if (elements.isEmpty) return;
     final current = List<PadElement>.from(elements);
     bloc.add(
-      ElementsCreated(
-        current,
-        pageName: bloc.state.pageName,
-        layer: bloc.state.currentLayer,
-      ),
+      ElementsCreated(current, pageName: _creationPage, layer: _creationLayer),
     );
     _firstPos = null;
     _secondPos = null;

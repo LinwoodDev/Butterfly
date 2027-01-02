@@ -1,23 +1,20 @@
 part of 'handler.dart';
 
-// This class represents the handler for the PenTool.
+class _PenStroke {
+  final String pageName, layer;
+  final points = <PathPoint>[];
+  final shapePoints = <Offset>[];
+  Offset? lastPosition;
+  Timer? timer;
+
+  _PenStroke(this.pageName, this.layer);
+}
+
 class PenHandler extends Handler<PenTool> with ColoredHandler {
   bool _hideCursorWhileDrawing = false;
-  // Map to store the PenElements.
   final Map<int, PenElement> elements = {};
-  final Map<int, List<PathPoint>> _elementPoints = {};
+  final _strokes = <int, _PenStroke>{};
   final List<PenElement> _submittedElements = [];
-  // Map to store the last positions of each element.
-  final Map<int, Offset> lastPosition = {};
-  // List for shapeDetection
-  final points = <Offset>[];
-  // For control if the pointer has not moved
-  bool isDrawing = false;
-  // Timer to initiate shape detection after a period of inactivity
-  Timer? _positionCheckTimer;
-  // Variable to store the current position of the pointer
-  Offset? lastPosit;
-  Offset? localPos;
 
   PenHandler(super.data);
 
@@ -42,37 +39,35 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
   @override
   void resetInput(DocumentBloc bloc) {
     submitElements(bloc, elements.keys.toList());
-    _positionCheckTimer?.cancel();
-    _positionCheckTimer = null;
+  }
+
+  @override
+  void onPageLeaving(DocumentBloc bloc, String? pageName) {
+    if (pageName == null) {
+      _cancelStrokes();
+    } else {
+      submitElements(bloc, elements.keys.toList(), leavingPage: pageName);
+    }
+    _submittedElements.clear();
+  }
+
+  void _cancelStrokes() {
+    for (final stroke in _strokes.values) {
+      stroke.timer?.cancel();
+    }
+    _strokes.clear();
     elements.clear();
-    _elementPoints.clear();
-    lastPosition.clear();
-    points.clear();
-    lastPosit = null;
   }
 
   @override
   void onPointerCancel(PointerCancelEvent event, EventContext context) {
-    if (elements.remove(event.pointer) == null) return;
-    _elementPoints.remove(event.pointer);
-    lastPosition.remove(event.pointer);
-    if (elements.isEmpty) {
-      isDrawing = false;
-      _positionCheckTimer?.cancel();
-      _positionCheckTimer = null;
-      points.clear();
-      lastPosit = null;
-    }
-    context.refreshForegrounds();
+    _strokes.remove(event.pointer)?.timer?.cancel();
+    if (elements.remove(event.pointer) != null) context.refreshForegrounds();
   }
 
-  // Handle the pointer release event.
   @override
   void onPointerUp(PointerUpEvent event, EventContext context) {
-    isDrawing = false;
-    // Cancel the timer when the pointer is lifted, preventing shape detection
-    _positionCheckTimer?.cancel();
-    _positionCheckTimer = null;
+    if (!elements.containsKey(event.pointer)) return;
     addPoint(
       context.buildContext,
       event.pointer,
@@ -82,39 +77,39 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
       event.kind,
       refresh: false,
     );
-    lastPosition.remove(event.pointer);
     submitElements(context.getDocumentBloc(), [event.pointer]);
-    points.clear();
-    lastPosit = null;
   }
 
   DocumentBloc? _bloc;
 
   // Submit elements for processing and rendering.
-  Future<void> submitElements(DocumentBloc bloc, List<int> indexes) async {
+  Future<void> submitElements(
+    DocumentBloc bloc,
+    List<int> indexes, {
+    String? leavingPage,
+  }) async {
     _bloc = bloc;
-    final elements = indexes
-        .map((e) {
-          final element = this.elements.remove(e);
-          final points = _elementPoints.remove(e);
-          if (element == null) return null;
-          return points == null
-              ? element
-              : element.copyWith(points: List<PathPoint>.of(points));
-        })
-        .nonNulls
-        .toList();
-    if (elements.isEmpty) return;
-    _submittedElements.addAll(elements);
-    lastPosition.removeWhere((key, value) => indexes.contains(key));
-    bloc.add(
-      ElementsCreated(
-        elements,
-        pageName: bloc.state.pageName,
-        layer: bloc.state.currentLayer,
-      ),
-    );
-    bloc.refresh(allowBake: false);
+    final groups = <(String?, String?), List<PenElement>>{};
+    for (final pointer in indexes) {
+      final stroke = _strokes.remove(pointer);
+      stroke?.timer?.cancel();
+      final element = elements.remove(pointer);
+      if (element == null) continue;
+      final target = (
+        leavingPage ?? stroke?.pageName ?? bloc.state.pageName,
+        stroke?.layer ?? bloc.state.currentLayer,
+      );
+      (groups[target] ??= []).add(element);
+    }
+    if (groups.isEmpty) return;
+    for (final entry in groups.entries) {
+      final (pageName, layer) = entry.key;
+      if (pageName == bloc.state.pageName && leavingPage == null) {
+        _submittedElements.addAll(entry.value);
+      }
+      bloc.add(ElementsCreated(entry.value, pageName: pageName, layer: layer));
+    }
+    if (leavingPage == null) bloc.refresh(allowBake: false);
   }
 
   @override
@@ -185,29 +180,30 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
     final state = bloc.state as DocumentLoadSuccess;
     final settings = context.read<SettingsCubit>().state;
     final penOnlyInput = editorController.inputCubit.effectivePenOnlyInput;
-    if (lastPosition[pointer] == localPos) return;
-    lastPosition[pointer] = localPos;
     if (penOnlyInput && (kind != .stylus && kind != .invertedStylus)) {
       return;
     }
     if (settings.ignorePressure == .always) {
       pressure = 1;
     }
-    final createNew = !elements.containsKey(pointer);
-    if (createNew && !shouldCreate) return;
     final element = elements[pointer];
-    final point = PathPoint.fromPoint(globalPos.toPoint(), pressure);
+    if (element == null && !shouldCreate) return;
+    final stroke = _strokes[pointer] ??= _PenStroke(
+      state.pageName,
+      state.currentLayer,
+    );
+    if (stroke.lastPosition == localPos || stroke.pageName != state.pageName) {
+      return;
+    }
+    stroke.lastPosition = localPos;
+    final points = stroke.points;
+    points.add(PathPoint.fromPoint(globalPos.toPoint(), pressure));
     if (element != null) {
-      final points = _elementPoints[pointer] ?? element.points.toList();
-      points.add(point);
       if (points.length == 2 && settings.ignorePressure == .first) {
         points[0] = points[0].copyWith(pressure: pressure);
       }
-      _elementPoints[pointer] = points;
       elements[pointer] = element.copyWith(points: points);
     } else {
-      final points = [point];
-      _elementPoints[pointer] = points;
       final zoom = editorController.transformCubit.toolScale(
         zoomDependent: data.zoomDependent,
       );
@@ -230,16 +226,17 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
   void onPointerDown(PointerDownEvent event, EventContext context) {
     final cubit = context.getEditorController();
     cubit.rendererCubit.cancelDelayedBake();
-    isDrawing = true;
     changeStartedDrawing(context);
     _hideCursorWhileDrawing = context.getSettings().hideCursorWhileDrawing;
-    if (cubit.inputCubit.moveEnabled && event.kind != .stylus) {
-      elements.clear();
+    if (cubit.inputCubit.moveEnabled &&
+        event.kind != .stylus &&
+        event.kind != .invertedStylus) {
+      _cancelStrokes();
       context.refreshForegrounds();
       return;
     }
     elements.remove(event.pointer);
-    _elementPoints.remove(event.pointer);
+    _strokes.remove(event.pointer)?.timer?.cancel();
     addPoint(
       context.buildContext,
       event.pointer,
@@ -253,21 +250,17 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
 
   @override
   void onPointerMove(PointerMoveEvent event, EventContext context) {
-    if (!isDrawing) return;
-    // Check if the pointer has not moved
-    if (lastPosit == event.localPosition) return;
-    // Update the current position with the new position of the pointer
-    lastPosit = event.localPosition;
-    // Cancel any existing timer
-    _positionCheckTimer?.cancel();
-    // Start a new timer that will call the shape detection after a delay by data.shapeDetectionTime
-    _positionCheckTimer = Timer(
-      Duration(milliseconds: (data.shapeDetectionTime * 1000).round()),
-      () {
-        _tickShapeDetection(event.pointer, context, event.localPosition);
-      },
-    );
-    // Call the addPoint function to add a point to the current brush stroke.
+    final stroke = _strokes[event.pointer];
+    if (stroke == null) return;
+    if (data.shapeDetectionEnabled &&
+        stroke.shapePoints.lastOrNull != event.localPosition) {
+      stroke.shapePoints.add(event.localPosition);
+      stroke.timer?.cancel();
+      stroke.timer = Timer(
+        Duration(milliseconds: (data.shapeDetectionTime * 1000).round()),
+        () => _tickShapeDetection(event.pointer, context),
+      );
+    }
     addPoint(
       context.buildContext,
       event.pointer,
@@ -276,7 +269,6 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
       getPressureOfEvent(event),
       event.kind,
     );
-    points.add(event.localPosition);
   }
 
   void showMessage(EventContext context, String recognizedShape) {
@@ -292,12 +284,12 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
   }
 
   // Detects shapes and draws them
-  void _tickShapeDetection(
-    int pointer,
-    EventContext context,
-    Offset localPosition,
-  ) {
-    if (!data.shapeDetectionEnabled) return;
+  void _tickShapeDetection(int pointer, EventContext context) {
+    final stroke = _strokes[pointer];
+    if (stroke == null || stroke.pageName != context.getState()?.pageName) {
+      return;
+    }
+    final points = stroke.shapePoints;
     final element = elements[pointer];
     if (element == null || points.length > 600 || points.isEmpty) {
       return;
@@ -311,8 +303,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
     );
     // Create recognizeUnistroke
     final recognized = recognizeUnistroke(points);
-    final state = context.getState();
-    final currentCollection = state!.currentCollection;
+    final currentCollection = element.collection;
 
     if (recognized == null) {
       return;
@@ -461,12 +452,13 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
       context.getDocumentBloc().add(
         ElementsCreated(
           [orientCreatedElement(shapeElement, transform.rotation)],
-          pageName: context.getState()?.pageName,
-          layer: context.getState()?.currentLayer,
+          pageName: stroke.pageName,
+          layer: stroke.layer,
         ),
       );
 
-      elements.clear();
+      elements.remove(pointer);
+      _strokes.remove(pointer);
       context.refresh();
     }
     // Reset the points list for the next shape detection
@@ -475,25 +467,14 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
 
   @override
   void onScaleStartAbort(ScaleStartDetails details, EventContext context) {
-    _positionCheckTimer?.cancel();
-    _positionCheckTimer = null;
-    elements.clear();
-    points.clear();
-    lastPosition.clear();
-    lastPosit = null;
+    _cancelStrokes();
     context.refresh();
   }
 
   @override
   void dispose(DocumentBloc bloc) {
-    _positionCheckTimer?.cancel();
-    _positionCheckTimer = null;
-    elements.clear();
+    _cancelStrokes();
     _submittedElements.clear();
-    lastPosition.clear();
-    points.clear();
-    isDrawing = false;
-    lastPosit = null;
     _bloc = null;
   }
 

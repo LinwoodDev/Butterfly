@@ -387,6 +387,12 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
 
+  void _finishPageInput(String? pageName) {
+    final tools = editorController.toolCubit.state;
+    tools.temporaryHandler?.onPageLeaving(this, pageName);
+    tools.handler.onPageLeaving(this, pageName);
+  }
+
   void _init() {
     Future<void> addPages(PagesAdded event, Emitter<DocumentState> emit) async {
       final current = state;
@@ -445,6 +451,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         current,
         pageIds,
       ).withImportedPresets(event.exportPresets, importedPages);
+      _finishPageInput(pageIds[current.pageName] ?? currentId);
       await _saveState(
         emit,
         state: current.copyWith(
@@ -463,7 +470,11 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     on<PagesAdded>(
       (event, emit) => _elementEdits.synchronized(() => addPages(event, emit)),
     );
-    on<PageChanged>((event, emit) async {
+    Future<void> changePage(
+      PageChanged event,
+      Emitter<DocumentState> emit,
+    ) async {
+      if (emit.isDone || isClosed) return;
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (current.pageName == event.pageName) {
@@ -501,11 +512,14 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         encodedPage = _encodePage(current.page);
         page = _decodePage(rawPage);
       }
-      if (page == null || emit.isDone) return;
+      if (page == null || emit.isDone || isClosed) return;
+      // Metadata and layer edits can still arrive during isolate work.
+      if (!identical(current, state)) return changePage(event, emit);
       if (event is _PageWithArea &&
           page.getAreaByName(event.areaName) == null) {
         return;
       }
+      _finishPageInput(current.pageName);
       final data = current.data.setRawPage(encodedPage, current.pageName).$1;
       await _saveState(
         emit,
@@ -529,7 +543,13 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           await latest.assetService.removeUnusedSources(latest.page);
         }
       }
-    }, transformer: restartable());
+    }
+
+    on<PageChanged>(
+      (event, emit) =>
+          _elementEdits.synchronized(() => changePage(event, emit)),
+      transformer: restartable(),
+    );
     on<PageReordered>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
@@ -540,12 +560,14 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       ) {
         renamedPages[oldName] = newName;
       });
+      final newId = renamedPages[current.pageName];
+      if (newId != null && newId != current.pageName) _finishPageInput(newId);
       _saveState(
         emit,
         state: current.copyWith(
           data: newData,
           info: _renamePageReferences(current, renamedPages),
-          pageName: renamedPages[current.pageName],
+          pageName: newId,
         ),
       );
     });
@@ -559,6 +581,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         event.newName,
       );
       if (oldId == newPageName) return;
+      if (current.pageName == oldId) _finishPageInput(newPageName);
       _saveState(
         emit,
         state: current.copyWith(
@@ -580,6 +603,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
 
       if (current.pageName == event.page) {
         pageChanged = true;
+        _finishPageInput(null);
         final remainingPages = newData.getPages(true);
         if (remainingPages.isNotEmpty) {
           newPageName = remainingPages.first;

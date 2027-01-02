@@ -252,6 +252,9 @@ abstract class Handler<T> {
     DocumentLoadSuccess? oldState,
   ) {}
 
+  /// Finish input using the new page ID, or discard the draft if the page was deleted.
+  void onPageLeaving(DocumentBloc bloc, String? pageName) {}
+
   void onDocumentRestored(DocumentBloc bloc) {}
 
   FutureOr<void> onPointerDown(PointerDownEvent event, EventContext context) {}

@@ -67,6 +67,8 @@ void main() {
       when(() => state.data).thenReturn(document);
       when(() => state.assetService).thenReturn(assets);
       when(() => state.page).thenReturn(page);
+      when(() => state.pageName).thenReturn('Page 1');
+      when(() => state.currentLayer).thenReturn('Layer 1');
       when(() => state.currentCollection).thenReturn('');
       when(() => context.getCameraTransform()).thenReturn(transform.state);
       when(() => context.getToolState())

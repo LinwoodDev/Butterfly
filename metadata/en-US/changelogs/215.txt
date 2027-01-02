@@ -11,6 +11,8 @@
 * Keep pinned colors and pack edits on the selected connection ([#1445](https://github.com/LinwoodDev/Butterfly/issues/1445))
 * Fix saving constrained shapes and tables with a fixed width or height ([#1446](https://github.com/LinwoodDev/Butterfly/issues/1446))
 * Keep saving to the new path after moving or renaming an open note ([#1447](https://github.com/LinwoodDev/Butterfly/issues/1447))
+* Keep pen strokes intact when lifting a palm that touched the screen first ([#1452](https://github.com/LinwoodDev/Butterfly/issues/1452))
+* Keep strokes and polygons on their original page when switching pages ([#1453](https://github.com/LinwoodDev/Butterfly/issues/1453))
 * Save pending toolbar and export preset edits during presentations ([#1456](https://github.com/LinwoodDev/Butterfly/issues/1456))
 * Keep templates, favorites and the default selection intact when renaming ([#1455](https://github.com/LinwoodDev/Butterfly/issues/1455))
 * Import text notes from ZIP backups without changing their format ([#1454](https://github.com/LinwoodDev/Butterfly/issues/1454))

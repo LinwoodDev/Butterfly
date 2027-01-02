@@ -159,6 +159,17 @@ class _ViewportInputCoordinator {
           )) {
         return false;
       }
+      if (event.kind == .stylus || event.kind == .invertedStylus) {
+        // Release touch shortcuts and recognizers before the pen joins the
+        // gesture arena. cancelPointer would defer this until after pen down.
+        for (final entry in _activePointers.entries.toList()) {
+          if (entry.value == .touch) {
+            GestureBinding.instance.handlePointerEvent(
+              PointerCancelEvent(pointer: entry.key, kind: .touch),
+            );
+          }
+        }
+      }
       _stopWheel();
       _activePointers[pointer] = event.kind;
       if (_unsettledPointers++ == 0) {

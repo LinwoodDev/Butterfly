@@ -69,7 +69,7 @@ class PolygonSelectionRenderer extends Renderer<PolygonElement> {
 
 class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
   PolygonElement? _element;
-  String? _elementId;
+  String? _elementId, _editingPage, _editingLayer;
   int? _selectedPointIndex;
   _PolygonDragTarget _dragTarget = _PolygonDragTarget.newHandle;
 
@@ -131,25 +131,31 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
 
   void _resetTool() {
     _elementId = null;
+    _editingPage = null;
+    _editingLayer = null;
     _element = null;
     _selectedPointIndex = null;
   }
 
   void addPoint(EventContext context, Offset localPos) {
     final globalPos = context.getCameraTransform().localToGlobal(localPos);
-    var element =
-        _element ??
-        PolygonElement(
-          points: [],
-          property: data.property,
-          id: createUniqueId(),
-        );
-
-    element = element.copyWith(
+    if (_element == null) {
+      final state = context.getDocumentBloc().state;
+      if (state is! DocumentLoadSuccess) return;
+      _editingPage = state.pageName;
+      _editingLayer = state.currentLayer;
+      _element = PolygonElement(
+        collection: state.currentCollection,
+        points: [],
+        property: data.property,
+        id: createUniqueId(),
+      );
+    }
+    final element = _element!;
+    _element = element.copyWith(
       points: [...element.points, PolygonPoint(globalPos.dx, globalPos.dy)],
     );
-    _element = element;
-    _selectedPointIndex = element.points.length - 1;
+    _selectedPointIndex = element.points.length;
     context.refreshForegrounds();
     context.getDocumentBloc().refreshToolbar();
   }
@@ -316,6 +322,8 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
     final globalPos = transform.localToGlobal(localPos);
 
     if (_element == null) {
+      final state = context.getState();
+      if (state == null) return;
       final locks = context.getViewState().locks;
       final hit = await context.getDocumentBloc().rayCast(
         globalPos,
@@ -326,9 +334,10 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
         useCollection: locks.lockCollection,
         useLayer: locks.lockLayer,
       );
+      if (context.getState()?.pageName != state.pageName) return;
       final polygonRenderer = hit.whereType<PolygonRenderer>().firstOrNull;
       if (polygonRenderer != null) {
-        editElement(polygonRenderer.element);
+        editElement(polygonRenderer.element, state.pageName);
         context.refreshForegrounds();
         context.getDocumentBloc().refreshToolbar();
         return;
@@ -357,6 +366,16 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
     } else {
       addPoint(context, localPos);
     }
+  }
+
+  @override
+  void onPageLeaving(DocumentBloc bloc, String? pageName) {
+    if (pageName == null) {
+      _resetTool();
+      return;
+    }
+    _editingPage = pageName;
+    _submitElement(bloc);
   }
 
   @override
@@ -401,14 +420,14 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
       bloc.add(
         ElementsChanged({
           id: [element],
-        }, pageName: bloc.state.pageName),
+        }, pageName: _editingPage),
       );
     } else {
       bloc.add(
         ElementsCreated(
           [element],
-          pageName: bloc.state.pageName,
-          layer: bloc.state.currentLayer,
+          pageName: _editingPage,
+          layer: _editingLayer,
         ),
       );
     }
@@ -432,7 +451,7 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
         selectedIndex >= element.points.length ||
         element.points.length <= 1) {
       if (_elementId != null) {
-        bloc.add(ElementsRemoved([_elementId!], pageName: bloc.state.pageName));
+        bloc.add(ElementsRemoved([_elementId!], pageName: _editingPage));
         bloc.refresh();
       }
       _resetTool();
@@ -451,7 +470,7 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
     _element = element.copyWith(points: updatedPoints);
     if (_element?.points.isEmpty ?? true) {
       if (_elementId != null) {
-        bloc.add(ElementsRemoved([_elementId!], pageName: bloc.state.pageName));
+        bloc.add(ElementsRemoved([_elementId!], pageName: _editingPage));
         bloc.refresh();
       }
       _resetTool();
@@ -496,8 +515,9 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
     ?_element?.id: RendererState.hidden,
   };
 
-  void editElement(PolygonElement element) {
+  void editElement(PolygonElement element, String pageName) {
     _resetTool();
+    _editingPage = pageName;
     _element = element;
     _elementId = element.id;
     _selectedPointIndex = max(0, element.points.length - 1);

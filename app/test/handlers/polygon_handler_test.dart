@@ -88,7 +88,7 @@ void main() {
     );
     final handler = PolygonHandler(
       PolygonTool(id: 'polygon-tool', property: originalProperty),
-    )..editElement(element);
+    )..editElement(element, pageName);
 
     final toolbar = handler.getToolbar(bloc!) as PolygonToolbarView;
     toolbar.onToolChanged(toolbar.tool.copyWith(property: updatedProperty));
@@ -141,7 +141,7 @@ void main() {
     );
     final handler = PolygonHandler(
       PolygonTool(id: 'polygon-tool', property: originalProperty),
-    )..editElement(element);
+    )..editElement(element, pageName);
     await editorController.toolCubit.updateHandler(
       bloc!,
       editorController.rendererCubit,

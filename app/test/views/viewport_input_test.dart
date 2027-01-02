@@ -838,49 +838,79 @@ void main() {
     (InputMappingDefault.touch, false, PointerDeviceKind.stylus),
     (InputMappingDefault.touch, true, PointerDeviceKind.invertedStylus),
   ]) {
-    testWidgets(
-      'touch during $kind preserves the stroke (mapping: $touch, gestures: $gestures)',
-      (tester) async {
-        usePen();
-        final handMapping = touch.getCategory() == .handTool;
-        await pumpViewport(
-          tester,
-          gestures: gestures,
-          penOnlyInput: !handMapping,
-          touch: touch,
-          invertedPen: InputMappingDefault.pen,
-        );
+    for (final palmFirst in [false, true]) {
+      testWidgets(
+        'touch ${palmFirst ? "before" : "during"} $kind preserves the stroke (mapping: ${touch.getCategory()}, gestures: $gestures)',
+        (tester) async {
+          usePen();
+          final handMapping = touch.getCategory() == .handTool;
+          await pumpViewport(
+            tester,
+            gestures: gestures,
+            penOnlyInput: !handMapping,
+            touch: touch,
+            invertedPen: InputMappingDefault.pen,
+          );
 
-        final stylus = await tester.startGesture(
-          const Offset(200, 200),
-          kind: kind,
-        );
-        await stylus.moveTo(const Offset(250, 210));
-        final finger = await tester.startGesture(const Offset(470, 210));
-        const contactDuration = Duration(milliseconds: 3);
-        await tester.pump(contactDuration);
-        await finger.up(timeStamp: contactDuration);
-        await stylus.moveTo(const Offset(300, 260));
-        await stylus.moveTo(const Offset(350, 240));
-        await stylus.up();
-        await tester.pump();
+          final palm = palmFirst
+              ? await tester.startGesture(const Offset(470, 210))
+              : null;
+          await tester.pump();
+          final stylus = await tester.startGesture(
+            const Offset(200, 200),
+            kind: kind,
+          );
+          await stylus.moveTo(const Offset(250, 210));
+          final finger =
+              palm ?? await tester.startGesture(const Offset(470, 210));
+          const contactDuration = Duration(milliseconds: 3);
+          await tester.pump(contactDuration);
+          await finger.up(timeStamp: contactDuration);
+          await stylus.moveTo(const Offset(300, 260));
+          await stylus.moveTo(const Offset(350, 240));
+          await stylus.up();
+          await tester.pump();
 
-        final events = verify(() => bloc.add(captureAny())).captured;
-        final stroke =
-            (events.whereType<ElementsCreated>().single.elements.single
-                as PenElement);
-        expect(stroke.points.map((point) => (point.x, point.y)), [
-          (200, 200),
-          (250, 210),
-          (300, 260),
-          (350, 240),
-        ]);
-        expect(transform.state.position, Offset.zero);
-        expect(input.state.pointers, isEmpty);
-        await tester.pumpWidget(const SizedBox.shrink());
-      },
-    );
+          final events = verify(() => bloc.add(captureAny())).captured;
+          final stroke =
+              (events.whereType<ElementsCreated>().single.elements.single
+                  as PenElement);
+          expect(stroke.points.map((point) => (point.x, point.y)), [
+            (200, 200),
+            (250, 210),
+            (300, 260),
+            (350, 240),
+          ]);
+          expect(transform.state.position, Offset.zero);
+          expect(input.state.pointers, isEmpty);
+          await tester.pumpWidget(const SizedBox.shrink());
+        },
+      );
+    }
   }
+
+  testWidgets('lifting one finger keeps the other pen stroke active', (
+    tester,
+  ) async {
+    usePen();
+    await pumpViewport(
+      tester,
+      gestures: false,
+      touch: InputMappingDefault.touch,
+    );
+    final first = await tester.startGesture(const Offset(200, 200));
+    final second = await tester.startGesture(const Offset(400, 200));
+    await first.up();
+    await second.moveTo(const Offset(410, 210));
+    await second.moveTo(const Offset(420, 220));
+    await second.up();
+    await tester.pump();
+    final events = verify(() => bloc.add(captureAny())).captured
+        .whereType<ElementsCreated>();
+    final stroke = events.last.elements.single as PenElement;
+    expect(stroke.points.map((point) => point.x), [400, 410, 420]);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   for (final cancel in [false, true]) {
     testWidgets(
