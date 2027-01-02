@@ -375,7 +375,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(await importing, isTrue);
       expect(await fileSystem.getAsset('outside'), isNull);
-      expect(await fileSystem.getAsset('imported/.._outside'), isNotNull);
+      expect(await fileSystem.getAsset('imported/.._outside.bfly'), isNotNull);
     },
   );
 
@@ -402,7 +402,7 @@ void main() {
     '../outside.bfly',
     'folder/../../outside.bfly',
     '/outside.bfly',
-    r'..\outside.bfly',
+    r'..\outside.tbfly',
     r'C:\outside.bfly',
     'C:outside.bfly',
     r'\\server\share\outside.bfly',
@@ -578,7 +578,7 @@ void main() {
   }
 
   testWidgets(
-    'archive import preserves encrypted documents without a password',
+    'archive import preserves text notes and encrypted documents together',
     (tester) async {
       late BuildContext context;
       await tester.pumpWidget(
@@ -595,8 +595,11 @@ void main() {
       final source = DocumentDefaults.createDocument(name: 'Encrypted')
           .changePassword('secret')
           .toFile();
+      final text = DocumentDefaults.createDocument(name: 'Text')
+          .exportAsTextBytes();
       final archive = Archive()
-        ..addFile(ArchiveFile.bytes('folder/encrypted.bfly', source.data));
+        ..addFile(ArchiveFile.bytes('folder/encrypted.bfly', source.data))
+        ..addFile(ArchiveFile.bytes('folder/Text.TBFLY', text));
       final bytes = ZipEncoder().encodeBytes(archive);
       final fileSystem = buildMockDocumentFileSystem();
       final service = ImportService(
@@ -610,6 +613,11 @@ void main() {
         isTrue,
       );
 
+      final restored = await fileSystem.getAsset('imported/folder/Text.TBFLY');
+      expect(
+        (restored as FileSystemFile<NoteFile>).data!.data,
+        orderedEquals(text),
+      );
       final imported = await fileSystem.getAsset(
         'imported/folder/encrypted.bfly',
       );

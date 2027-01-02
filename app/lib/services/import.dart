@@ -287,8 +287,6 @@ class ImportResult {
     return document;
   }
 
-  Future<NoteFile> exportFile() async => file ?? (await export()).toFile();
-
   Future<void> submit({
     bool? choosePosition,
     String? pageName,
@@ -1657,7 +1655,7 @@ class ImportService(
           document,
         );
         await fileSystem.createFile(
-          p.join(path ?? '', sanitizeExportFileName(document.name)),
+          p.join(path ?? '', '${sanitizeExportFileName(document.name)}.bfly'),
           document.toFile(),
         );
       }
@@ -1704,7 +1702,12 @@ class ImportService(
       fileSystem ??= getDocumentSystem();
       final files = archive
           .where(
-            (file) => file.isFile && file.name.toLowerCase().endsWith('.bfly'),
+            (file) =>
+                file.isFile &&
+                (AssetFileTypeHelper.fromFileExtension(
+                      p.posix.extension(file.name),
+                    )?.isNote() ??
+                    false),
           )
           .toList();
       if (files.isEmpty) return false;
@@ -1757,15 +1760,17 @@ class ImportService(
       for (final file in files) {
         final bytes = archive.findFile(file.name)!.readBytes();
         if (bytes == null) continue;
-        final noteFile = await (await importBfly(
+        final result = await importBfly(
           bytes,
           advanced: false,
           preserveEncrypted: true,
-        ))?.exportFile();
-        if (noteFile != null) {
+        );
+        if (result != null) {
+          // A whole-file restore must preserve the original encoding and
+          // unknown fields. The destination applies connection encryption.
           await fileSystem.createFile(
             p.join(path ?? '', file.name.replaceAll('\\', '/')),
-            noteFile,
+            NoteFile(bytes),
           );
         }
       }
