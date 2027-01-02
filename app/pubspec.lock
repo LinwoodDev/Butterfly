@@ -826,8 +826,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/lw_file_system"
-      ref: "23b12437d1638ff489263f6e733bf6f8a2ade7b9"
-      resolved-ref: "23b12437d1638ff489263f6e733bf6f8a2ade7b9"
+      ref: "6087521bdb75c44c703e36ec57ec8f3e07d8da3e"
+      resolved-ref: "6087521bdb75c44c703e36ec57ec8f3e07d8da3e"
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "1.0.0"
