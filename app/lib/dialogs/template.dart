@@ -1017,7 +1017,6 @@ class _TemplateItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final settingsCubit = context.read<SettingsCubit>();
     final template = file.data!;
-    final path = file.pathWithoutLeadingSlash;
     final metadata = template.getMetadata();
     if (metadata == null) {
       return const SizedBox();
@@ -1047,6 +1046,7 @@ class _TemplateItem extends StatelessWidget {
     return EditableListTile(
       showEditIcon: !isCore,
       initialValue: metadata.name,
+      validator: defaultNameValidator(context, const [])(metadata.name),
       subtitle: Text(metadata.description),
       contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       leading: SizedBox(
@@ -1082,13 +1082,20 @@ class _TemplateItem extends StatelessWidget {
       onSaved: isCore
           ? null
           : (value) async {
-              if (value == path) return;
-              await fileSystem.deleteFile(path);
-              await fileSystem.createFile(
-                value,
-                template.setMetadata(metadata.copyWith(name: value)),
-              );
-              onChanged();
+              if (value.trim() == metadata.name) return;
+              try {
+                await renameTemplate(
+                  fileSystem,
+                  settingsCubit,
+                  location,
+                  value,
+                );
+              } catch (error) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(error.toString())));
+              }
+              if (context.mounted) onChanged();
             },
       actions: [
         if (!isCore && !selectionMode)

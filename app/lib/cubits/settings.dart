@@ -2007,6 +2007,31 @@ class SettingsCubit(SharedPreferences prefs)
     return save();
   }
 
+  Future<void> moveTemplateReferences(FavoriteLocation from, String path) {
+    final updated = from.copyWith(path: path);
+    emit(
+      state.copyWith(
+        favoriteTemplates: state.favoriteTemplates
+            .map((entry) => entry == from ? updated : entry)
+            .toSet()
+            .toList(),
+        defaultTemplate: from.remote == '' && state.defaultTemplate == from.path
+            ? path
+            : state.defaultTemplate,
+        connections: state.connections.map((storage) {
+          if (storage.identifier != from.remote ||
+              storage.defaults['template'] != from.path) {
+            return storage;
+          }
+          return storage.copyWith(
+            defaults: {...storage.defaults, 'template': path},
+          );
+        }).toList(),
+      ),
+    );
+    return save();
+  }
+
   Future<void> changeDefaultTemplate(String name) {
     emit(state.copyWith(defaultTemplate: name));
     return save();

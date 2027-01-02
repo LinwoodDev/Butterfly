@@ -158,6 +158,53 @@ Future<NoteData?> loadFileSystemNoteData(
   return data?.isValid ?? false ? data : null;
 }
 
+Future<void> renameTemplate(
+  TemplateFileSystem system,
+  SettingsCubit settings,
+  FavoriteLocation location,
+  String name,
+) async {
+  name = name.trim();
+  if (name.isEmpty) return;
+  final source = location.path;
+  // Use the latest template, not the snapshot displayed by the dialog.
+  final original = await system.fileSystem.getFile(source);
+  if (original == null) throw StateError('Missing template: $source');
+  final template = system.onDecode(original);
+  final metadata = template.getMetadata();
+  if (metadata == null) throw FormatException('Invalid template: $source');
+  if (metadata.name == name) return;
+  final updated = template.setMetadata(metadata.copyWith(name: name));
+  final target = system.convertNameToFileSystem(
+    directory: location.toLocation().parent,
+    name: name,
+    suffix: '.bfly',
+  );
+  final remote = system.remoteSystem;
+  final String created;
+  if (remote == null) {
+    created = await system.createFile(target, updated);
+  } else {
+    // A queued upload alone is not enough to safely remove the old key.
+    created = await system.findAvailableKey(system.normalizePath(target));
+    final data = system.onCreate?.call(updated) ?? updated;
+    await remote.updateFile(
+      created + system.config.keySuffix,
+      system.onEncode(data),
+      forceSync: true,
+      createOnly: true,
+    );
+  }
+  if (!listEquals(original, await system.fileSystem.getFile(source))) {
+    throw StateError('Template changed during rename: $source');
+  }
+  await system.deleteFile(source);
+  await settings.moveTemplateReferences(
+    location,
+    system.normalizeRelativePath(created),
+  );
+}
+
 class ButterflyFileSystem {
   // ignore: unused_field
   final BuildContext _context;
