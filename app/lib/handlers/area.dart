@@ -345,10 +345,7 @@ class AreaHandler extends Handler<AreaTool> {
 
   @override
   void onPointerCancel(PointerCancelEvent event, EventContext context) {
-    _pointerDown = null;
-    if (!_drawingOnLongPress) return;
-    _drawingOnLongPress = false;
-    currentRect = null;
+    resetInput(context.getDocumentBloc());
     context.refreshForegrounds();
   }
 

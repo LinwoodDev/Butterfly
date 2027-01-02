@@ -364,18 +364,22 @@ void main() {
       expect(handler.currentRect, isNull);
     });
 
-    testWidgets('cancelling a long-press drag clears the preview', (
-      tester,
-    ) async {
-      await pumpViewport(tester);
-      final gesture = await tester.startGesture(center);
-      await tester.pump(kLongPressTimeout);
-      await gesture.moveBy(const Offset(80, 60));
-      await gesture.cancel();
-      await tester.pump();
-      expect((tools.state.handler as AreaHandler).currentRect, isNull);
-      verifyNever(() => bloc.add(any()));
-    });
+    testWidgets(
+      'cancelling an area drag clears the preview without moving it',
+      (tester) async {
+        await pumpViewport(tester);
+        for (final longPress in [false, true]) {
+          final gesture = await tester.startGesture(center);
+          if (longPress) await tester.pump(kLongPressTimeout);
+          await gesture.moveBy(const Offset(40, 30));
+          await gesture.moveBy(const Offset(40, 30));
+          await gesture.cancel();
+          await tester.pump();
+          expect((tools.state.handler as AreaHandler).currentRect, isNull);
+        }
+        verifyNever(() => bloc.add(any()));
+      },
+    );
 
     testWidgets('a long press with slight movement opens the area menu', (
       tester,
@@ -400,6 +404,26 @@ void main() {
       await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
       expect(event, isA<AreasCreated>());
     });
+  });
+
+  testWidgets('cancelling a shape drag discards its draft', (tester) async {
+    final handler = ShapeHandler(ShapeTool());
+    tools.replace(ToolRuntimeState(handler: handler));
+    when(() => bloc.editorController).thenReturn(controller);
+    when(() => bloc.isInBounds(any())).thenReturn(true);
+    when(() => loaded.currentCollection).thenReturn('');
+    when(() => loaded.pageName).thenReturn('page');
+    when(() => loaded.currentLayer).thenReturn('');
+    await pumpViewport(tester);
+    final drag = await tester.startGesture(const Offset(50, 50), kind: .stylus);
+    await drag.moveBy(const Offset(40, 30));
+    await drag.moveBy(const Offset(40, 30));
+    await tester.pump();
+    expect(handler.currentlyPasting, isTrue);
+    await drag.cancel();
+    await tester.pump();
+    expect(handler.currentlyPasting, isFalse);
+    verifyNever(() => bloc.add(any()));
   });
 
   void usePen() {

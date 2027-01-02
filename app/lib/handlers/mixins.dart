@@ -289,19 +289,25 @@ abstract class PastingHandler<T> extends Handler<T> {
 
   void _createElements(DocumentBloc bloc, EventContext context) {
     final elements = getTransformed(bloc.editorController);
-    if (elements.isEmpty) return;
-    final current = List<PadElement>.from(elements);
-    bloc.add(
-      ElementsCreated(current, pageName: _creationPage, layer: _creationLayer),
-    );
     _firstPos = null;
     _secondPos = null;
+    if (elements.isEmpty) return;
+    bloc.add(
+      ElementsCreated(elements, pageName: _creationPage, layer: _creationLayer),
+    );
     context.refresh();
   }
 
   @override
+  void onPointerCancel(PointerCancelEvent event, EventContext context) =>
+      _cancelDrag(context);
+
+  @override
+  void onScaleStartAbort(ScaleStartDetails details, EventContext context) =>
+      _cancelDrag(context);
+
   @mustCallSuper
-  void onScaleStartAbort(ScaleStartDetails details, EventContext context) {
+  void _cancelDrag(EventContext context) {
     _firstPos = null;
     _secondPos = null;
     context.refreshForegrounds();

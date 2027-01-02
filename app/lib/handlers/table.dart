@@ -245,14 +245,14 @@ class TableHandler extends PastingHandler<TableTool> with ColoredHandler {
   }
 
   @override
-  void onScaleStartAbort(ScaleStartDetails details, EventContext context) {
+  void _cancelDrag(EventContext context) {
     _dragAnchor = null;
     _resizeRenderer = null;
     _resizeTarget = null;
     _resizePosition = null;
     _pressPosition = null;
     _dismissGesture = false;
-    super.onScaleStartAbort(details, context);
+    super._cancelDrag(context);
   }
 
   @override

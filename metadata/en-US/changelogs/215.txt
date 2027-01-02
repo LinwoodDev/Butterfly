@@ -1,3 +1,4 @@
+* Discard cancelled drawing and eraser gestures without moving or hiding content
 * Keep undo and redo history when navigating, selecting layers or giving a presentation
 * Preserve page edits made during image imports and keep selections in layer order
 * Keep drawing on visible layers and separate layer visibility on copied and imported pages

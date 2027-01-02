@@ -51,7 +51,7 @@ class SpacerHandler extends Handler<SpacerTool> {
           useLayer: locks.lockLayer,
         )
         .then((renderers) {
-          if (rect == _lastRect) _renderers = renderers;
+          if (identical(rect, _lastRect)) _renderers = renderers;
         });
   }
 
@@ -85,9 +85,31 @@ class SpacerHandler extends Handler<SpacerTool> {
   }
 
   @override
+  void onPointerCancel(PointerCancelEvent event, EventContext context) {
+    if (_startPosition == null) return;
+    _clearDrag();
+    context.refresh();
+  }
+
+  void _clearDrag() {
+    _startPosition = null;
+    _spacing = 0.0;
+    _renderers = null;
+    _lastRect = null;
+    _pendingRefresh = null;
+  }
+
+  @override
+  void onPageLeaving(DocumentBloc bloc, String? pageName) => _clearDrag();
+
+  @override
   Future<void> onScaleEnd(ScaleEndDetails details, EventContext context) async {
     if (_startPosition == null) return;
-    await _refreshRenderers(context);
+    final pageName = context.getState()?.pageName;
+    final pending = _refreshRenderers(context);
+    final rect = _lastRect;
+    await pending;
+    if (_startPosition == null || !identical(rect, _lastRect)) return;
 
     final elements = Map<String, List<PadElement>>.fromEntries(
       _renderers
@@ -102,15 +124,13 @@ class SpacerHandler extends Handler<SpacerTool> {
               .toList() ??
           [],
     );
-    _startPosition = null;
-    _spacing = 0.0;
-    _renderers = null;
-    _lastRect = null;
-    _pendingRefresh = null;
+    _clearDrag();
     await context.refresh();
-    context.getDocumentBloc().add(
-      ElementsChanged(elements, pageName: context.getState()?.pageName),
-    );
+    if (elements.isNotEmpty) {
+      context.getDocumentBloc().add(
+        ElementsChanged(elements, pageName: pageName),
+      );
+    }
   }
 
   Rect? _getRect(EventContext context) {

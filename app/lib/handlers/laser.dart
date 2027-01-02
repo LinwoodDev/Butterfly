@@ -110,6 +110,13 @@ class LaserHandler extends Handler<LaserTool> with ColoredHandler {
   }
 
   @override
+  void onPointerCancel(PointerCancelEvent event, EventContext context) {
+    if (_elements.remove(event.pointer) == null) return;
+    if (_elements.isEmpty && _submittedElements.isEmpty) _stopTimer();
+    context.refreshForegrounds();
+  }
+
+  @override
   void onPointerUp(PointerUpEvent event, EventContext context) {
     addPoint(
       context.buildContext,

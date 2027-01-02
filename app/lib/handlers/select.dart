@@ -44,9 +44,7 @@ class SelectHandler extends Handler<SelectTool> {
   @override
   Future<void> resetInput(DocumentBloc bloc) async {
     _submitTransform(bloc);
-    _rectangleFreeSelectionStart = null;
-    _rectangleFreeSelection = null;
-    _lassoFreeSelection = null;
+    _clearFreeSelection();
     _pendingTransform = null;
     _selectionManager.reset();
     await bloc.refresh(allowBake: false);
@@ -571,6 +569,14 @@ class SelectHandler extends Handler<SelectTool> {
   }
 
   @override
+  void onPointerCancel(PointerCancelEvent event, EventContext context) {
+    _pendingTransform = null;
+    _clearFreeSelection();
+    _selectionManager.resetTransform();
+    context.refresh();
+  }
+
+  @override
   Future<void> onScaleEnd(ScaleEndDetails details, EventContext context) async {
     _pendingTransform = null;
 
@@ -591,6 +597,7 @@ class SelectHandler extends Handler<SelectTool> {
     }
 
     context.refreshForegrounds();
+    if (rectangleSelection == null && lassoSelection == null) return;
     if (!context.isCtrlPressed) {
       _selected.clear();
     }

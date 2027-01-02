@@ -146,6 +146,7 @@ class _EraserGesture {
 }
 
 class EraserHandler extends Handler<EraserTool> {
+  int? _pointer;
   bool _submittedPathErase = false;
   _EraserGesture _gesture = _EraserGesture();
   bool _disposed = false;
@@ -162,7 +163,8 @@ class EraserHandler extends Handler<EraserTool> {
     EventContext context,
   ) async {
     super.onPointerDown(event, context);
-    if (_disposed) return;
+    // Only the pointer that began the erase may change or release its draft.
+    if (_disposed || _pointer != null) return;
     // A quick second stroke may arrive before the first hit test finishes.
     // Keep its release in the queue, so the two edits commit separately.
     if (data.mode != .stroke ||
@@ -170,6 +172,7 @@ class EraserHandler extends Handler<EraserTool> {
         _gesture.running == null) {
       resetInput(context.getDocumentBloc());
     }
+    _pointer = event.pointer;
     _currentPos = event.localPosition;
     context.refreshForegrounds();
     await _erase(event.localPosition, context);
@@ -211,7 +214,7 @@ class EraserHandler extends Handler<EraserTool> {
     PointerMoveEvent event,
     EventContext context,
   ) async {
-    if (_disposed) return;
+    if (_disposed || event.pointer != _pointer) return;
     _currentPos = event.localPosition;
     context.refreshForegrounds();
     await _erase(event.localPosition, context);
@@ -225,7 +228,30 @@ class EraserHandler extends Handler<EraserTool> {
   }
 
   @override
+  void onPointerCancel(PointerCancelEvent event, EventContext context) {
+    if (_pointer != event.pointer) return;
+    _cancelErase(context);
+  }
+
+  @override
+  void onScaleStartAbort(ScaleStartDetails details, EventContext context) {
+    if (_pointer != null) _cancelErase(context);
+  }
+
+  void _cancelErase(EventContext context) {
+    resetInput(context.getDocumentBloc());
+    context.refresh();
+  }
+
+  @override
+  void onPageLeaving(DocumentBloc bloc, String? pageName) => resetInput(bloc);
+
+  @override
+  void onDocumentRestored(DocumentBloc bloc) => resetInput(bloc);
+
+  @override
   void resetInput(DocumentBloc bloc) {
+    _pointer = null;
     _gesture.cancel();
     _gesture = _EraserGesture();
     _currentPos = null;
@@ -445,6 +471,8 @@ class EraserHandler extends Handler<EraserTool> {
 
   @override
   Future<void> onPointerUp(PointerUpEvent event, EventContext context) async {
+    if (event.pointer != _pointer) return;
+    _pointer = null;
     final gesture = _gesture;
     await _erase(event.localPosition, context, force: true);
     if (_disposed || gesture.cancelled) return;

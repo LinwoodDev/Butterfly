@@ -335,6 +335,30 @@ void main() {
       );
     }
 
+    test(
+      'cancelling an erase restores the preview and ignores late hits',
+      () async {
+        hit = (_) async => element('first');
+        await down();
+        hit = (_) async => element('second');
+        await handler.onPointerDown(
+          const PointerDownEvent(pointer: 2),
+          context,
+        );
+        await handler.onPointerUp(const PointerUpEvent(pointer: 2), context);
+        expect(handler.rendererStates.keys, ['first']);
+        handler.onPointerCancel(const PointerCancelEvent(), context);
+        expect(handler.rendererStates, isEmpty);
+        await down();
+        handler.onPageLeaving(bloc, 'page');
+        hit = (_) async => element('other page');
+        await move(30);
+        await up(40);
+        expect(handler.rendererStates, isEmpty);
+        expect(events, isEmpty);
+      },
+    );
+
     test('repeated hits do not refresh the canvas again', () async {
       hit = (_) async => element('same');
       await down();

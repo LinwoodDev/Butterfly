@@ -69,6 +69,7 @@ class PolygonSelectionRenderer extends Renderer<PolygonElement> {
 
 class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
   PolygonElement? _element;
+  PolygonElement? _beforeDrag;
   String? _elementId, _editingPage, _editingLayer;
   int? _selectedPointIndex;
   _PolygonDragTarget _dragTarget = _PolygonDragTarget.newHandle;
@@ -130,6 +131,7 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
   }
 
   void _resetTool() {
+    _beforeDrag = null;
     _elementId = null;
     _editingPage = null;
     _editingLayer = null;
@@ -217,6 +219,7 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
   @override
   bool onScaleStart(ScaleStartDetails details, EventContext context) {
     if (_selectedPointIndex == null || _element == null) return true;
+    _beforeDrag = _element;
     final point = _element!.points[_selectedPointIndex!];
     final globalPos = context.getCameraTransform().localToGlobal(
       details.localFocalPoint,
@@ -252,6 +255,19 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
 
     _dragTarget = _PolygonDragTarget.newHandle;
     return true;
+  }
+
+  @override
+  void onPointerCancel(PointerCancelEvent event, EventContext context) {
+    if (_beforeDrag == null) return;
+    _element = _beforeDrag;
+    _beforeDrag = null;
+    context.refreshForegrounds();
+  }
+
+  @override
+  void onScaleEnd(ScaleEndDetails details, EventContext context) {
+    _beforeDrag = null;
   }
 
   @override
