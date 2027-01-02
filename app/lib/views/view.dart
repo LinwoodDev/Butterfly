@@ -179,7 +179,9 @@ class MainViewViewportState extends State<MainViewViewport>
     if (bloc.state is! DocumentLoadSuccess) return;
     _input.reset();
     controller.toolCubit.resetInput(bloc, controller.inputCubit);
-    unawaited(bloc.save());
+    if (context.read<SettingsCubit>().state.autosave) {
+      unawaited(bloc.save());
+    }
   }
 
   @override
